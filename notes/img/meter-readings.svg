@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 730" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="960" height="730" fill="#ffffff"/>
+<text x="32" y="44" font-size="24" font-weight="700" fill="#1a1a1a">Picture 2: Check the numbering, and what each reading means</text>
+<rect x="24" y="68" width="400" height="640" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="44" y="100" font-size="17" font-weight="700" fill="#1a1a1a">A. Does terminal N = RJ45 pin N?</text>
+<text x="44" y="122" font-size="13" fill="#555">Your breakout has no printed numbers, so check.</text>
+<g transform="translate(64,168) scale(0.8)"><path d="M200 0 L 200 -40" stroke="#dcdcdc" stroke-width="12" stroke-linecap="round"/>
+<rect x="170" y="0" width="60" height="62" rx="5" fill="#f4f4f4" stroke="#bdbdbd"/>
+<polygon points="120,60 280,60 280,100 392,112 392,172 8,172 8,112 120,100" fill="#1f1f1f"/>
+<rect x="0" y="170" width="400" height="115" rx="4" fill="#3fae5a" stroke="#2a7f3f" stroke-width="2"/>
+<rect x="2" y="172" width="396" height="30" fill="#4fbf69"/>
+<circle cx="25" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="15" y1="226" x2="35" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="14" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="25" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<path d="M25 285 L 25 311" stroke="#151515" stroke-width="5" fill="none" />
+<circle cx="75" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="65" y1="226" x2="85" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="64" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="75" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<path d="M75 285 L 75 311" stroke="#8a8a8a" stroke-width="7" fill="none" /><path d="M75 285 L 75 311" stroke="#f7f7f7" stroke-width="5" fill="none" />
+<circle cx="125" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="115" y1="226" x2="135" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="114" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="125" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<path d="M125 285 L 125 311" stroke="#9e9e9e" stroke-width="5" fill="none" />
+<circle cx="175" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="165" y1="226" x2="185" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="164" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="175" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<path d="M175 285 L 175 311" stroke="#9b3f8f" stroke-width="5" fill="none" />
+<circle cx="225" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="215" y1="226" x2="235" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="214" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="225" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<path d="M225 285 L 225 311" stroke="#1f5fd6" stroke-width="5" fill="none" />
+<circle cx="275" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="265" y1="226" x2="285" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="264" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="275" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<path d="M275 285 L 275 311" stroke="#16a06a" stroke-width="5" fill="none" />
+<circle cx="325" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="315" y1="226" x2="335" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="314" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="325" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<path d="M325 285 L 325 311" stroke="#ecc813" stroke-width="5" fill="none" />
+<circle cx="375" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="365" y1="226" x2="385" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="364" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="375" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<path d="M375 285 L 375 311" stroke="#f28a2e" stroke-width="5" fill="none" /></g>
+<circle cx="164.0" cy="353.6" r="16" fill="none" stroke="#111" stroke-width="3"/>
+<circle cx="244.0" cy="353.6" r="16" fill="none" stroke="#d32f2f" stroke-width="3"/>
+<circle cx="284.0" cy="353.6" r="16" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="4 3"/>
+<circle cx="204.0" cy="353.6" r="16" fill="none" stroke="#d32f2f" stroke-width="2.5" stroke-dasharray="4 3"/>
+<g font-size="13" fill="#1a1a1a">
+<text x="44" y="454" font-weight="700">Test 1 (solid circles)</text>
+<text x="44" y="474">Black on 3 (gray), red on 5 (blue).</text>
+<text x="44" y="494" fill="#2e7d32" font-weight="700">≈ 5 V → numbering matches. Carry on.</text>
+<text x="44" y="530" font-weight="700">Test 2, only if test 1 reads ≈ 0 V (dashed)</text>
+<text x="44" y="550">Black on 6 (green), red on 4 (purple).</text>
+<text x="44" y="570" fill="#b26a00" font-weight="700">≈ 5 V → your breakout is mirrored:</text>
+<text x="44" y="588">terminal N is RJ45 pin 9 − N. Tell me and</text>
+<text x="44" y="606">I'll relabel everything. Keep your numbering.</text>
+<text x="44" y="642" font-weight="700">Neither reads 5 V?</text>
+<text x="44" y="662">Check the lift is powered and the probes touch</text>
+<text x="44" y="680">metal. Then tell me, and we'll map the pins</text>
+<text x="44" y="698">with the meter's continuity (beep) mode.</text>
+</g>
+<text x="452" y="100" font-size="17" font-weight="700" fill="#1a1a1a">B. What a reading means (black on GND)</text>
+<rect x="452" y="124" width="24.0" height="44" fill="#9e9e9e"/>
+<text x="464.0" y="151" font-size="11" font-weight="700" text-anchor="middle">A</text>
+<rect x="476.0" y="124" width="216.0" height="44" fill="#ffe082"/>
+<text x="584.0" y="151" font-size="11" font-weight="700" text-anchor="middle">B</text>
+<rect x="692.0" y="124" width="31.999999999999993" height="44" fill="#81c784"/>
+<text x="708.0" y="151" font-size="11" font-weight="700" text-anchor="middle">C</text>
+<rect x="724.0" y="124" width="88.0" height="44" fill="#fff59d"/>
+<text x="768.0" y="151" font-size="11" font-weight="700" text-anchor="middle">D</text>
+<rect x="812.0" y="124" width="56.000000000000014" height="44" fill="#ffb74d"/>
+<text x="840.0" y="151" font-size="11" font-weight="700" text-anchor="middle">E</text>
+<rect x="868.0" y="124" width="63.999999999999986" height="44" fill="#e57373"/>
+<text x="900.0" y="151" font-size="11" font-weight="700" text-anchor="middle">F</text>
+<text x="452" y="186" font-size="12" fill="#333" text-anchor="middle">0</text>
+<text x="532" y="186" font-size="12" fill="#333" text-anchor="middle">1</text>
+<text x="612" y="186" font-size="12" fill="#333" text-anchor="middle">2</text>
+<text x="692" y="186" font-size="12" fill="#333" text-anchor="middle">3</text>
+<text x="772" y="186" font-size="12" fill="#333" text-anchor="middle">4</text>
+<text x="852" y="186" font-size="12" fill="#333" text-anchor="middle">5</text>
+<text x="932" y="186" font-size="12" fill="#333" text-anchor="middle">6 V</text>
+<rect x="452" y="201" width="16" height="16" fill="#9e9e9e"/>
+<text x="476" y="214" font-size="13"><tspan font-weight="700">A · 0–0.3 V:</tspan> ground, unused, or a line held low.</text>
+<rect x="452" y="247" width="16" height="16" fill="#ffe082"/>
+<text x="476" y="260" font-size="13"><tspan font-weight="700">B · 0.3–3.0 V, drifting:</tspan> floating input (nothing driving it).</text>
+<text x="476" y="278" font-size="13">Common on unused pins. Just note it.</text>
+<rect x="452" y="293" width="16" height="16" fill="#81c784"/>
+<text x="476" y="306" font-size="13"><tspan font-weight="700">C · 3.0–3.4 V: 3.3 V logic.</tspan> Best case: the ESP32-C6 can</text>
+<text x="476" y="324" font-size="13">connect to this pin directly.</text>
+<rect x="452" y="339" width="16" height="16" fill="#fff59d"/>
+<text x="476" y="352" font-size="13"><tspan font-weight="700">D · 3.4–4.5 V:</tspan> a busy 5 V data line, or an odd</text>
+<text x="476" y="370" font-size="13">level. The logic analyzer will tell.</text>
+<rect x="452" y="385" width="16" height="16" fill="#ffb74d"/>
+<text x="476" y="398" font-size="13"><tspan font-weight="700">E · 4.5–5.2 V: 5 V.</tspan> Expected on terminal 5 (blue). On a</text>
+<text x="476" y="416" font-size="13">data pin, the ESP32 needs a divider.</text>
+<rect x="452" y="431" width="16" height="16" fill="#e57373"/>
+<text x="476" y="444" font-size="13" fill="#b71c1c"><tspan font-weight="700">F · over 5.5 V: STOP.</tspan> May be 12 V. Don't connect the</text>
+<text x="476" y="462" font-size="13" fill="#b71c1c">analyzer or ESP32 to it.</text>
+<text x="452" y="500" font-size="15" font-weight="700" fill="#1a1a1a">Note these down (or type them into the web page):</text>
+<rect x="452" y="512" width="484" height="96" fill="#fff" stroke="#d0d7de"/>
+<rect x="452" y="512" width="484" height="30" fill="#eaeef2" stroke="#d0d7de"/>
+<text x="479" y="532" font-size="13" font-weight="700" text-anchor="middle">Term.</text>
+<text x="479" y="563" font-size="12" text-anchor="middle" fill="#555">wire</text>
+<text x="479" y="595" font-size="13" font-weight="700" text-anchor="middle">Volts</text>
+<line x1="505.7" y1="512" x2="505.7" y2="608" stroke="#d0d7de"/>
+<text x="532.55" y="532" font-size="13" text-anchor="middle">1</text>
+<rect x="523.55" y="550" width="18" height="10" rx="2" fill="#151515"/>
+<text x="532.55" y="574" font-size="10" fill="#666" text-anchor="middle">black</text>
+<line x1="559.4" y1="512" x2="559.4" y2="608" stroke="#d0d7de"/>
+<text x="586.25" y="532" font-size="13" text-anchor="middle">2</text>
+<rect x="577.25" y="550" width="18" height="10" rx="2" fill="#f7f7f7" stroke="#888"/>
+<text x="586.25" y="574" font-size="10" fill="#666" text-anchor="middle">white</text>
+<line x1="613.1" y1="512" x2="613.1" y2="608" stroke="#d0d7de"/>
+<text x="639.95" y="532" font-size="13" text-anchor="middle">3</text>
+<rect x="630.95" y="550" width="18" height="10" rx="2" fill="#9e9e9e"/>
+<text x="639.95" y="574" font-size="10" fill="#666" text-anchor="middle">gray</text>
+<text x="639.95" y="597" font-size="12" fill="#888" text-anchor="middle">GND</text>
+<line x1="666.8" y1="512" x2="666.8" y2="608" stroke="#d0d7de"/>
+<text x="693.65" y="532" font-size="13" text-anchor="middle">4</text>
+<rect x="684.65" y="550" width="18" height="10" rx="2" fill="#9b3f8f"/>
+<text x="693.65" y="574" font-size="10" fill="#666" text-anchor="middle">purple</text>
+<line x1="720.5" y1="512" x2="720.5" y2="608" stroke="#d0d7de"/>
+<text x="747.35" y="532" font-size="13" text-anchor="middle">5</text>
+<rect x="738.35" y="550" width="18" height="10" rx="2" fill="#1f5fd6"/>
+<text x="747.35" y="574" font-size="10" fill="#666" text-anchor="middle">blue</text>
+<line x1="774.2" y1="512" x2="774.2" y2="608" stroke="#d0d7de"/>
+<text x="801.0500000000001" y="532" font-size="13" text-anchor="middle">6</text>
+<rect x="792.0500000000001" y="550" width="18" height="10" rx="2" fill="#16a06a"/>
+<text x="801.0500000000001" y="574" font-size="10" fill="#666" text-anchor="middle">green</text>
+<line x1="827.9000000000001" y1="512" x2="827.9000000000001" y2="608" stroke="#d0d7de"/>
+<text x="854.7500000000001" y="532" font-size="13" text-anchor="middle">7</text>
+<rect x="845.7500000000001" y="550" width="18" height="10" rx="2" fill="#ecc813"/>
+<text x="854.7500000000001" y="574" font-size="10" fill="#666" text-anchor="middle">yellow</text>
+<line x1="881.6" y1="512" x2="881.6" y2="608" stroke="#d0d7de"/>
+<text x="908.45" y="532" font-size="13" text-anchor="middle">8</text>
+<rect x="899.45" y="550" width="18" height="10" rx="2" fill="#f28a2e"/>
+<text x="908.45" y="574" font-size="10" fill="#666" text-anchor="middle">orange</text>
+<text x="452" y="640" font-size="13" fill="#555">Also note whether any reading flickers.</text>
+<text x="452" y="676" font-size="13" fill="#555" font-style="italic">Why: ESP32 pins are 3.3 V only. A 5 V signal straight</text>
+<text x="452" y="694" font-size="13" fill="#555" font-style="italic">into one can damage it.</text>
+</svg>

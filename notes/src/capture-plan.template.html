@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEVOR Lift Capture Plan</title>
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f1f2f4; --border: #dcdfe3;
+  --text: #1b1d21; --muted: #5d636d; --accent: #2a7f3f; --accent-soft: #e6f3ea;
+  --danger: #b3261e; --danger-soft: #fdecea; --warn: #8a5a00; --warn-soft: #fff4dc;
+  --code-bg: #f3f4f6; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.04);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1c1e21; --surface-2: #24272b; --border: #33373d;
+    --text: #e9eaec; --muted: #a2a8b1; --accent: #6cc785; --accent-soft: #1d2f23;
+    --danger: #ff8a80; --danger-soft: #3a1f1d; --warn: #f3c26b; --warn-soft: #33290f;
+    --code-bg: #24272b; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1c1e21; --surface-2: #24272b; --border: #33373d;
+  --text: #e9eaec; --muted: #a2a8b1; --accent: #6cc785; --accent-soft: #1d2f23;
+  --danger: #ff8a80; --danger-soft: #3a1f1d; --warn: #f3c26b; --warn-soft: #33290f;
+  --code-bg: #24272b; --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+code, pre, kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; }
+code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+a { color: var(--accent); }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; max-width: 1280px; margin: 0 auto; padding: 32px 24px 80px; }
+nav.toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+nav.toc .brand { font-weight: 700; margin-bottom: 12px; }
+nav.toc ol { list-style: none; padding: 0; margin: 0; }
+nav.toc li a { display: block; padding: 6px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+nav.toc li a:hover { background: var(--surface-2); color: var(--text); }
+nav.toc li a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+nav.toc .theme { margin-top: 18px; }
+header.hero h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+header.hero p { color: var(--muted); margin: 0 0 14px; max-width: 70ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+.chip.ok { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+section { margin-top: 48px; }
+section > h2 { font-size: 22px; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
+section > h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+section > .lede { color: var(--muted); margin: 0 0 18px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+.split.reverse { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.figure { margin: 0; position: sticky; top: 16px; }
+.figure .frame { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+.figure .frame svg, .figure .frame img { display: block; width: 100%; height: auto; }
+.figure figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+ol.steps { padding-left: 1.3em; margin: 0; }
+ol.steps li { margin-bottom: 10px; }
+.callout { border-radius: 10px; padding: 12px 14px; margin: 14px 0; font-size: 15px; }
+.callout.danger { background: var(--danger-soft); color: var(--danger); }
+.callout.warn { background: var(--warn-soft); color: var(--warn); }
+.callout.ok { background: var(--accent-soft); color: var(--accent); }
+.callout strong { color: inherit; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+.readings input { width: 5.5em; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); color: var(--text); font: inherit; font-variant-numeric: tabular-nums; }
+.readings td.verdict { font-size: 13px; color: var(--muted); }
+.verdict.v-ok { color: var(--accent); font-weight: 600; }
+.verdict.v-warn { color: var(--warn); font-weight: 600; }
+.verdict.v-danger { color: var(--danger); font-weight: 700; }
+.btn { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .btn.primary { color: #10240f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #10240f; } }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 10px 0 16px; line-height: 1.45; }
+pre .copy { position: absolute; top: 8px; right: 8px; font-size: 12px; padding: 3px 9px; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--c); border: 1px solid rgba(0,0,0,.35); margin-right: 6px; vertical-align: -1px; }
+.matrix td:first-child { width: 36px; }
+.matrix td.n { font-variant-numeric: tabular-nums; color: var(--muted); width: 36px; }
+.matrix tr.done td:not(:first-child) { opacity: .5; }
+.matrix tr.safety td { background: var(--danger-soft); }
+.matrix input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+.progress { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 6px 0 14px; }
+.progress > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.decision { border-left: 4px solid var(--accent); }
+dialog { border: 0; padding: 0; border-radius: 12px; max-width: min(1200px, 96vw); width: 96vw; background: #fff; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+dialog svg, dialog img { display: block; width: 100%; height: auto; }
+dialog button { position: absolute; top: 10px; right: 10px; }
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 20px 16px 60px; }
+  nav.toc { position: static; }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 4px; }
+  .split, .split.reverse, .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .figure { position: static; }
+}
+@media print { nav.toc { display: none; } .layout { display: block; } .figure { position: static; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <div class="brand">Capture plan</div>
+    <ol>
+      <li><a href="#rig">The test rig</a></li>
+      <li><a href="#s0">0 · Multimeter check</a></li>
+      <li><a href="#s1">1 · Wire the analyzer</a></li>
+      <li><a href="#s2">2 · Software</a></li>
+      <li><a href="#s3">3 · Capture matrix</a></li>
+      <li><a href="#s4">4 · ESP32-C6 tests</a></li>
+      <li><a href="#s5">5 · Apple Home plan</a></li>
+    </ol>
+    <div class="theme"><button class="btn small" id="themeBtn" type="button">Toggle theme</button></div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>VEVOR TV Lift — Capture Plan</h1>
+      <p>Each step below answers an open question from the research notes with real measurements from your lift. Raw captures and decoded logs become evidence in the <em>VEVOR TV Lift in Apple Home</em> repo.</p>
+      <div class="chips">
+        <span class="chip ok">sigrok-cli installed</span>
+        <span class="chip ok">decoder ready: tools/decode_capture.py</span>
+        <span class="chip ok">Firmware: Matter (esp-matter)</span>
+        <span class="chip ok">Step 0 done: 5 V bus, numbering confirmed</span>
+        <span class="chip">Paused: waiting for the replacement lift, then Step 3 captures, then Step 4</span>
+      </div>
+    </header>
+
+    <!-- ================= RIG PHOTO ================= -->
+    <section id="rig">
+      <h2>The test rig</h2>
+      <p class="lede">Everything below refers to this setup. The lift's control box (centre) feeds the white patch cable into breakout A (top). Breakout A splits two ways: one ribbon runs to breakout B (middle), whose RJ45 takes the wired handset, so the handset keeps working; the other ribbon runs to the logic analyzer (left). The power brick and the RF remote sit on the right.</p>
+      <figure class="figure" style="position:static">
+        <div class="frame" data-zoom><img src="{{IMG:test-rig-setup.jpg}}" alt="Test rig: VEVOR control box with a white patch cable to a green RJ45 screw-terminal breakout; one rainbow ribbon runs to a second breakout that the wired handset plugs into, another runs to a USB logic analyzer; the power supply and RF remote are on the right." width="1500" height="908" loading="lazy"></div>
+        <figcaption>Photo: the real rig, 2026-11-26. Click to enlarge.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= STEP 0 ================= -->
+    <section id="s0">
+      <h2><span class="num">0</span> Multimeter check <span class="muted small">· 5 minutes</span></h2>
+      <p class="lede">Find out whether the bus is 3.3 V or 5 V before connecting anything else. The ESP32-C6 is <strong>not</strong> 5 V tolerant.</p>
+      <div class="card" style="border-left:4px solid var(--accent);margin-bottom:20px">
+        <h3 style="margin-top:0">✅ Results (measured 2026-11-26)</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Terminal</th><th>1 black</th><th>2 white</th><th>3 gray</th><th>4 purple</th><th>5 blue</th><th>6 green</th><th>7 yellow</th><th>8 orange</th></tr></thead>
+          <tbody><tr><td><strong>Volts</strong></td><td>5.02</td><td>4.99</td><td>GND</td><td>4.74</td><td>5.02</td><td>5.02</td><td>0</td><td>5.02</td></tr>
+          <tr><td><strong>Meaning</strong></td><td>pulled up</td><td>data, idle high</td><td>ground</td><td>data, idle high</td><td>+5 V supply</td><td>pulled up</td><td>ground or open</td><td>pulled up</td></tr></tbody>
+        </table></div>
+        <ul style="margin-bottom:0">
+          <li><strong>Numbering confirmed:</strong> your terminal N is RJ45 pin N, not mirrored. Terminal 6 reads 5 V, so it can't be ground, which it would be if mirrored.</li>
+          <li><strong>The bus is 5 V logic.</strong> Safe for the logic analyzer. The ESP32-C6 will need a level shifter (a BSS138 module) between it and the bus.</li>
+          <li><strong>Pins 1, 6 and 8 are pulled up to 5 V</strong> on the box side. They may be "button" inputs, like on related desk controllers, so <strong>don't connect them to ground</strong>: it might move the lift. The analyzer will show whether they carry data.</li>
+        </ul>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <p style="margin-top:0"><strong>Your setup:</strong> box RJ45 port → white patch cable → <strong>breakout A</strong> → ribbon → <strong>breakout B</strong>. For this step, leave the handset unplugged from B.</p>
+          <p class="small muted">Terminals are numbered as in your photo: RJ45 on top, screws facing you, <strong>1 = black</strong> on the far left through <strong>8 = orange</strong> on the far right. Measure on breakout A.</p>
+          <ol class="steps">
+            <li><strong>Spread out the loose ribbon ends</strong> so they can't touch each other or anything metal. They carry whatever is on each terminal.</li>
+            <li><strong>Plug the lift's power cord into the wall outlet.</strong> The box only puts voltage on these pins when it's powered.</li>
+            <li>Set the meter to <strong>DC volts</strong> (V⎓). Use the 20 V range if it doesn't auto-range.</li>
+            <li>Clip the <strong>black</strong> probe to <strong>terminal 3 (gray wire)</strong>, which should be ground, and leave it there.</li>
+            <li>Touch the <strong>red</strong> probe to <strong>terminal 5 (blue wire)</strong> first. It should read about <strong>5 V</strong>, which confirms that your numbering matches the RJ45 pins. If it reads about 0 V, do test 2 in Picture 2.</li>
+            <li>Then measure terminals 1 (black), 2 (white), 4 (purple), 6 (green), 7 (yellow) and 8 (orange), and type each reading into the table below.</li>
+          </ol>
+          <div class="callout danger"><strong>Any pin over 5.5 V → stop.</strong> Some lift boxes put 12 V on RJ45 pins. Connect nothing else to that pin.</div>
+          <p class="small muted" style="margin-bottom:0">Readings that flicker in the last digit are normal on data pins, because the box streams data constantly.</p>
+        </div>
+        <figure class="figure">
+          <div class="frame" data-zoom>{{SVG:meter-setup}}</div>
+          <figcaption>Picture 1: probe placement on your breakout. Click to enlarge.</figcaption>
+        </figure>
+      </div>
+
+      <div class="split reverse" style="margin-top:24px">
+        <figure class="figure">
+          <div class="frame" data-zoom>{{SVG:meter-readings}}</div>
+          <figcaption>Picture 2: checking your numbering matches the RJ45 pins, and what each voltage band means.</figcaption>
+        </figure>
+        <div class="card readings">
+          <h3 style="margin-top:0">Your readings</h3>
+          <p class="small muted">Typed values are saved in this browser. Each one is checked as you type.</p>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Terminal</th><th>Expected</th><th>Volts</th><th>Means</th></tr></thead>
+            <tbody>
+              <tr data-pin="5"><td><span class="sw" style="--c:#1f5fd6"></span><strong>5</strong> blue</td><td>+5 V supply</td><td><input inputmode="decimal" aria-label="Pin 5 volts"></td><td class="verdict"></td></tr>
+              <tr data-pin="2"><td><span class="sw" style="--c:#f7f7f7"></span><strong>2</strong> white</td><td>handset → box data (confirmed)</td><td><input inputmode="decimal" aria-label="Pin 2 volts"></td><td class="verdict"></td></tr>
+              <tr data-pin="4"><td><span class="sw" style="--c:#9b3f8f"></span><strong>4</strong> purple</td><td>box → handset data (confirmed)</td><td><input inputmode="decimal" aria-label="Pin 4 volts"></td><td class="verdict"></td></tr>
+              <tr data-pin="1"><td><span class="sw" style="--c:#151515"></span><strong>1</strong> black</td><td>unknown</td><td><input inputmode="decimal" aria-label="Pin 1 volts"></td><td class="verdict"></td></tr>
+              <tr data-pin="8"><td><span class="sw" style="--c:#f28a2e"></span><strong>8</strong> orange</td><td>unknown</td><td><input inputmode="decimal" aria-label="Pin 8 volts"></td><td class="verdict"></td></tr>
+              <tr data-pin="6"><td><span class="sw" style="--c:#16a06a"></span><strong>6</strong> green</td><td>not connected?</td><td><input inputmode="decimal" aria-label="Pin 6 volts"></td><td class="verdict"></td></tr>
+              <tr data-pin="7"><td><span class="sw" style="--c:#ecc813"></span><strong>7</strong> yellow</td><td>not connected?</td><td><input inputmode="decimal" aria-label="Pin 7 volts"></td><td class="verdict"></td></tr>
+              <tr><td><span class="sw" style="--c:#9e9e9e"></span><strong>3</strong> gray</td><td>ground (black probe)</td><td class="muted">—</td><td class="verdict">reference</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="copyReadings" type="button">Copy readings for Claude</button>
+            <span class="small muted" id="copyStatus" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 1 ================= -->
+    <section id="s1">
+      <h2><span class="num">1</span> Wire the logic analyzer</h2>
+      <p class="lede">Your two-breakout setup already taps the bus <strong>inline</strong>: plug the handset into breakout B and it keeps working while you record. The analyzer clips onto the <strong>loose</strong> ribbon on breakout A.</p>
+      <div class="split">
+        <div class="card">
+          <h3 style="margin-top:0">The rule: terminal N → CH(N−1)</h3>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>Analyzer pin</th><th>sigrok</th><th>Loose wire (terminal)</th><th>Signal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CH0</strong></td><td><code>D0</code></td><td><span class="sw" style="--c:#151515"></span>black (1)</td><td><strong>Up button line</strong> (low while Up held)</td></tr>
+              <tr><td><strong>CH1</strong></td><td><code>D1</code></td><td><span class="sw" style="--c:#f7f7f7"></span>white (2)</td><td><strong>handset → box</strong> (confirmed)</td></tr>
+              <tr><td><strong>CH2</strong></td><td><code>D2</code></td><td>—</td><td>empty</td></tr>
+              <tr><td><strong>CH3</strong></td><td><code>D3</code></td><td><span class="sw" style="--c:#9b3f8f"></span>purple (4)</td><td><strong>box → handset</strong> (confirmed)</td></tr>
+              <tr><td><strong>CH4</strong></td><td><code>D4</code></td><td>—</td><td>empty</td></tr>
+              <tr><td><strong>CH5</strong></td><td><code>D5</code></td><td><span class="sw" style="--c:#16a06a"></span>green (6)</td><td>pulled up to 5 V</td></tr>
+              <tr><td><strong>CH6</strong></td><td><code>D6</code></td><td><span class="sw" style="--c:#ecc813"></span>yellow (7)</td><td>0 V (GND or open)</td></tr>
+              <tr><td><strong>CH7</strong></td><td><code>D7</code></td><td><span class="sw" style="--c:#f28a2e"></span>orange (8)</td><td><strong>Down button line</strong> (low while Down held)</td></tr>
+              <tr><td><strong>GND</strong> (either)</td><td>—</td><td><span class="sw" style="--c:#9e9e9e"></span>gray (3)</td><td>ground</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="callout warn"><strong>Blue (terminal 5, +5 V): connect nothing and tape the loose end.</strong> Your analyzer's header is 2×5: CH0/CH1, CH2/CH3, CH4/CH5, CH6/CH7, then GND/GND. Its CH numbers match sigrok's <code>D</code> numbers exactly. CH2 and CH4 stay empty.</div>
+          <h3>How your two breakouts work as a splitter</h3>
+          <p>Breakout A has two ribbons on every terminal. One goes terminal-for-terminal to breakout B, so B's RJ45 carries the same 8 pins as the box's port. The other ribbon is loose, for the analyzer. Both breakouts are the same model, so pin N on A's jack reaches pin N on B's jack even if the terminal order inside isn't 1→8.</p>
+          <p class="small muted" style="margin-bottom:0">Captures 02 and 03 want the handset <em>unplugged</em> from B. All the others want it plugged in.</p>
+        </div>
+        <figure class="figure">
+          <div class="frame" data-zoom>{{SVG:analyzer-wiring}}</div>
+          <figcaption>Picture 3: each loose wire on breakout A is tagged with its analyzer pin; the analyzer is drawn as it looks from the label side.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2 ================= -->
+    <section id="s2">
+      <h2><span class="num">2</span> Software</h2>
+      <p class="lede">Saleae's Logic 2 refuses clone analyzers, so we use sigrok. The HiLetgo board is an <code>fx2lafw</code> device. <code>sigrok-cli</code> is already installed.</p>
+      <div class="card">
+        <p style="margin-top:0"><strong>Check the analyzer is detected</strong> (plug it in first). You should see an <code>fx2lafw</code> line:</p>
+<pre><code>sigrok-cli --scan</code></pre>
+        <p><strong>Record a capture</strong> at 1 MHz, about 104 samples per bit at 9600 baud. Change the file name and <code>--time</code> per scenario:</p>
+<pre><code>mkdir -p captures
+sigrok-cli -d fx2lafw --config samplerate=1M --channels D0,D1,D3,D5,D6,D7 --time 30s -o captures/01_idle.sr</code></pre>
+        <p><strong>Decode it.</strong> This prints a timestamped frame timeline plus a summary: frame interval, height range, speeds, every command with its repeat cadence, and anything unrecognized.</p>
+<pre><code>python3 tools/decode_capture.py captures/01_idle.sr --hide-repeats</code></pre>
+        <p class="small muted" style="margin-bottom:0">Optional: PulseView (sigrok's GUI, a macOS DMG on sigrok.org) is nice for eyeballing waveforms. <code>sigrok-cli</code> is what keeps captures repeatable.</p>
+      </div>
+    </section>
+
+    <!-- ================= STEP 3 ================= -->
+    <section id="s3">
+      <h2><span class="num">3</span> Capture matrix</h2>
+      <p class="lede">One file per scenario, named like <code>captures/05_hold_up.sr</code>. Write down roughly when you pressed each button, so captures can be lined up later.</p>
+      <div class="card">
+        <div class="row" style="margin-top:0;justify-content:space-between"><strong id="matrixCount">0 of 15 captured</strong><button class="btn small" id="resetMatrix" type="button">Reset ticks</button></div>
+        <div class="progress"><div id="matrixBar"></div></div>
+        <div class="table-wrap">
+        <table class="matrix">
+          <thead><tr><th></th><th>#</th><th>Scenario</th><th>Needs handset?</th><th>Answers</th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox" aria-label="Capture 01 done"></td><td class="n">01</td><td>Idle 30 s, handset asleep</td><td>yes</td><td>frame period, heartbeat ratio, TT byte on our unit (<code>A5</code> or <code>AD</code>?)</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 02 done"></td><td class="n">02</td><td>Handset unplugged from breakout B, idle 30 s</td><td>no</td><td>does the box stream with no handset?</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 03 done"></td><td class="n">03</td><td>Power-cycle the box while capturing</td><td>no</td><td>boot frames, any handshake</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 04 done"></td><td class="n">04</td><td>Handset asleep → press Up once (wake) → press Up again briefly</td><td>yes</td><td><code>F0</code>, wake timing, first command</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 05 done"></td><td class="n">05</td><td>Hold Up 3 s, release</td><td>yes</td><td>Up opcode (<code>E1</code> vs <code>E3</code>), repeat cadence, release frame</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 06 done"></td><td class="n">06</td><td>Hold Down 3 s, release</td><td>yes</td><td>Down opcode, repeat cadence, release</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 07 done"></td><td class="n">07</td><td>Full travel: hold Up, bottom → top</td><td>yes</td><td>speed, limit behaviour at top</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 08 done"></td><td class="n">08</td><td>Full travel: hold Down, top → bottom</td><td>yes</td><td>down speed, soft-stop at bottom</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 09 done"></td><td class="n">09</td><td>Presets 1, 2, 3, 4, each run to completion</td><td>yes</td><td><code>D1 D2 D3 D7</code>, preset motion profile</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 10 done"></td><td class="n">10</td><td>Preset 4, then press Down mid-move</td><td>yes</td><td>which frame aborts a preset</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 11 done"></td><td class="n">11</td><td>M then 1 (save), repeat for 2–4</td><td>yes</td><td><code>C1</code>–<code>C4</code>, any M frame</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 12 done"></td><td class="n">12</td><td>Let the display sleep (≥ 25 s after last press)</td><td>yes</td><td><code>55 FC</code> sleep frame</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 13 done"></td><td class="n">13</td><td>Every other button and combination (Up+Down, M+M, long-press M)</td><td>yes</td><td>undiscovered opcodes (settings, reset)</td></tr>
+            <tr><td><input type="checkbox" aria-label="Capture 14 done"></td><td class="n">14</td><td><em>(optional)</em> Use the <strong>RF remote</strong>: up, down, stop</td><td>either</td><td>does the box report RF moves on the bus? Not needed: the RF remote won't be used</td></tr>
+            <tr class="safety"><td><input type="checkbox" aria-label="Capture 15 done"></td><td class="n">15</td><td>Hold Up, then pull the handset cable mid-move ⚠️</td><td>yes</td><td>does the box stop by itself when commands stop?</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="callout danger" style="margin-bottom:0"><strong>Capture 15 is a safety test.</strong> Do it mid-travel, with nothing and nobody near the mechanism. If the box keeps moving when frames stop, the firmware must always send the release frame and needs a watchdog.</div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 4 ================= -->
+    <section id="s4">
+      <h2><span class="num">4</span> After the captures: ESP32-C6 tests</h2>
+      <p class="lede">These run only after Step 0 says the levels are safe and Step 3 confirms which pin carries which direction.</p>
+      <div class="callout ok"><strong>Decided (2026-11-26): the ESP32-C6 is the only controller.</strong> In the final install the handset is unplugged and the RF remote isn't used. The handset is only a reference for the Step 3 captures. No bus sharing, no middle-man proxy.</div>
+      <div class="grid2">
+        <div class="card"><strong>1. Listen only</strong><p class="small" style="margin-bottom:0">ESP RX on terminal 4 (box status) through a BSS138 level shifter (the bus is 5 V). Decode the height live over USB serial.</p></div>
+        <div class="card"><strong>2. Inject, handset unplugged</strong><p class="small" style="margin-bottom:0">ESP TX → pin 2 (handset→box line). Walk the opcode table: <code>E1/E2/E3</code>, <code>D1–D7</code>, plus a timeout test.</p></div>
+        <div class="card"><strong>3. Button lines</strong><p class="small" style="margin-bottom:0">Does the box move on the serial command alone, or does it also need terminal 1 (Up) / terminal 8 (Down) held low like the handset does? If so, the ESP drives them open-drain through shifter channels 3 and 4.</p></div>
+        <div class="card"><strong>4. Careful fuzz</strong><p class="small" style="margin-bottom:0">Try unknown <code>C*</code>/<code>D*</code>/<code>E*</code> opcodes one at a time, with a hand on the power switch. This looks for a go-to-height or settings command.</p></div>
+      </div>
+      <div class="split" style="margin-top:16px">
+        <div class="card">
+          <h3 style="margin-top:0">Board: Seeed Studio XIAO ESP32C6</h3>
+          <p class="small">All four signals use the bottom header row, next to 3V3 and GND. Mapping from <a href="https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/">Seeed's pin map</a>.</p>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>XIAO</th><th>GPIO</th><th>Shifter</th><th>Lift terminal</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td>3V3</td><td>—</td><td>LV</td><td>—</td><td>low-side reference</td></tr>
+              <tr><td>GND</td><td>—</td><td>GND</td><td><span class="sw" style="--c:#9e9e9e"></span>3 (gray)</td><td>common ground</td></tr>
+              <tr><td><strong>D9</strong></td><td>GPIO20</td><td>LV2 ↔ HV2</td><td><span class="sw" style="--c:#9b3f8f"></span>4 (purple)</td><td>UART1 RX: box status</td></tr>
+              <tr><td><strong>D8</strong></td><td>GPIO19</td><td>LV3 ↔ HV3</td><td><span class="sw" style="--c:#f7f7f7"></span>2 (white)</td><td>UART1 TX: commands</td></tr>
+              <tr><td><strong>D7</strong></td><td>GPIO17</td><td>LV4 ↔ HV4</td><td><span class="sw" style="--c:#151515"></span>1 (black)</td><td>Up line, open-drain (if needed)</td></tr>
+              <tr><td><strong>D10</strong></td><td>GPIO18</td><td>LV1 ↔ HV1</td><td><span class="sw" style="--c:#f28a2e"></span>8 (orange)</td><td>Down line, open-drain (if needed)</td></tr>
+              <tr><td>—</td><td>—</td><td>HV</td><td><span class="sw" style="--c:#1f5fd6"></span>5 (blue)</td><td>high-side reference (+5 V)</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <ul class="small">
+            <li><strong>D6 (GPIO16) stays unused.</strong> The chip's ROM prints boot messages on it, which would reach the box at every reset.</li>
+            <li>Console goes to the XIAO's USB-C, which is the chip's own USB Serial/JTAG, not UART0.</li>
+            <li>No strapping pins used (those are GPIO8, 9 = BOOT, 15 = LED); GPIO3 and GPIO14 run the antenna switch.</li>
+            <li><strong>Every line idles inactive:</strong> the shifter's 10 kΩ pull-ups hold all four lines high while the ESP resets or is off.</li>
+          </ul>
+          <div class="callout warn" style="margin-bottom:0"><strong>Power from USB only for now.</strong> Never feed the lift's +5 V into VBUS while USB is connected. Seeed says an external supply needs a diode, cathode at the 5V pin.</div>
+        </div>
+        <figure class="figure">
+          <div class="frame" data-zoom><img src="{{IMG:xiao-esp32c6-back.jpg}}" alt="Back of the Seeed XIAO ESP32C6. Bottom header row, left to right with USB-C on the left: VBUS, GND, 3V3, D10, D9, D8, D7." width="1500" height="2000" loading="lazy"></div>
+          <figcaption>The XIAO from the back, USB-C on the left. Bottom row: VBUS, GND, 3V3, D10, D9, D8, D7.</figcaption>
+        </figure>
+      </div>
+      <figure class="figure" style="position:static; margin-top:16px">
+        <div class="frame" data-zoom>{{SVG:esp-wiring}}</div>
+        <figcaption>Picture 4: XIAO → level shifter → breakout B. Channel order follows the shifter's pin order to keep crossings low. Dashed Up/Down lines: only if test 3 shows the box needs them. Click to enlarge.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= STEP 5 ================= -->
+    <section id="s5">
+      <h2><span class="num">5</span> Where this is heading: Apple Home, no bridge</h2>
+      <div class="card decision">
+        <p style="margin-top:0"><strong>Decided (2026-11-26): Matter via esp-matter on the ESP32-C6.</strong> Apple Home pairs it directly by QR code, as a window covering with up, down, stop and a % slider. It also works with Google Home, Alexa and Home Assistant. It can run over Wi-Fi or Thread; Thread needs a HomePod mini or Apple TV 4K as the border router.</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Apple Home action</th><th>What the firmware does</th></tr></thead>
+          <tbody>
+            <tr><td>Lift % (0 = TV hidden, 100 = TV up)</td><td>Read from the streamed height. A build flag inverts it for ceiling/drop-down mounts.</td></tr>
+            <tr><td>Open / Close</td><td>Hold <code>E1</code> / <code>E2</code> until the limit, or use presets as end points.</td></tr>
+            <tr><td>Stop</td><td>Send <code>E3</code>.</td></tr>
+            <tr><td>Go to %</td><td>Closed loop: hold the direction while watching height, then release just before the target. Overshoot is calibrated from captures 07 and 08.</td></tr>
+            <tr><td>Hardware presets 1–4</td><td>Extra Matter endpoints, or simply Home scenes at fixed percentages.</td></tr>
+            <tr><td>Safety</td><td>A watchdog caps every move at full-travel time + 20%. Every code path ends a move with <code>E3</code>.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="zoom"><button class="btn" type="button" id="zoomClose">Close</button><div id="zoomBody"></div></dialog>
+
+<script>
+(function () {
+  function load(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  // theme
+  var themeBtn = document.getElementById('themeBtn');
+  var theme = load('vevor.theme', null);
+  if (theme) document.documentElement.setAttribute('data-theme', theme);
+  themeBtn.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next); save('vevor.theme', next);
+  });
+
+  // readings
+  var readings = load('vevor.readings', {});
+  function verdict(pin, v) {
+    if (v === '' || v === undefined || isNaN(v)) return ['', ''];
+    v = parseFloat(v);
+    if (v > 5.5) return ['v-danger', 'STOP: over 5.5 V. Connect nothing to this pin.'];
+    if (pin === '5') {
+      if (v >= 4.5) return ['v-ok', 'Good: 5 V supply, and your numbering is right.'];
+      return ['v-warn', 'Expected about 5 V. Check the ground clip and power, then do test 2 in Picture 2 (mirrored numbering).'];
+    }
+    if (v < 0.3) return ['', 'Low: ground, unused, or held low.'];
+    if (v < 3.0) return ['v-warn', 'Floating or drifting. Note it; the analyzer will show more.'];
+    if (v <= 3.45) return ['v-ok', '3.3 V logic: the ESP32 can connect directly.'];
+    if (v < 4.5) return ['v-warn', 'In between: maybe a busy 5 V line. The analyzer will tell.'];
+    return ['v-warn', '5 V logic: the ESP32 needs a divider on this pin.'];
+  }
+  document.querySelectorAll('.readings tr[data-pin]').forEach(function (tr) {
+    var pin = tr.getAttribute('data-pin'), input = tr.querySelector('input'), out = tr.querySelector('.verdict');
+    function render() {
+      var r = verdict(pin, input.value.trim().replace(',', '.'));
+      out.className = 'verdict ' + r[0]; out.textContent = r[1];
+    }
+    if (readings[pin] !== undefined) input.value = readings[pin];
+    render();
+    input.addEventListener('input', function () { readings[pin] = input.value; save('vevor.readings', readings); render(); });
+  });
+  document.getElementById('copyReadings').addEventListener('click', function () {
+    var colors = {1:'black',2:'white',4:'purple',5:'blue',6:'green',7:'yellow',8:'orange'};
+    var lines = ['Multimeter readings on breakout A (black probe on terminal 3, gray):'];
+    ['1','2','4','5','6','7','8'].forEach(function (p) { lines.push('terminal ' + p + ' (' + colors[p] + '): ' + (readings[p] ? readings[p] + ' V' : '(not measured)')); });
+    var text = lines.join('\n'), status = document.getElementById('copyStatus');
+    function done(ok) { status.textContent = ok ? 'Copied. Paste it into the chat.' : 'Copy failed. Select the table manually.'; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+
+  // capture matrix
+  var ticks = load('vevor.matrix', {});
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.matrix input[type=checkbox]'));
+  function updateCount() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById('matrixCount').textContent = n + ' of ' + boxes.length + ' captured';
+    document.getElementById('matrixBar').style.width = (100 * n / boxes.length) + '%';
+  }
+  boxes.forEach(function (b, i) {
+    b.checked = !!ticks[i]; b.closest('tr').classList.toggle('done', b.checked);
+    b.addEventListener('change', function () { ticks[i] = b.checked; save('vevor.matrix', ticks); b.closest('tr').classList.toggle('done', b.checked); updateCount(); });
+  });
+  document.getElementById('resetMatrix').addEventListener('click', function () {
+    ticks = {}; save('vevor.matrix', ticks);
+    boxes.forEach(function (b) { b.checked = false; b.closest('tr').classList.remove('done'); }); updateCount();
+  });
+  updateCount();
+
+  // copy buttons on code blocks
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var b = document.createElement('button'); b.className = 'btn copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', function () {
+      var t = pre.querySelector('code').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
+    });
+    pre.appendChild(b);
+  });
+
+  // zoom diagrams
+  var dlg = document.getElementById('zoom'), body = document.getElementById('zoomBody');
+  document.querySelectorAll('[data-zoom]').forEach(function (f) {
+    f.addEventListener('click', function () { body.innerHTML = f.innerHTML; if (dlg.showModal) dlg.showModal(); });
+  });
+  document.getElementById('zoomClose').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  // active TOC link
+  var links = document.querySelectorAll('nav.toc a');
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>

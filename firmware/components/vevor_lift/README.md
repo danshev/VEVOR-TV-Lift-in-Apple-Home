@@ -1,0 +1,19 @@
+# vevor_lift: hardware-independent lift logic
+
+Plain C with no ESP-IDF calls. Both firmwares use it as an ESP-IDF component,
+and it builds on a desktop for tests.
+
+| File | What it does |
+|---|---|
+| `vevor_proto` | Parses the box's 6-byte status frames (`55 AA TT LL HH SS`) |
+| `lift_ctrl` | Go-to-height controller: start once, release early by the coast distance, re-send release until stopped, plus watchdog, stall and limit handling. Also maps heights to Matter percentages |
+| `lift_sim` | A simulated box. It takes E1/E2/E3 and emits status frames every 75 ms, with fault injection for tests |
+
+Tests:
+
+```bash
+cd test
+cc -Wall -Wextra -I../include ../src/*.c ctrl_test.c -o /tmp/ctrl_test && /tmp/ctrl_test     # 41 checks
+sigrok-cli -i ../../../../captures/03_boot_then_reset.sr -P uart:rx=D3:baudrate=9600 -B uart=rx > /tmp/bytes.bin
+cc -I../include ../src/vevor_proto.c parser_test.c -o /tmp/parser_test && /tmp/parser_test /tmp/bytes.bin
+```

@@ -1,0 +1,14 @@
+# Upstream reference clone (yepher/vevor_tv_lift_control, via the danshev fork).
+# It has its own git history; it isn't part of this project.
+/vevor_tv_lift_control/
+
+# ESP-IDF build output and generated files
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+
+# Local logs and OS/editor clutter
+*.log
+.DS_Store
+__pycache__/

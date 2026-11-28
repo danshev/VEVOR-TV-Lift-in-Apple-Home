@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 730" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="960" height="730" fill="#ffffff"/>
+<text x="32" y="44" font-size="24" font-weight="700" fill="#1a1a1a">Step 0: Measure each terminal with the multimeter</text>
+<text x="32" y="70" font-size="15" fill="#555">Lift plugged into the wall. Handset unplugged. Loose ribbon ends spread apart so they can't touch.</text>
+<g transform="translate(300,130)"><path d="M200 0 L 200 -40" stroke="#dcdcdc" stroke-width="12" stroke-linecap="round"/>
+<rect x="170" y="0" width="60" height="62" rx="5" fill="#f4f4f4" stroke="#bdbdbd"/>
+<polygon points="120,60 280,60 280,100 392,112 392,172 8,172 8,112 120,100" fill="#1f1f1f"/>
+<rect x="0" y="170" width="400" height="115" rx="4" fill="#3fae5a" stroke="#2a7f3f" stroke-width="2"/>
+<rect x="2" y="172" width="396" height="30" fill="#4fbf69"/>
+<circle cx="25" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="15" y1="226" x2="35" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="14" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="25" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<path d="M25 285 L 25 325" stroke="#151515" stroke-width="5" fill="none" />
+<circle cx="75" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="65" y1="226" x2="85" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="64" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="75" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<path d="M75 285 L 75 325" stroke="#8a8a8a" stroke-width="7" fill="none" /><path d="M75 285 L 75 325" stroke="#f7f7f7" stroke-width="5" fill="none" />
+<circle cx="125" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="115" y1="226" x2="135" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="114" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="125" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<path d="M125 285 L 125 325" stroke="#9e9e9e" stroke-width="5" fill="none" />
+<circle cx="175" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="165" y1="226" x2="185" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="164" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="175" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<path d="M175 285 L 175 325" stroke="#9b3f8f" stroke-width="5" fill="none" />
+<circle cx="225" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="215" y1="226" x2="235" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="214" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="225" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<path d="M225 285 L 225 325" stroke="#1f5fd6" stroke-width="5" fill="none" />
+<circle cx="275" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="265" y1="226" x2="285" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="264" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="275" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<path d="M275 285 L 275 325" stroke="#16a06a" stroke-width="5" fill="none" />
+<circle cx="325" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="315" y1="226" x2="335" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="314" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="325" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<path d="M325 285 L 325 325" stroke="#ecc813" stroke-width="5" fill="none" />
+<circle cx="375" cy="232" r="15" fill="#d5ddd5" stroke="#2a7f3f"/>
+<line x1="365" y1="226" x2="385" y2="238" stroke="#777" stroke-width="3"/>
+<rect x="364" y="254" width="22" height="22" rx="3" fill="#2a7f3f"/>
+<text x="375" y="270" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<path d="M375 285 L 375 325" stroke="#f28a2e" stroke-width="5" fill="none" /></g>
+<text x="515" y="108" font-size="13" fill="#333">white patch cable → VEVOR box</text>
+<text x="710" y="366" font-size="12" fill="#2a7f3f">screws face you</text>
+<text x="325" y="480" font-size="12" font-weight="700" fill="#6a1b9a" text-anchor="middle">Up line</text>
+<text x="325" y="495" font-size="11" fill="#777" text-anchor="middle">black</text>
+<text x="375" y="480" font-size="12" font-weight="700" fill="#1565c0" text-anchor="middle">data</text>
+<text x="375" y="495" font-size="11" fill="#777" text-anchor="middle">white</text>
+<text x="425" y="480" font-size="12" font-weight="700" fill="#000" text-anchor="middle">GND</text>
+<text x="425" y="495" font-size="11" fill="#777" text-anchor="middle">gray</text>
+<text x="475" y="480" font-size="12" font-weight="700" fill="#2e7d32" text-anchor="middle">data</text>
+<text x="475" y="495" font-size="11" fill="#777" text-anchor="middle">purple</text>
+<text x="525" y="480" font-size="12" font-weight="700" fill="#c62828" text-anchor="middle">+5 V</text>
+<text x="525" y="495" font-size="11" fill="#777" text-anchor="middle">blue</text>
+<text x="575" y="480" font-size="12" font-weight="700" fill="#666" text-anchor="middle">pull-up</text>
+<text x="575" y="495" font-size="11" fill="#777" text-anchor="middle">green</text>
+<text x="625" y="480" font-size="12" font-weight="700" fill="#666" text-anchor="middle">0 V</text>
+<text x="625" y="495" font-size="11" fill="#777" text-anchor="middle">yellow</text>
+<text x="675" y="480" font-size="12" font-weight="700" fill="#6a1b9a" text-anchor="middle">Down line</text>
+<text x="675" y="495" font-size="11" fill="#777" text-anchor="middle">orange</text>
+<text x="500" y="520" font-size="11.5" fill="#888" text-anchor="middle" font-style="italic">Measured: terminal N = RJ45 pin N (not mirrored). Bus is 5 V logic.</text>
+<g transform="translate(40,150)">
+<rect width="190" height="240" rx="18" fill="#f2c230" stroke="#b58e14" stroke-width="2"/>
+<rect x="20" y="16" width="150" height="54" rx="6" fill="#c7d4b8" stroke="#6b7a5c"/>
+<text x="95" y="54" font-size="28" font-family="Menlo, monospace" fill="#222" text-anchor="middle">5.02</text>
+<text x="95" y="92" font-size="11.5" fill="#333" text-anchor="middle">dial: DC volts (V⎓ / DCV)</text>
+<text x="95" y="106" font-size="11.5" fill="#333" text-anchor="middle">20 V range if not auto</text>
+<circle cx="95" cy="155" r="32" fill="#333"/>
+<line x1="95" y1="155" x2="118" y2="132" stroke="#f2c230" stroke-width="6" stroke-linecap="round"/>
+<text x="128" y="130" font-size="14" font-weight="700" fill="#222">V⎓</text>
+<circle cx="50" cy="218" r="9" fill="#d32f2f"/><text x="64" y="222" font-size="11" fill="#333">VΩ</text>
+<circle cx="140" cy="218" r="9" fill="#111"/><text x="154" y="222" font-size="11" fill="#333">COM</text>
+</g>
+<path d="M180 368 L 180 430 L 441 430 L 441 374 L 429 365" stroke="#111" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M90 368 L 90 444 L 541 444 L 541 374 L 529 365" stroke="#d32f2f" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="429" cy="365" r="4" fill="#111"/><circle cx="529" cy="365" r="4" fill="#d32f2f"/>
+<g font-size="14" fill="#1a1a1a">
+<rect x="30" y="548" width="900" height="160" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="50" y="578" font-weight="700">1. Black probe → terminal 3 (gray wire). Leave it there.</text>
+<text x="50" y="598" fill="#555" font-size="13">Use an alligator clip, or tighten the black lead under the screw.</text>
+<text x="50" y="630" font-weight="700">2. Red probe → terminal 5 (blue wire) first. Expect about +5 V.</text>
+<text x="50" y="650" fill="#555" font-size="13">Proves your numbering matches the RJ45 pins.</text>
+<text x="50" y="668" fill="#555" font-size="13">No 5 V? Do test 2 in Picture 2.</text>
+<text x="520" y="578" font-weight="700">3. Then red on 1, 2, 4, 6, 7 and 8.</text>
+<text x="520" y="598" fill="#555" font-size="13">Touch the metal screw head. A flickering last digit</text>
+<text x="520" y="614" fill="#555" font-size="13">is normal on data pins: the box streams constantly.</text>
+<text x="520" y="650" font-weight="700" fill="#c62828">4. Any terminal over 5.5 V → stop.</text>
+<text x="520" y="670" fill="#c62828" font-size="13">Connect nothing else to it.</text>
+</g>
+</svg>

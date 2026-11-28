@@ -1,0 +1,125 @@
+# VEVOR TV lift as a Matter accessory (Thread, Seeed XIAO ESP32C6)
+
+Puts the lift in Apple Home as a native Matter **Window Covering**. No bridge
+and no Home Assistant are needed.
+
+- **100 % in Apple Home = TV fully raised**, 0 % = fully lowered.
+- You get up, down and stop buttons, plus a position slider. Siri and automations work too.
+- It runs over **Thread**. You need an Apple TV 4K or HomePod (mini) as the home hub and border router.
+
+> **Status:** the lift is **simulated** (`LIFT_SIMULATED 1` in
+> `main/lift_service.cpp`). The Matter side, pairing and the motion controller
+> are tested end-to-end in Apple Home. The UART transport to the real box is
+> next. It needs the capture-plan measurements from a working lift: top and
+> bottom heights, speed, coast, and dead-man behaviour.
+
+## How it fits together
+
+```
+Apple Home ──Matter/Thread──▶ WindowCovering cluster (connectedhomeip)
+                                   │ HandleMovement / HandleStopMotion
+                                   ▼
+                              LiftDelegate (main/lift_service.cpp)
+                                   │ lift_ctrl_go_to / lift_ctrl_stop   (mutex)
+                                   ▼
+ lift task, every 20 ms:  box frames ──▶ lift_ctrl (go-to-height state machine)
+                                         │ UP / DOWN / RELEASE
+                                         ▼
+                          transport: simulator today, UART on D8/D9 next
+                                   │
+                                   └─ ScheduleWork ─▶ Current/Target position attributes
+```
+
+- **[`../components/vevor_lift`](../components/vevor_lift)** holds the
+  hardware-independent C. There's no ESP-IDF in it, so it builds and is tested
+  on a desktop:
+  - `vevor_proto`: status-frame parser, checked against real captures.
+  - `lift_ctrl`: the motion controller.
+  - `lift_sim`: a simulated box that speaks the same protocol.
+- **The controller runs in its own task.** That way its safety checks don't
+  depend on the Matter stack being responsive:
+  - it refuses to move without fresh frames, or in rSt or error states
+  - every move ends with Release, re-sent until the box reports it has stopped
+  - it stops if frames stop arriving, if the lift doesn't start, if it stalls, or if a move runs too long
+  - a full raise or lower lets the box stop at its own limit
+- **Matter positions are inverted.** In Matter, 0 = open (raised) and 10000 =
+  closed (lowered); Apple Home displays 100 − that.
+
+## Build, flash, pair
+
+```bash
+source ../../tools/esp-env.sh        # ESP-IDF v6.0.2 + esp-matter release/v1.6.1
+idf.py set-target esp32c6
+idf.py build
+idf.py -p /dev/cu.usbmodemXXXX erase-flash flash monitor
+```
+
+- The binary is about 1.7 MB and fits esp-matter's standard 4 MB OTA layout
+  (`partitions.csv`, two 1.9 MB slots).
+- **Pairing codes are printed at boot.** This build uses Matter's public
+  development credentials:
+  - QR code: [`docs/pairing-qr-dev.png`](docs/pairing-qr-dev.png) (`MT:Y.K9042C00KA0648G00`)
+  - manual code: **3497-011-2332**
+- **Apple Home warns "Uncertified Accessory".** Choose *Add Anyway*.
+- **Factory reset:** hold BOOT for 5 s and release, or type
+  `matter esp factoryreset` on the console.
+
+## Two Thread settings that matter
+
+Both are in `sdkconfig.defaults`:
+
+1. **`CONFIG_LWIP_HOOK_IP6_SELECT_SRC_ADDR_CUSTOM=y`.** OpenThread picks the
+   IPv6 source address, as ESP-IDF's own OpenThread examples do. Otherwise
+   lwIP may answer an off-mesh peer from the mesh-local address, which border
+   routers drop.
+2. **No lwIP route hooks.** esp-matter's *Wi-Fi* defaults enable
+   `CONFIG_ENABLE_ROUTE_HOOK`, a Wi-Fi workaround. Don't merge those into a
+   Thread build.
+
+## Troubleshooting: pairing stalls at "Connecting…" / "Setting Up…"
+
+**Symptom.** The device log shows the following, then the iPhone eventually gives up:
+
+```
+OpCreds: successfully created fabric index 0x1 via AddNOC
+Mle: Role detached -> child
+CASE Server received Sigma1 message
+Sent Sigma2 msg
+Msg Retransmission ... failure (max retries:4)
+```
+
+**What it means.** The accessory joined Thread, but its replies never reach
+the **iPhone**, which runs that step of commissioning over Wi-Fi.
+
+**Cause we hit.** Two non-Apple Thread border routers (OpenThread Border Router
+firmware, probably Aqara hubs) sat on a separate IoT SSID.
+- Every border router advertises a route to all private LAN addresses (`fc00::/7`).
+- OpenThread breaks ties by taking the first one listed in the network data, which was one of those.
+- So all Thread → iPhone traffic went to a router that couldn't reach the
+  iPhone's SSID.
+- Accessories that were already paired kept working, because the hubs reach them over the mesh.
+
+**Fix.** Pair with the iPhone joined to the *same Wi-Fi network as those border
+routers*, then switch back. Long term, put all Thread border routers on the same
+network as your iPhone and hubs, or route IPv6 between the networks.
+
+**How to tell.** This build has the OpenThread CLI on the USB console:
+- `matter esp ot_cli parent`
+- `... netdata show`
+- `... ping <iPhone IPv6>`: the iPhone's address is in Settings → Wi-Fi → ⓘ.
+  Pinging the internet via NAT64 (`<OMR prefix>:ffff::808:808`) shows whether
+  the accessory side is healthy.
+
+The Thread Group's *Thread Network Diagnostics* iOS app lists every border
+router and its firmware.
+
+## Next steps
+
+- [ ] UART transport: TX D8/GPIO19 → terminal 2, RX D9/GPIO20 ← terminal 4
+      ([wiring](../../notes/img/esp-wiring.svg)). It replaces the simulator.
+- [ ] Calibrate from a working lift: `bottom`, `top`, `coast`, speed, timeouts.
+- [ ] After a power cut the box shows rSt. Decide whether Home's "close" should
+      run the Down-hold reset (no handset is plugged in).
+- [ ] Capture 15 (dead-man): confirm the box keeps moving without repeated
+      frames. The controller assumes it does, as the handset sends E1/E2 once.
+- [ ] Before release: real device credentials, and trim console logging.
