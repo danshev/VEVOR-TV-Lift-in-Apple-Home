@@ -7,8 +7,8 @@ and no Home Assistant are needed.
 - You get up, down and stop buttons, plus a position slider. Siri and automations work too.
 - It runs over **Thread**. You need an Apple TV 4K or HomePod (mini) as the home hub and border router.
 
-> **Status:** the lift is **simulated** (`LIFT_SIMULATED 1` in
-> `main/lift_service.cpp`). The Matter side, pairing and the motion controller
+> **Status:** the lift is **simulated** (menuconfig → *VEVOR lift I/O* →
+> *Simulated box*, the default). The Matter side, pairing and the motion controller
 > are tested end-to-end in Apple Home. The UART transport to the real box is
 > next. It needs the capture-plan measurements from a working lift: top and
 > bottom heights, speed, coast, and dead-man behaviour.
@@ -36,6 +36,10 @@ Apple Home ──Matter/Thread──▶ WindowCovering cluster (connectedhomeip)
   - `vevor_proto`: status-frame parser, checked against real captures.
   - `lift_ctrl`: the motion controller.
   - `lift_sim`: a simulated box that speaks the same protocol.
+- **[`../components/vevor_lift_io`](../components/vevor_lift_io)** is the
+  ESP-IDF side: one transport (simulated box today, UART next) plus the
+  calibration, both set in menuconfig under *VEVOR lift I/O*. Other apps that
+  embed the lift use these two components and add only their own glue.
 - **The controller runs in its own task.** That way its safety checks don't
   depend on the Matter stack being responsive:
   - it refuses to move without fresh frames, or in rSt or error states

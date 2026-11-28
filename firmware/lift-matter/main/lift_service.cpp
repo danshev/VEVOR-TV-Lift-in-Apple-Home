@@ -11,48 +11,16 @@
 #include <freertos/task.h>
 #include <platform/PlatformManager.h>
 
-extern "C" {
-#include "lift_ctrl.h"
-#include "lift_sim.h"
-}
+#include "lift_io.h"
 
 using namespace chip::app::Clusters;
 using namespace chip::app::Clusters::WindowCovering;
 
 static const char *TAG = "lift";
 
-// ---------------------------------------------------------------------------
-// Configuration. Heights are yepher's measured range (73.0 to 173.0 cm at 44
-// counts/cm). Speed, coast and timeouts are placeholders until the replacement
-// lift is measured (capture plan section 3).
-// ---------------------------------------------------------------------------
-static const lift_cfg_t kCfg = {
-    .bottom = 3212,
-    .top = 7613,
-    .coast = 22,               // ~5 mm
-    .tolerance = 22,           // ~5 mm
-    .frame_timeout_ms = 400,   // ~5 missed frames
-    .start_timeout_ms = 1500,
-    .stall_ms = 1200,
-    .max_move_ms = 90000,
-    .release_retry_ms = 300,
-    .settle_ms = 250,
-};
-
-// The simulated box. Set to 0 once the UART transport replaces it.
-#define LIFT_SIMULATED 1
-static const lift_sim_cfg_t kSimCfg = {
-    .bottom = 3212,
-    .top = 7613,
-    .start_height = 3212,
-    .speed_cps = 110,          // ~2.5 cm/s: a full raise takes ~40 s
-    .coast = 22,
-    .frame_period_ms = 75,
-    .start_in_rst = false,
-};
-
-static const uint8_t kOpcode[] = {0x00, 0xE1, 0xE2, 0xE3};  // indexed by lift_send_t
-static const char *kSendName[] = {"", "UP (E1)", "DOWN (E2)", "RELEASE (E3)"};
+// Calibration, timeouts and the transport (simulated box or UART) come from the
+// vevor_lift_io component; set them in menuconfig under "VEVOR lift I/O".
+static lift_cfg_t kCfg;
 
 // ---------------------------------------------------------------------------
 // Shared state: written by the lift task, read by the Matter thread.
@@ -67,7 +35,6 @@ struct snapshot_t {
 
 static SemaphoreHandle_t s_mutex;
 static lift_ctrl_t s_ctrl;
-static lift_sim_t s_sim;
 static snapshot_t s_snap;
 static chip::EndpointId s_endpoint;
 
@@ -174,22 +141,6 @@ Delegate *lift_service_delegate()
 // ---------------------------------------------------------------------------
 // Lift task: the control loop.
 // ---------------------------------------------------------------------------
-static void transport_send(lift_send_t out)
-{
-#if LIFT_SIMULATED
-    lift_sim_command(&s_sim, kOpcode[out]);
-#else
-#error "UART transport not written yet: send 55 AA op op op on D8 (GPIO19)"
-#endif
-}
-
-static bool transport_poll(uint32_t now, vevor_frame_t *f)
-{
-#if LIFT_SIMULATED
-    return lift_sim_step(&s_sim, now, f);
-#endif
-}
-
 static void lift_task(void *)
 {
     TickType_t wake = xTaskGetTickCount();
@@ -204,12 +155,12 @@ static void lift_task(void *)
 
         xSemaphoreTake(s_mutex, portMAX_DELAY);
         vevor_frame_t f;
-        if (transport_poll(now, &f) && (f.kind == VEVOR_STATUS || f.kind == VEVOR_HEARTBEAT)) {
+        if (lift_io_poll(now, &f) && (f.kind == VEVOR_STATUS || f.kind == VEVOR_HEARTBEAT)) {
             lift_ctrl_on_frame(&s_ctrl, f.kind == VEVOR_STATUS, f.height, f.ss, now);
         }
         lift_send_t out = lift_ctrl_tick(&s_ctrl, now);
         if (out != LIFT_SEND_NONE) {
-            transport_send(out);
+            lift_io_send(out);
         }
         s_snap = {s_ctrl.have_frame, s_ctrl.height, s_ctrl.ss, s_ctrl.phase, s_ctrl.last_end};
         snapshot_t s = s_snap;
@@ -217,7 +168,7 @@ static void lift_task(void *)
         xSemaphoreGive(s_mutex);
 
         if (out != LIFT_SEND_NONE) {
-            ESP_LOGI(TAG, "send %s at height %u", kSendName[out], s.height);
+            ESP_LOGI(TAG, "send %s at height %u", lift_io_send_name(out), s.height);
         }
         bool phase_changed = s.phase != logged_phase;
         if (phase_changed) {
@@ -250,11 +201,12 @@ void lift_service_init(chip::EndpointId endpoint)
 {
     s_endpoint = endpoint;
     s_mutex = xSemaphoreCreateMutex();
+    lift_io_ctrl_cfg(&kCfg);
     lift_ctrl_init(&s_ctrl, &kCfg);
-#if LIFT_SIMULATED
-    lift_sim_init(&s_sim, &kSimCfg, now_ms());
-    ESP_LOGW(TAG, "SIMULATED lift: no UART, nothing is transmitted to a real box");
-#endif
+    lift_io_init(now_ms());
+    if (lift_io_simulated()) {
+        ESP_LOGW(TAG, "SIMULATED lift: no UART, nothing is transmitted to a real box");
+    }
 }
 
 void lift_service_start()

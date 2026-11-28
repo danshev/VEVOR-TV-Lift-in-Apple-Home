@@ -3,7 +3,7 @@
 // Apple Home shows it as a window covering: 100 % = TV fully raised, 0 % =
 // fully lowered, with up / down / stop and a position slider.
 //
-// Status: the lift is SIMULATED (see lift_service.cpp, LIFT_SIMULATED). The real
+// Status: the lift is SIMULATED (menuconfig: "VEVOR lift I/O"). The real
 // UART transport replaces the simulator once the replacement lift is measured.
 //
 // Pairing: the setup QR code / manual code is printed on the USB console at

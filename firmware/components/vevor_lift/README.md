@@ -13,7 +13,22 @@ Tests:
 
 ```bash
 cd test
-cc -Wall -Wextra -I../include ../src/*.c ctrl_test.c -o /tmp/ctrl_test && /tmp/ctrl_test     # 41 checks
+cc -Wall -Wextra -I../include ../src/*.c ctrl_test.c -o /tmp/ctrl_test && /tmp/ctrl_test     # 48 checks
 sigrok-cli -i ../../../../captures/03_boot_then_reset.sr -P uart:rx=D3:baudrate=9600 -B uart=rx > /tmp/bytes.bin
 cc -I../include ../src/vevor_proto.c parser_test.c -o /tmp/parser_test && /tmp/parser_test /tmp/bytes.bin
+```
+
+## Using it from another app
+
+Apps that embed the lift (this repo's `lift-matter`, or a private build that adds
+more axes) depend on this component and on [`../vevor_lift_io`](../vevor_lift_io),
+which adds the transport (simulated box or UART) and the calibration in menuconfig.
+With the ESP-IDF component manager, in the app's `main/idf_component.yml`:
+
+```yaml
+dependencies:
+  vevor_lift:
+    path: <path to this repo>/firmware/components/vevor_lift
+  vevor_lift_io:
+    path: <path to this repo>/firmware/components/vevor_lift_io
 ```

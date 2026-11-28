@@ -21,6 +21,7 @@ typedef struct {
     uint16_t coast;            // counts travelled after Release
     uint32_t frame_period_ms;  // the real box sends every 74.6 ms
     bool start_in_rst;         // start like a box after a power cut ("rSt")
+    uint32_t start_delay_ms;   // still for this long after Up/Down from rest (0 = instant)
 } lift_sim_cfg_t;
 
 typedef struct {
@@ -29,6 +30,7 @@ typedef struct {
     int dir;                  // +1 up, -1 down, 0 still
     int last_dir;             // for the TT direction bits
     int32_t coast_left_milli; // >0 while coasting after Release
+    uint32_t delay_left_ms;   // >0 while waiting out the start delay
     bool in_rst;              // waiting for a Down-hold reset
     bool resetting;           // reset drive running (to the bottom)
     uint32_t last_ms;

@@ -131,6 +131,31 @@ static void t_stop_mid_move(void)
     CHECK(lift_sim_height(&r.s) == h, "still moving after stop");
 }
 
+static void t_start_delay(void)
+{
+    printf("box with a 300 ms soft start at 35 mm/s\n");
+    lift_sim_cfg_t sim = SIM;
+    sim.speed_cps = 154;  // 35 mm/s
+    sim.start_delay_ms = 300;
+    rig_t r;
+    rig_init(&r, &sim);
+    run(&r, 300);
+    uint32_t t0 = r.t;
+    CHECK(lift_ctrl_go_to(&r.c, CFG.top, r.t), "refused");
+    run(&r, 250);
+    CHECK(lift_sim_height(&r.s) == CFG.bottom, "moved during the start delay");
+    run_until_idle(&r, 90000);
+    CHECK(lift_sim_height(&r.s) == CFG.top, "height %u", lift_sim_height(&r.s));
+    CHECK(r.c.last_end == LIFT_END_ARRIVED, "end=%s", lift_end_name(r.c.last_end));
+    uint32_t ms = r.t - t0;
+    CHECK(ms > 28600 && ms < 31000, "full raise took %u ms", ms);
+    uint16_t target = lift_closed100ths_to_height(&CFG, 5000);
+    CHECK(lift_ctrl_go_to(&r.c, target, r.t), "refused");
+    run_until_idle(&r, 60000);
+    CHECK(absdiff(lift_sim_height(&r.s), target) <= CFG.tolerance, "height %u target %u", lift_sim_height(&r.s), target);
+    printf("    full raise %u ms\n", ms);
+}
+
 static void t_reversal(void)
 {
     printf("change of mind: going up, then asked to go below the start\n");
@@ -273,6 +298,7 @@ int main(void)
     t_go_to_middle();
     t_full_raise_and_lower();
     t_stop_mid_move();
+    t_start_delay();
     t_reversal();
     t_retarget_same_direction();
     t_frames_stop();

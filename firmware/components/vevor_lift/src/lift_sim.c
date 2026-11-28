@@ -22,6 +22,9 @@ void lift_sim_command(lift_sim_t *s, uint8_t op)
     switch (op) {
     case 0xE1:  // Up. Ignored while the box needs a reset, as on the real unit.
         if (!s->in_rst && !s->resetting) {
+            if (s->dir == 0) {
+                s->delay_left_ms = s->cfg.start_delay_ms;
+            }
             s->dir = +1;
             s->last_dir = +1;
             s->coast_left_milli = 0;
@@ -31,6 +34,9 @@ void lift_sim_command(lift_sim_t *s, uint8_t op)
         if (s->in_rst) {
             s->in_rst = false;
             s->resetting = true;
+        }
+        if (s->dir == 0) {
+            s->delay_left_ms = s->cfg.start_delay_ms;
         }
         s->dir = -1;
         s->last_dir = -1;
@@ -54,6 +60,14 @@ static void advance(lift_sim_t *s, uint32_t dt_ms)
 {
     if (s->dir == 0) {
         return;
+    }
+    if (s->delay_left_ms > 0) {  // the box's soft start: driving, not moving yet
+        uint32_t d = dt_ms < s->delay_left_ms ? dt_ms : s->delay_left_ms;
+        s->delay_left_ms -= d;
+        dt_ms -= d;
+        if (dt_ms == 0) {
+            return;  // not moving yet (the limit checks below would read "at the limit" as "arrived")
+        }
     }
     if (s->jammed) {  // drives without moving; a Release still ends the attempt
         if (s->coast_left_milli > 0) {

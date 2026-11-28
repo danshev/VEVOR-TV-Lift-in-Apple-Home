@@ -1,0 +1,61 @@
+menu "VEVOR lift I/O"
+
+    choice VEVOR_LIFT_TRANSPORT
+        prompt "Connection to the lift's control box"
+        default VEVOR_LIFT_SIMULATED
+        help
+            Simulated runs a model of the box on the ESP32, so nothing is wired
+            and nothing is transmitted. UART talks to the real box through the
+            level shifter: TX D8/GPIO19 to terminal 2, RX D9/GPIO20 from terminal 4.
+
+        config VEVOR_LIFT_SIMULATED
+            bool "Simulated box (no wiring)"
+        config VEVOR_LIFT_UART
+            bool "UART to the real box (not written yet)"
+    endchoice
+
+    menu "Calibration"
+        config VEVOR_LIFT_BOTTOM
+            int "Height counts when fully lowered"
+            range 0 65535
+            default 3212
+            help
+                44 counts per cm. The default is yepher's measured 73.0 cm.
+        config VEVOR_LIFT_TOP
+            int "Height counts when fully raised"
+            range 0 65535
+            default 7613
+            help
+                The default is yepher's measured 173.0 cm.
+        config VEVOR_LIFT_COAST
+            int "Counts the lift travels after Release"
+            range 0 1000
+            default 22
+            help
+                Placeholder (about 5 mm) until it's measured on a working lift.
+    endmenu
+
+    menu "Simulator"
+        depends on VEVOR_LIFT_SIMULATED
+
+        config VEVOR_LIFT_SIM_SPEED_MM_S
+            int "Speed while moving, mm/s"
+            range 5 100
+            default 25
+            help
+                25 mm/s gives a 40 s full run. VEVOR-class columns are often
+                quoted near 35 mm/s (28.6 s). Replace with your own timing.
+        config VEVOR_LIFT_SIM_START_DELAY_MS
+            int "Delay before moving after Up/Down, ms"
+            range 0 3000
+            default 0
+        config VEVOR_LIFT_SIM_START_PCT
+            int "Start position, % raised"
+            range 0 100
+            default 0
+        config VEVOR_LIFT_SIM_START_IN_RST
+            bool "Start in rSt, as after a power cut"
+            default n
+    endmenu
+
+endmenu
