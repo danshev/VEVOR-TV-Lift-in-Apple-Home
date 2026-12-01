@@ -7,7 +7,8 @@
 > current unit is faulty (Er1, no Hall signal; see RESEARCH.md §4b). Resume in
 > this order:
 > 1. With the replacement lift, keep the logic analyzer on breakout A and finish
->    the §3 capture matrix (05–12 and 15; 14 is optional).
+>    the §3 capture matrix (05–12 and 15, plus 01b, 02 and 04 on the new unit;
+>    14 is optional). Use the follow-along videos (§3, "Running a capture").
 > 2. Only then unwire the analyzer and wire the XIAO through the level shifter (§4).
 > 3. Run test 1: the listen-only firmware in `firmware/listen-only/` is already
 >    flashed on the XIAO. Then tests 2 (send), 3 (button lines) and 4 (fuzz).
@@ -183,6 +184,52 @@ you pressed each button, so captures can be lined up later.
 Capture 15 is a safety test. Do it with the lift mid-travel and nothing near the
 mechanism. If the box keeps moving with no frames arriving, firmware has to
 guarantee the release frame, and we need a watchdog.
+
+### Running a capture with the follow-along video
+
+Each remaining capture has a full-screen **follow-along video**. It tells you
+what to press next, shows the key on a drawing of the handset, counts you in
+(3-2-1 beeps), and times each hold. One command starts the recording and the
+video together, so the capture's sample clock and the video's **T+ clock**
+(top right) are one timeline. Afterwards the decoder labels every bus frame
+with the step that was on screen.
+
+![A follow-along card: "HOLD ▲ UP", the Up key ringed on the handset drawing, a 1.5 / 3 s hold timer, the lift gauge, and the T+ clock](img/follow-along-card.jpg)
+
+```bash
+python3 tools/capture_session.py --list   # rendered videos; ✓ = already captured
+python3 tools/capture_session.py 05       # checklist → Enter → record + play
+python3 tools/decode_capture.py captures/05_hold_up.sr --session captures/05_hold_up.session.json --hide-repeats
+```
+
+- **Phases.** Every action runs the same way:
+  - amber *get ready*: the voice reads the instruction
+  - 3-2-1 beeps
+  - green *do it* (high tone)
+  - red *let go* (two low beeps)
+  - grey *hands off*
+- **Open-ended steps** ("hold until it stops at the top") show a maximum
+  window. Let go about 3 s after the lift stops; don't wait for the beep.
+- **Don't pause the video.** If something goes wrong, press Ctrl-C in the
+  terminal: the recording is discarded, and the next run starts fresh. A repeat of a
+  finished capture is saved as `<id>_take2`.
+- **Sync.** `capture_session.py` streams sigrok's raw samples and matches
+  ffplay's playback clock against the byte count. That gives the sample index
+  of video t = 0 to within about 0.1 s; it's stored in `<id>.session.json`.
+  The decoder's last section lists, for each cue, the lag to the first handset
+  frame and to the box's first moving frame. A rehearsal without the analyzer:
+  `--driver demo --windowed --mute --out-dir /tmp/x`.
+- **Two stages.**
+  - Stage 1 (02, 01b, 04, 05, 06, 07, 08) uses generous windows.
+  - Then decode 07/08 to get the full-stroke time, and render stage 2 (11, 09, 10, 12, 15) to fit it:
+    ```bash
+    python3 tools/follow_along/render.py --stage 2 --travel-up-s <up> --travel-down-s <down>
+    ```
+  - Session order: 02 → 01b → 04 → 05 → 06 → 07 → 08, then 11 → 09 → 10 → 12 → 15. Each capture starts where the previous one left the lift.
+- **Rendering** (`tools/follow_along/`):
+  - `scenarios.py` holds every cue script.
+  - `render.py` builds each video: cards via headless Chrome, the clock and timers as subtitles, and voice from ElevenLabs (key file via `ELEVENLABS_KEY_FILE`, phrases cached) or `--voice say`.
+  - The videos are regenerable, so they are not committed.
 
 ## 4. After the captures: active tests with the ESP32-C6
 

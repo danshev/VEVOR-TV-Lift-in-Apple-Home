@@ -12,3 +12,8 @@ sdkconfig.old
 *.log
 .DS_Store
 __pycache__/
+
+# Follow-along videos, cards and voice cache (regenerable: tools/follow_along/render.py),
+# and raw streams left by an interrupted capture_session.py run
+captures/follow-along/
+captures/*.bin

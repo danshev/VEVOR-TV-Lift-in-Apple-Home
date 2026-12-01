@@ -11,6 +11,12 @@ Usage:
   decode_capture.py captures/05_hold_up.sr --pin2 D1 --pin4 D3 --extra pin1=D0
   decode_capture.py captures/05_hold_up.sr --summary-only
   decode_capture.py captures/05_hold_up.sr --csv out.csv
+  decode_capture.py captures/05_hold_up.sr --session captures/05_hold_up.session.json --hide-repeats
+
+With --session (written by tools/capture_session.py), every frame also gets its
+time on the follow-along video's T+ clock, the video's cues are interleaved in
+the timeline, and the summary lists the lag from each cue to the first bus
+response.
 
 Default channel map follows notes/CAPTURE_PLAN.md: analyzer channel n (sigrok D(n-1))
 goes to RJ45 pin n, i.e. D1 = pin 2 (box TX), D3 = pin 4 (handset TX), and the
@@ -23,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import shutil
 import statistics
 import subprocess
@@ -226,6 +233,49 @@ def summarize(frames: list[Frame]) -> str:
     return "\n".join(lines)
 
 
+def vt(t: float) -> str:
+    """Seconds -> the video's T+ clock format, mm:ss.s."""
+    sign = "-" if t < 0 else ""
+    t = abs(t)
+    return f"{sign}{int(t // 60):02d}:{t % 60:04.1f}"
+
+
+CUE_PHASES = {"prep": "NEXT", "do": "DO", "manual": "DO", "release": "LET GO", "wait": "WAIT",
+              "observe": "HANDS OFF", "idle": "HANDS OFF", "end": "END"}
+
+
+def load_session(path: str) -> tuple[float, dict]:
+    with open(path) as fh:
+        sess = json.load(fh)
+    return sess["video_t0_sample"] / sess["samplerate"], sess
+
+
+def cue_lags(frames: list[Frame], sess: dict, t0: float) -> str:
+    """For each cued action: lag from GO (and LET GO) to the first handset and box response."""
+    cues = sess["cues"]
+    lines = ["", "## Cue → bus response (video T+ clock)", "",
+             f"Video t=0 is capture t={t0:.3f} s ({sess.get('t0_method', '?')}"
+             + (f", spread {sess['t0_spread_s']} s" if "t0_spread_s" in sess else "") + ").", ""]
+    gos = [s for s in cues["steps"] if s.get("go_s") is not None]
+    cmds = [f for f in frames if f.line == "pin2" and f.kind in ("command", "command?", "sleep", "unknown")]
+    moving = [f for f in frames if f.kind == "status" and f.fields["ss"] & 0x04]
+    for i, s in enumerate(gos):
+        go = s["go_s"]
+        nxt = gos[i + 1]["go_s"] if i + 1 < len(gos) else sess["video_duration_s"] + 1.0
+        lo, hi = t0 + go - 1.0, t0 + nxt - 1.0  # allow pressing up to 1 s early
+        c = next((f for f in cmds if lo <= f.t < hi), None)
+        m = next((f for f in moving if lo <= f.t < hi), None)
+        parts = [f"first handset frame `{c.data.hex(' ').upper()}` ({c.detail}) at {c.t - t0 - go:+.2f} s"
+                 if c else "no handset frame",
+                 f"box moving at {m.t - t0 - go:+.2f} s" if m else "box not moving"]
+        rel = next((p for p in cues["phases"] if p["step"] == s["step"] and p["phase"] == "release"), None)
+        if rel:
+            e3 = next((f for f in cmds if t0 + rel["t0"] - 3.0 <= f.t < hi and f.data[-1:] == b"\xe3"), None)
+            parts.append(f"first E3 {e3.t - t0 - rel['t0']:+.2f} s from the LET GO cue" if e3 else "no E3 seen")
+        lines.append(f"- step {s['step']} **{s['label']}** (GO at T+{vt(go)}): " + "; ".join(parts))
+    return "\n".join(lines)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("capture")
@@ -240,6 +290,7 @@ def main() -> None:
     ap.add_argument("--summary-only", action="store_true")
     ap.add_argument("--hide-repeats", action="store_true", help="collapse identical consecutive frames per line")
     ap.add_argument("--csv", help="also write all frames to this CSV")
+    ap.add_argument("--session", help="session JSON from tools/capture_session.py: adds video T+ times and cues")
     args = ap.parse_args()
 
     if not shutil.which("sigrok-cli"):
@@ -262,29 +313,44 @@ def main() -> None:
         classify(f)
     frames.sort(key=lambda f: f.t)
 
+    t0, sess = load_session(args.session) if args.session else (0.0, None)
+    vcol = (lambda t: f"{vt(t - t0):>9}  ") if sess else (lambda t: "")
+    pad = " " * 11 if sess else ""
+    cue_q = [p for p in sess["cues"]["phases"] if p["phase"] in CUE_PHASES] if sess else []
+
+    def flush_cues(upto: float) -> None:
+        while cue_q and t0 + cue_q[0]["t0"] <= upto:
+            p = cue_q.pop(0)
+            print(f"{t0 + p['t0']:10.4f}  {vt(p['t0']):>9}  ──── step {p['step']} {CUE_PHASES[p['phase']]:<9} {p['label']}")
+
     if not args.summary_only:
         print(f"# {args.capture}  (samplerate {samplerate / 1e6:g} MHz, {args.baud} baud)\n")
-        print(f"{'t (s)':>10}  {'line':<5} {'bytes':<20} decoded")
+        print(f"{'t (s)':>10}  " + (f"{'video T+':>9}  " if sess else "") + f"{'line':<5} {'bytes':<20} decoded")
         last = {}
         repeats = Counter()
         for f in frames:
+            flush_cues(f.t)
             key = (f.line, f.data)
             if args.hide_repeats and last.get(f.line) == f.data:
                 repeats[f.line] += 1
                 continue
             if args.hide_repeats and repeats[f.line]:
-                print(f"{'':>10}  {f.line:<5} {'':<20} … previous frame repeated {repeats[f.line]}×")
+                print(f"{'':>10}  {pad}{f.line:<5} {'':<20} … previous frame repeated {repeats[f.line]}×")
                 repeats[f.line] = 0
             last[f.line] = f.data
-            print(f"{f.t:10.4f}  {f.line:<5} {f.data.hex(' ').upper():<20} {f.kind}: {f.detail}")
+            print(f"{f.t:10.4f}  {vcol(f.t)}{f.line:<5} {f.data.hex(' ').upper():<20} {f.kind}: {f.detail}")
+        flush_cues(1e12)
     print(summarize(frames))
+    if sess:
+        print(cue_lags(frames, sess, t0))
 
     if args.csv:
         with open(args.csv, "w", newline="") as fh:
             w = csv.writer(fh)
-            w.writerow(["t_s", "line", "hex", "kind", "detail"])
+            w.writerow(["t_s", "video_t_s", "line", "hex", "kind", "detail"])
             for f in frames:
-                w.writerow([f"{f.t:.6f}", f.line, f.data.hex(" ").upper(), f.kind, f.detail])
+                w.writerow([f"{f.t:.6f}", f"{f.t - t0:.3f}" if sess else "", f.line, f.data.hex(" ").upper(),
+                            f.kind, f.detail])
 
 
 if __name__ == "__main__":

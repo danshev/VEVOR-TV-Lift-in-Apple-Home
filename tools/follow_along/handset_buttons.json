@@ -1,0 +1,18 @@
+{
+  "_comment": "VEVOR wired handset as seen from above (notes/img/handset.jpg): display on the left, then one row of seven keys. render.py draws it straight-on from this layout.",
+  "display": {"x": 70, "y": 60, "w": 220, "h": 120},
+  "keys": [
+    {"id": "M",    "legend": "M"},
+    {"id": "1",    "legend": "1"},
+    {"id": "2",    "legend": "2"},
+    {"id": "3",    "legend": "3"},
+    {"id": "4",    "legend": "4"},
+    {"id": "up",   "legend": "chevron-up"},
+    {"id": "down", "legend": "chevron-down"}
+  ],
+  "key_size": 120,
+  "key_gap": 22,
+  "keys_x": 330,
+  "body": {"w": 1360, "h": 240, "rx": 70},
+  "photo_crop": {"x": 0, "y": 300, "w": 600, "h": 450}
+}

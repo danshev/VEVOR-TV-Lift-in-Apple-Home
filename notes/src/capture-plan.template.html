@@ -298,6 +298,22 @@ sigrok-cli -d fx2lafw --config samplerate=1M --channels D0,D1,D3,D5,D6,D7 --time
         </div>
         <div class="callout danger" style="margin-bottom:0"><strong>Capture 15 is a safety test.</strong> Do it mid-travel, with nothing and nobody near the mechanism. If the box keeps moving when frames stop, the firmware must always send the release frame and needs a watchdog.</div>
       </div>
+
+      <h3>Running a capture with the follow-along video</h3>
+      <p>Each remaining capture has a full-screen video. It tells you what to press next, rings the key on a drawing of the handset, counts you in with 3-2-1 beeps, and times each hold. One command starts the recording and the video together, so the capture and the video's <strong>T+ clock</strong> (top right) share one timeline. Afterwards the decoder labels every bus frame with the step that was on screen.</p>
+      <figure class="figure" style="position:static">
+        <div class="frame" data-zoom><img src="{{IMG:follow-along-card.jpg}}" alt="A follow-along card: HOLD UP in green, the Up key ringed on a drawing of the handset, a 1.5 of 3 second hold timer and progress bar, the lift gauge, a photo of the handset, and the T+ clock." width="1280" height="720" loading="lazy"></div>
+        <figcaption>A frame from the 05 video, mid-hold. Click to enlarge.</figcaption>
+      </figure>
+      <pre><code>python3 tools/capture_session.py --list   # ✓ = already captured
+python3 tools/capture_session.py 05       # checklist → Enter → record + play
+python3 tools/decode_capture.py captures/05_hold_up.sr --session captures/05_hold_up.session.json --hide-repeats</code></pre>
+      <ul>
+        <li><strong>Every action runs the same way:</strong> amber <em>get ready</em> (the voice reads the instruction), then 3-2-1 beeps, then green <em>do it</em> (high tone), red <em>let go</em> (two low beeps) and grey <em>hands off</em>.</li>
+        <li><strong>"Hold until it stops"</strong> steps show a maximum window. Let go about 3 s after the lift stops; don't wait for the beep.</li>
+        <li><strong>Don't pause the video.</strong> If something goes wrong, press Ctrl-C in the terminal: the recording is discarded, and you just run it again.</li>
+        <li><strong>Two stages.</strong> Stage 1 (02, 01b, 04, 05, 06, 07, 08) uses generous windows. Captures 07 and 08 measure the full-stroke time, and stage 2 (11, 09, 10, 12, 15) is re-rendered to fit it. Run them in that order: each capture starts where the previous one left the lift.</li>
+      </ul>
     </section>
 
     <!-- ================= STEP 4 ================= -->
