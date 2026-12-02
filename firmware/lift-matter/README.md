@@ -7,6 +7,39 @@ and no Home Assistant are needed.
 - You get up, down and stop buttons, plus a position slider. Siri and automations work too.
 - It runs over **Thread**. You need an Apple TV 4K or HomePod (mini) as the home hub and border router.
 
+> [!WARNING]
+> **The lift's motor isn't rated to run continuously.** Treat it as a **10 % duty
+> cycle**: about **2 minutes of running, then 18 minutes of rest**. A full raise plus a
+> full lower is about 90 s, so two round trips in a row would exceed it.
+>
+> **The firmware enforces this.** It counts motor run time against a 120 s allowance,
+> which refills over 18 minutes of rest. The allowance survives reboots and power cuts:
+> it's saved after each move and once a minute while resting. Time with the XIAO
+> unpowered doesn't count as rest.
+> - A move that won't fit is **refused**: the lift doesn't move, and Home's slider jumps
+>   back to where the lift is.
+> - A move already running is never stopped by this limit.
+>
+> **If the lift suddenly ignores Apple Home, check the log for a duty-cycle block.**
+> Connect the XIAO by USB and run:
+>
+> ```bash
+> idf.py -p /dev/cu.usbmodemXXXX monitor --no-reset
+> ```
+>
+> `--no-reset` keeps the XIAO running, so the allowance isn't disturbed. Send the
+> command from Home again, and look for:
+>
+> ```
+> W (165258) lift: Home: go to 0% refused, motor resting (duty cycle): 115 s of 120 s used, try again in 422 s
+> ```
+>
+> Wait the time it gives (at most 18 minutes), then try again. After each move the log
+> also prints `motor run time: N s of 120 s allowance used`.
+>
+> The limits are settings: menuconfig → *VEVOR lift I/O* → *Motor duty cycle*. Use
+> your lift manual's figure if it gives one. Background: [RESEARCH.md §4d](../../notes/RESEARCH.md).
+
 > **Status (2026-12-01): drives the real lift from Apple Home.** Moves land within
 > 10 counts (about 2 mm), and 0 % and 100 % stop at the box's limits. Results are in
 > [RESEARCH.md §4d](../../notes/RESEARCH.md).
@@ -68,6 +101,10 @@ idf.py -p /dev/cu.usbmodemXXXX erase-flash flash monitor
   - QR code: [`docs/pairing-qr-dev.png`](docs/pairing-qr-dev.png) (`MT:Y.K9042C00KA0648G00`)
   - manual code: **3497-011-2332**
 - **Apple Home warns "Uncertified Accessory".** Choose *Add Anyway*.
+- **Accessory details in Home:** Manufacturer *Open-source DIY*, Model *VEVOR TV Lift*,
+  Firmware *0.1.0*. Change them in
+  [`main/matter_project_config.h`](main/matter_project_config.h). The serial number is
+  still `TEST_SN`, from `CONFIG_USE_TEST_SERIAL_NUMBER`.
 - **Factory reset:** hold BOOT for 5 s and release, or type
   `matter esp factoryreset` on the console.
 - **Flashing another app (listen-only, bus-test) wipes the pairing.** Those apps

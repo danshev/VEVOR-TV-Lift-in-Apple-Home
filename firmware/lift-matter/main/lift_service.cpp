@@ -152,8 +152,9 @@ Delegate *lift_service_delegate()
 }
 
 // ---------------------------------------------------------------------------
-// Duty-cycle allowance in flash, so a reboot doesn't reset it. Written once per
-// move. With no clock across a reboot, rest while powered off isn't credited.
+// Duty-cycle allowance in flash, so a reboot doesn't reset it. Written after each
+// move and once a minute while resting. With no clock across a reboot, rest while
+// powered off isn't credited.
 // ---------------------------------------------------------------------------
 static const char *kNvsNs = "vevor_lift";
 static const char *kNvsDuty = "duty_ms";
@@ -190,6 +191,8 @@ static void lift_task(void *)
     uint32_t last_sync = 0;
     uint16_t synced_height = 0;
     bool frames_ok = false;
+    uint32_t duty_saved_ms = 0xFFFFFFFF;  // last value written to flash
+    uint32_t last_duty_check = 0;
     uint8_t logged_flags = 0;
     uint32_t last_boot_log = 0;
 
@@ -254,6 +257,7 @@ static void lift_task(void *)
                     uint32_t used = lift_ctrl_duty_used_ms(&s_ctrl, now);
                     xSemaphoreGive(s_mutex);
                     duty_save(used);
+                    duty_saved_ms = used;
                     ESP_LOGI(TAG, "motor run time: %u s of %u s allowance used", (unsigned)(used / 1000),
                              (unsigned)(kCfg.duty_on_ms / 1000));
                 }
@@ -264,6 +268,20 @@ static void lift_task(void *)
             ESP_LOGI(TAG, "request ended: %s", lift_end_name(s.last_end));  // e.g. refused, already there
         }
         logged_end = s.last_end;
+
+        // While resting, save the allowance once a minute if it has drained by 5 s or
+        // more. So a reboot only loses the last minute of rest (at most 12 writes per
+        // 18-minute rest).
+        if (kCfg.duty_on_ms > 0 && s.phase == LIFT_IDLE && now - last_duty_check >= 60000) {
+            last_duty_check = now;
+            xSemaphoreTake(s_mutex, portMAX_DELAY);
+            uint32_t used = lift_ctrl_duty_used_ms(&s_ctrl, now);
+            xSemaphoreGive(s_mutex);
+            if (duty_saved_ms == 0xFFFFFFFF || used + 5000 <= duty_saved_ms) {
+                duty_save(used);
+                duty_saved_ms = used;
+            }
+        }
 
         // Push to Matter on any phase change, and at most every 250 ms while the height changes.
         bool height_changed = s.height != synced_height;

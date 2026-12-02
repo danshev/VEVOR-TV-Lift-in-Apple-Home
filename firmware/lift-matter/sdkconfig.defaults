@@ -226,3 +226,6 @@ CONFIG_BUTTON_LONG_PRESS_TIME_MS=5000
 # Enable chip shell
 CONFIG_ENABLE_CHIP_SHELL=y
 
+
+# Names Apple Home shows (Manufacturer, Model, Firmware): main/matter_project_config.h
+CONFIG_CHIP_PROJECT_CONFIG="main/matter_project_config.h"

@@ -535,7 +535,8 @@ Findings:
   - A move, or a new target mid-move, is refused if its estimated run time won't fit.
     Estimates use 114/88 counts/s plus 1.5 s.
   - A running move is never cut short.
-  - The allowance is saved to flash after each move, with no credit for time powered off.
+  - The allowance is saved to flash after each move and once a minute while resting
+    (60 s of rest took it from 117 s to 110 s across a reboot). Time powered off isn't credited.
 - On the lift: 100 %, 0 %, 100 % used 114 s. The next 0 % was refused: "115 s of 120 s
   used, try again in 422 s". Home's slider snapped back. After a reboot the allowance
   came back at 117 s.
