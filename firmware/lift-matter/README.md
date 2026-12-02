@@ -130,8 +130,9 @@ router and its firmware.
 - [x] Reversal from Home: it stops (one E3), waits about 0.8 s, then goes the other way.
 - [x] Calibrate from a working lift: `bottom`, `top`, `coast` 55, speeds 26/20 mm/s,
       0.4 s start delay, 65 s move cap (2026-12-01 captures).
-- [ ] After a power cut the box shows rSt. Decide whether Home's "close" should
-      run the Down-hold reset (no handset is plugged in).
+- [x] Power cuts, idle and mid-move: the box keeps its height and comes back ready,
+      with no rSt (RESEARCH §4d). If rSt ever appears, the firmware refuses to move and
+      logs it; reset with the handset (hold ▼). No automatic reset drive is built.
 - [x] Capture 15 (dead-man): the box keeps moving with no handset at all, so it
       latches E1/E2 and the firmware must always send E3 (it does, with retries).
 - [ ] Before release: real device credentials, and trim console logging.

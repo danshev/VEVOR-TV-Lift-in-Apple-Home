@@ -11,6 +11,8 @@
 #include <freertos/task.h>
 #include <platform/PlatformManager.h>
 
+#include <cstring>
+
 #include "lift_io.h"
 
 using namespace chip::app::Clusters;
@@ -148,6 +150,9 @@ static void lift_task(void *)
     lift_end_t logged_end = LIFT_END_NONE;
     uint32_t last_sync = 0;
     uint16_t synced_height = 0;
+    bool frames_ok = false;
+    uint8_t logged_flags = 0;
+    uint32_t last_boot_log = 0;
 
     for (;;) {
         vTaskDelayUntil(&wake, pdMS_TO_TICKS(20));
@@ -155,9 +160,14 @@ static void lift_task(void *)
 
         xSemaphoreTake(s_mutex, portMAX_DELAY);
         vevor_frame_t f;
+        bool got_boot = false;
+        uint8_t boot_raw[VEVOR_FRAME_LEN] = {0};
         while (lift_io_poll(now, &f)) {  // drain: a stalled loop may have several queued
             if (f.kind == VEVOR_STATUS || f.kind == VEVOR_HEARTBEAT) {
                 lift_ctrl_on_frame(&s_ctrl, f.kind == VEVOR_STATUS, f.height, f.ss, now);
+            } else if (f.kind == VEVOR_BOOT && !got_boot) {
+                got_boot = true;  // the box's 6x power-up reply; log it once per burst
+                memcpy(boot_raw, f.raw, sizeof(boot_raw));
             }
         }
         lift_send_t out = lift_ctrl_tick(&s_ctrl, now);
@@ -167,10 +177,31 @@ static void lift_task(void *)
         s_snap = {s_ctrl.have_frame, s_ctrl.height, s_ctrl.ss, s_ctrl.phase, s_ctrl.last_end};
         snapshot_t s = s_snap;
         uint16_t target = s_ctrl.target;
+        uint32_t last_frame_ms_snapshot = s_ctrl.last_frame_ms;
         xSemaphoreGive(s_mutex);
 
         if (out != LIFT_SEND_NONE) {
             ESP_LOGI(TAG, "send %s at height %u", lift_io_send_name(out), s.height);
+        }
+        // Box-side events, for power cuts and rSt: frames lost or back, state flags, boot reply.
+        if (got_boot && now - last_boot_log >= 2000) {
+            last_boot_log = now;
+            ESP_LOGW(TAG, "box: power-up reply %02X %02X %02X %02X %02X %02X", boot_raw[0], boot_raw[1],
+                     boot_raw[2], boot_raw[3], boot_raw[4], boot_raw[5]);
+        }
+        bool fresh = s.have_frame && now - last_frame_ms_snapshot < 1000;
+        if (fresh != frames_ok) {
+            frames_ok = fresh;
+            if (fresh) {
+                ESP_LOGW(TAG, "box: status frames back (height %u, SS %02X %s)", s.height, s.ss, vevor_state_name(s.ss));
+            } else {
+                ESP_LOGW(TAG, "box: status frames lost (box powered off or unplugged?)");
+            }
+        }
+        uint8_t flags = s.ss & (uint8_t)~0x04;  // everything but "moving"
+        if (fresh && flags != logged_flags) {
+            ESP_LOGW(TAG, "box: state SS %02X %s", s.ss, vevor_state_name(s.ss));
+            logged_flags = flags;
         }
         bool phase_changed = s.phase != logged_phase;
         if (phase_changed) {

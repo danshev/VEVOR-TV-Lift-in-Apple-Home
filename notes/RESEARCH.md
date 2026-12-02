@@ -333,9 +333,10 @@ changed, and after ~1.0 s the box raised `0x20` (Er1). So the box allows about
 1 s for Hall pulses to appear.
 - On 2026-11-26 the error persisted with all test equipment removed (handset
   directly in the box), so it is not caused by the tap.
-- For firmware: after a power loss the box boots in rSt and needs a Down-hold
-  reset before it will move up. The ESP32 must detect SS `80` and handle or
-  report it.
+- For firmware: this faulty box booted in rSt and needed a Down-hold reset
+  before it would move up. **The healthy replacement doesn't:** it kept its height
+  through power cuts, both idle and mid-move (§4d). The ESP still refuses to move
+  while SS shows `80`.
 
 **Our unit is faulty (diagnosed 2026-11-26).**
 - The box behaves identically with the column cable unplugged: rSt at boot,
@@ -510,6 +511,20 @@ Findings:
   controller follows them without sending another `E1`/`E2`.
 - Up moves land about 9 counts high. Up coasts slightly more than the 55 used, and
   down slightly less. Not worth separate settings at about 2 mm.
+
+**Power cuts (healthy unit; lift-matter logging box events).** Log: `captures/bus-test/09_power_cut.log`.
+
+| Test | What happened |
+|---|---|
+| A: cut while idle at 4098, 10 s off | On power-up the box sent `55 AA DC 00 09 00` by itself (no handset, no hello), then status at 4098, SS `00`. The next Home move (30 %) worked. |
+| B: cut while rising, at ~5203 | The controller saw frames stop and sent `E3` 0.4 s later, then every 1.5 s into the dead box. After power-up the box reported 5200, SS `00`, and the move ended as "no status frames". The next Home move (50 %) worked. |
+
+- **No rSt either way.** The box keeps its height across a power cut, even mid-move.
+  So rSt (§4b) looks tied to a lost position (the faulty unit's Hall fault), not to power loss.
+- The `DC 00 09 SS` reply is sent at every power-up, with or without a handset. Its SS
+  byte gives the box's state straight away.
+- No rSt recovery is built. The firmware refuses moves in rSt, and resetting needs the
+  handset (hold ▼). This hasn't been seen on the healthy unit.
 
 ## 5. Prior implementations
 

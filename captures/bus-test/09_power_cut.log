@@ -1,0 +1,43 @@
+# lift-matter console, filtered to the lift lines (Matter/Thread traffic removed: it holds network addresses)
+# Test A: lift power cut while idle at 4098. Test B: lift power cut while rising toward 80 % (cut at ~5203).
+W (99048) lift: box: status frames lost (box powered off or unplugged?)
+W (105788) lift: box: power-up reply 55 AA DC 00 09 00
+W (106248) lift: box: status frames back (height 4098, SS 00 idle)
+I (118698) chip[ZCL]: OperationalStatus raw=0x05 global=1 lift=1 tilt=0
+I (118708) lift: Home: go to 30% raised (height 4532)
+I (118728) lift: send UP (E1) at height 4098
+I (118728) lift: idle -> moving up (height 4098, target 4532)
+I (123608) lift: send RELEASE (E3) at height 4484
+I (123608) lift: moving up -> stopping (height 4484, target 4532)
+I (124508) lift: stopping -> idle (height 4542, target 4532)
+I (124508) lift: move ended: arrived at height 4542 (30% raised)
+I (124508) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (162338) chip[ZCL]: OperationalStatus raw=0x05 global=1 lift=1 tilt=0
+I (162338) lift: Home: go to 80% raised (height 6733)
+I (162348) lift: send UP (E1) at height 4542
+I (162348) lift: idle -> moving up (height 4542, target 6733)
+I (170048) lift: send RELEASE (E3) at height 5203
+I (170048) lift: moving up -> stopping (height 5203, target 6733)
+W (170628) lift: box: status frames lost (box powered off or unplugged?)
+I (171548) lift: send RELEASE (E3) at height 5203
+I (173048) lift: send RELEASE (E3) at height 5203
+I (174548) lift: send RELEASE (E3) at height 5203
+I (176048) lift: send RELEASE (E3) at height 5203
+I (177548) lift: send RELEASE (E3) at height 5203
+I (179048) lift: send RELEASE (E3) at height 5203
+I (180548) lift: send RELEASE (E3) at height 5203
+I (182048) lift: send RELEASE (E3) at height 5203
+W (182528) lift: box: power-up reply 55 AA DC 00 09 00
+W (182968) lift: box: status frames back (height 5200, SS 00 idle)
+I (183228) lift: stopping -> idle (height 5200, target 6733)
+I (183228) lift: move ended: no status frames at height 5200 (45% raised)
+I (183228) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (193978) chip[ZCL]: OperationalStatus raw=0x05 global=1 lift=1 tilt=0
+I (193988) lift: Home: go to 50% raised (height 5412)
+I (194008) lift: send UP (E1) at height 5200
+I (194008) lift: idle -> moving up (height 5200, target 5412)
+I (196888) lift: send RELEASE (E3) at height 5358
+I (196888) lift: moving up -> stopping (height 5358, target 5412)
+I (197788) lift: stopping -> idle (height 5413, target 5412)
+I (197788) lift: move ended: arrived at height 5413 (50% raised)
+I (197788) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
