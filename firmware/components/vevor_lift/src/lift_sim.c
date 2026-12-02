@@ -76,7 +76,8 @@ static void advance(lift_sim_t *s, uint32_t dt_ms)
         }
         return;
     }
-    int32_t step = (int32_t)(s->cfg.speed_cps * dt_ms);  // milli-counts
+    uint32_t cps = (s->dir < 0 && s->cfg.speed_down_cps) ? s->cfg.speed_down_cps : s->cfg.speed_cps;
+    int32_t step = (int32_t)(cps * dt_ms);  // milli-counts
     if (s->coast_left_milli > 0) {
         if (step >= s->coast_left_milli) {
             step = s->coast_left_milli - 1;

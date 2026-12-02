@@ -3,15 +3,19 @@
 > An easier-to-read version with the pictures alongside the steps is in
 > [capture-plan.html](capture-plan.html). Open it in a browser.
 
-> **Status (2026-11-26): paused until the replacement lift arrives.** The
-> current unit is faulty (Er1, no Hall signal; see RESEARCH.md §4b). Resume in
-> this order:
-> 1. With the replacement lift, keep the logic analyzer on breakout A and finish
->    the §3 capture matrix (05–12 and 15, plus 01b, 02 and 04 on the new unit;
->    14 is optional). Use the follow-along videos (§3, "Running a capture").
-> 2. Only then unwire the analyzer and wire the XIAO through the level shifter (§4).
-> 3. Run test 1: the listen-only firmware in `firmware/listen-only/` is already
->    flashed on the XIAO. Then tests 2 (send), 3 (button lines) and 4 (fuzz).
+> **Status (2026-12-01): §3 captures done on the replacement lift.** It works
+> normally (the first unit was faulty: Er1, no Hall signal; RESEARCH.md §4b).
+> - Captured: 02, 01b, 04, 05 (+ take 2), 06, 07, 08, 11, 09, 10 and 15, each with
+>   a follow-along video and a `.session.json`.
+> - Skipped: 12, since sleep was already measured, and 14 (RF remote, not needed).
+> - Results: RESEARCH.md §4c.
+>
+> Next:
+> 1. Unwire the analyzer and wire the XIAO through the level shifter (§4).
+> 2. Run test 1: re-flash the listen-only firmware in `firmware/listen-only/`; the
+>    XIAO currently runs the Matter build.
+> 3. Then tests 2 (send), 3 (button lines) and 4 (fuzz). Test 2 must also check
+>    that `E3` alone stops a move and a preset run, and that no `F0` is needed.
 >
 > **Apple Home side (2026-11-26): working with a simulated lift.**
 > `firmware/lift-matter/` is a Matter Window Covering over Thread. It is paired

@@ -193,12 +193,13 @@ Frames are 5 bytes. The opcode is repeated three times with no checksum:
 | **Up — pressed/held** | **`E1`** | Ginxo sniffed; **confirmed on our unit (capture 17)** |
 | **Down — pressed/held** | **`E2`** | Ginxo + yepher [confirmed] |
 | **No button / release (stop)** | **`E3`** | Ginxo + yepher (as "down release") [confirmed] |
-| Go to preset 1 | `D1` | [confirmed] |
-| Go to preset 2 | `D2` | [confirmed] |
-| Go to preset 3 | `D3` | [confirmed] |
-| Go to preset 4 | `D7` (not D4!) | [confirmed] |
-| Save preset 1–4 (after pressing M) | `C1` `C2` `C3` `C4` | Ginxo sniffed [single-source] |
-| Display sleep | `55 FC` (2 bytes) | yepher [single-source] |
+| Go to preset 1 | `D1` | [confirmed, capture 09] |
+| Go to preset 2 | `D2` | [confirmed, capture 09] |
+| Go to preset 3 | `D3` | [confirmed, capture 09] |
+| Go to preset 4 | `D7` (not D4!) | [confirmed, captures 09/10] |
+| Save preset 1–4 (M, then the number) | `C1` `C2` `C3` `C4` | [confirmed, capture 11]. M itself sends nothing. |
+| Display sleep | `55 FC` (2 bytes) | [confirmed, many captures] |
+| Handset hello (power-up / plug-in) | `AB` ×21 | [confirmed, captures 03/15] |
 
 **[conflict] Up.** yepher's README table lists Up press = `E3` and Up release = `E1`,
 which collides with "Down release = `E3`". Ginxo, who sniffed the handset's TX
@@ -215,16 +216,18 @@ bitfield rather than an index. To be checked against a full button sweep.
 
 ### Behaviour notes
 
-- **Wake first.** If the handset has been idle (display off, about 20 s), its
-  first press only sends `F0` and wakes the display. The user must press again.
-  It is unknown whether the box needs `F0` before it accepts a direct command
-  from a third-party sender. [open]
-- **Hold-to-run.** Up/down appear to be dead-man style: the handset repeats the
-  frame while held and sends `E3` on release. Ginxo's first config repeated every
-  108 ms (a value borrowed from the Loctek desk component). The real repeat
-  interval and the box's timeout if frames stop are unknown. [open, safety-relevant]
+- **Wake first.** The handset sleeps about **11.6 s** after the later of its
+  last key press and the end of any lift motion (`55 FC`). Its next press only
+  sends `F0` and wakes the display; the user must press again. [confirmed, §4c]
+  It is still unknown whether the box needs `F0` before it accepts a direct
+  command from a third-party sender. The `F0` looks like the handset's own
+  business. [open: ESP test 2]
+- **Latching, not dead-man.** The handset sends **one** `E1`/`E2` on press and
+  **one** `E3` on release, with no repeats while held. The box keeps moving
+  until `E3` or a limit. **It has no command timeout:** with the handset
+  unplugged mid-move it ran on to the top limit. [confirmed, capture 15; safety-relevant, §4c]
 - **Presets are one-shot.** A single `Dx` frame runs the lift to the stored
-  height. Whether `E3` (or any frame) aborts a preset move is unknown. [open, safety-relevant]
+  height. An arrow tap during the run overrides it (§4c). [confirmed]
 
 ## 4b. First captures on our unit (2026-11-26) [confirmed: captures/]
 
@@ -349,6 +352,111 @@ changed, and after ~1.0 s the box raised `0x20` (Er1). So the box allows about
 appears on each line as it drops. On power-up, the `AB`×N / `DC 00 09 80`
 exchange repeats every time.
 
+## 4c. Replacement unit: motion, presets and safety (2026-12-01) [confirmed: captures/]
+
+The replacement box worked from the start: no rSt, no Er1. Every capture was
+recorded with a **follow-along video**. A full-screen video cued each key press
+while sigrok recorded, and one script started both on a shared clock
+([CAPTURE_PLAN.md §3](CAPTURE_PLAN.md), `tools/capture_session.py`). So each
+capture has a `*.session.json`. `python3 tools/decode_capture.py FILE.sr
+--session FILE.session.json` prints the cues in line with the bus frames.
+
+| Capture | What was done |
+|---|---|
+| `02_no_handset_idle` | Handset unplugged, 30 s idle |
+| `01b_idle_handset_asleep` | Handset plugged in and asleep, 40 s idle |
+| `04_wake_then_up` | Two Up taps 12 s apart (both turned out to be wakes) |
+| `05_hold_up` (+ `_take2`) | Hold Up 3 s twice, then a short tap |
+| `06_hold_down` | Hold Down 3 s twice, then a short tap |
+| `07_full_travel_up` / `08_full_travel_down` | Full stroke, holding past each limit |
+| `11_presets_save` | Presets at ¼, ½, ¾ and the top (M, then the number) |
+| `09_presets_run` | Run presets 1 → 2 → 3 → 4 |
+| `10_preset_abort` | Preset 4 with a Down tap 8 s in; again with an Up tap |
+| `15_dead_man` | Hold Up, unplug the handset mid-move, plug it back in |
+
+**Bus basics.**
+- The box streams status **with no handset attached** (02): every 74.5 ms, 10 height
+  frames to 1 heartbeat, exactly as with the handset.
+- **The TT byte has bit 3 set on this healthy unit too** (`AE`/`AD`, `9E`/`9D`), so
+  it's a hardware or firmware variant, not tied to the reset state.
+- The low 2 bits are the last direction (`10` up, `01` down).
+- SS was only ever `00` (stopped) or `04` (moving).
+
+**Range.** 3212 (bottom) to 7613 (top) counts, identical to yepher's unit:
+4401 counts over 100 cm, 44 counts/cm.
+
+**Moving.**
+
+| | Up | Down |
+|---|---|---|
+| Moving flag after `E1`/`E2` | 0.09 s | 0.09 s |
+| First height change | 0.4–0.5 s | 0.4 s |
+| Ramp to full speed | ~4 s | ~3 s |
+| Full speed | 114–121 counts/s (2.6–2.75 cm/s) | 89–93 counts/s (2.0–2.1 cm/s) |
+| Full stroke | **38.3 s** (07), 38.9 s (15) | **50.1 s** (08), 50.5 s (10) |
+
+**Stopping.**
+- After `E3` the moving flag clears in **0.5–0.7 s**. The lift coasts **45–70 counts
+  (1.0–1.6 cm)** past its height at the moment `E3` was sent.
+- The shortest tap (~0.13 s between `E1`/`E2` and `E3`) still moves about 44 counts
+  (1 cm) over 1.6–1.8 s, a minimum move.
+
+**Limits.**
+- The box stops by itself at 3212 and 7613 while the key is still held, then sits
+  there with no error.
+- After a `Dx` or `E1`/`E2` run to the end, the final heights were 3212/7613 exactly.
+
+**Presets.**
+- **M sends nothing.** Pressing the number afterwards sends a single `C1`–`C4`, and
+  the box stores the **current height**. The presets live in the box, not the
+  handset.
+- `D1`, `D2`, `D3` and `D7` each run the lift to the stored height, with the same
+  ramp, and stop **within ±3 counts** (0.07 cm) of it: 4331→4330, 5441→5443,
+  6560→6563, 7613→7613.
+- This gives a precise box-side "go to" for four heights.
+- The handset stays awake for the whole run, and sleeps about 11.6 s after the
+  lift stops.
+
+**Aborting a preset (10).** An arrow tap during a preset run overrides it, like a new manual command:
+- **Down tap while a preset is moving up:** the box **reverses at once**, from about
+  110 counts/s up to moving down. It runs the usual tap-sized move (−44 counts) and stops.
+- **Up tap while moving up:** it keeps going for the tap, then stops 0.6 s after
+  `E3` (+45 counts).
+- Not tested: `E3` alone, with no `E1`/`E2` before it, since the handset never sends
+  that. **ESP test 2 must check it before the firmware relies on it.**
+
+**No dead-man timeout (15) [safety].**
+- The handset sent `E1`, then was unplugged before it could send `E3`. **The lift
+  kept moving for 38.9 s, all the way to the top limit.**
+- The box has no timeout on a latched command. It relies entirely on `E3` or a limit.
+
+For the firmware:
+- **Every move must end with `E3`, re-sent until the box reports it has
+  stopped.** `lift_ctrl` already does this; it also sends `E3` if status frames
+  stop arriving.
+- **If the ESP resets or hangs mid-move, the lift runs to the end limit.** That's
+  bounded, since the box stops itself, but the install should allow for it. Keep the
+  firmware's own move watchdog: full stroke is 38/50 s, so the cap is now 65 s
+  (`max_move_ms`, was 90 s).
+- **Never reverse with a bare opposite command.** The box reverses instantly
+  (see above). `lift_ctrl` stops first and waits until stopped.
+
+**Handset reconnect (15).**
+- Plugging the handset back in repeats the power-up handshake: `55 AA AB AB AB` ×21
+  from the handset, then `55 AA DE 00 09 00` ×6 from the box.
+- At boot (capture 03, rSt) the reply was `DC 00 09 80`. So the reply is a frame of
+  kind `0xD0`, with the same low-nibble scheme as TT:
+  - `0x0C` flags plus the last direction: `10` up after 15's climb, `00` at boot
+  - payload `00 09`, perhaps a version
+  - the SS byte: `00` normal, `80` rSt
+- The ESP probably never needs to send `AB`, since the box streams without it (02).
+
+**Wake and sleep, measured.**
+- The handset sends `55 FC` **11.5–12.2 s** after its last key (04, 05, 06).
+- When the lift moved, the timer ran from when the motion stopped, about 11.6 s
+  after it (07, 09).
+- The next press after `55 FC` is only `F0` (wake). The box doesn't react to `F0`.
+
 ## 5. Prior implementations
 
 | Who | Approach | Status |
@@ -464,18 +572,23 @@ height, then release.
 ## 7. Open questions our captures must answer
 
 1. ~~Idle voltage on each pin~~ **Answered:** 5 V logic. See §2. Still open: the current available on pin 5.
-2. Direction of pins 2 and 4, and whether pins 1 and 8 (`*_3` UART) carry anything.
-3. Status frame period. Per cous, the box streams with no handset attached; confirm.
-4. Exact handset byte stream for every button: press, hold-repeat cadence, release, wake, M+n, display sleep.
-5. `TT` byte values on our unit (`A5`/`A6` vs `AD`/`AE`).
-6. Box behaviour when up/down frames stop without an `E3` (dead-man timeout?).
-7. Whether `E3` or another frame interrupts a preset (`Dx`) move.
+2. ~~Direction of pins 2 and 4~~ **Answered:** box → pin 4, handset → pin 2 (§4b). Pins 1/8: see 12.
+3. ~~Status frame period~~ **Answered:** 74.5 ms, and the box streams with no handset attached (§4c, capture 02).
+4. ~~Handset byte stream~~ **Answered** (§4, §4c): one frame on press and one `E3` on release, no
+   repeats; `F0` wake; M sends nothing, then `C1`–`C4`; `55 FC` after ~11.6 s; `AB` hello.
+5. ~~`TT` values~~ **Answered:** `AE`/`AD` and `9E`/`9D` on our healthy unit (§4c).
+6. ~~Dead-man~~ **Answered:** there is no timeout. The box runs to the limit without `E3` (§4c, capture 15).
+7. **Partly answered:** an arrow tap (`E1`/`E2` then `E3`) overrides a preset run. `E3`
+   alone is untested; check in ESP test 2.
 8. Whether the box needs `F0` wake before it obeys commands from a non-handset sender. cous says no.
+   It looks handset-side only (§4c); confirm in ESP test 2.
 9. ~~Handset/ESP bus sharing vs MITM~~ **Not needed (decision 2026-11-26):**
    the ESP32-C6 replaces the handset as the only controller; the handset and RF
    remote won't be used in the final install.
 10. What the box sends when the RF remote is used (does the height stream reflect it?).
-11. Power-on/boot sequence and any error codes (overcurrent, limit, obstruction).
+    Not pursued: the RF remote won't be used.
+11. **Partly answered:** the power-on/plug-in handshake is `AB` ×21, then a `Dx 00 09 SS` reply (§4b, §4c).
+    Limits stop cleanly with no error. Overcurrent and obstruction codes are not seen yet.
 12. ~~Pins 1/8~~ **Answered:** Up/Down lines held low by the handset (§4b).
     Still open: does the box act on the line, the serial frame, or both? What is
     pin 6 for? Is pin 7 ground or open?

@@ -1,0 +1,272 @@
+{
+ "id": "09_presets_run",
+ "capture": "09_presets_run.sr",
+ "cues_file": "captures/follow-along/09_presets_run.cues.json",
+ "video": "captures/follow-along/09_presets_run.mp4",
+ "video_duration_s": 156.0,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T19:29:50-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 160s",
+ "mode": "stream",
+ "video_t0_sample": 385360,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.013,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 160000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 8.0,
+    "phase": "prep",
+    "step": 1,
+    "label": "press 1 (preset run)",
+    "key": "1"
+   },
+   {
+    "t0": 8.0,
+    "t1": 10.0,
+    "phase": "wake",
+    "step": 1,
+    "label": "press 1 (preset run)",
+    "key": "1"
+   },
+   {
+    "t0": 10.0,
+    "t1": 13.0,
+    "phase": "count",
+    "step": 1,
+    "label": "press 1 (preset run)",
+    "key": "1"
+   },
+   {
+    "t0": 13.0,
+    "t1": 14.4,
+    "phase": "do",
+    "step": 1,
+    "label": "press 1 (preset run)",
+    "key": "1",
+    "go": 13.0
+   },
+   {
+    "t0": 14.4,
+    "t1": 57.0,
+    "phase": "wait",
+    "step": 1,
+    "label": "press 1 (preset run)",
+    "key": "1"
+   },
+   {
+    "t0": 57.0,
+    "t1": 61.0,
+    "phase": "observe",
+    "step": 1,
+    "label": "press 1 (preset run)",
+    "key": "1"
+   },
+   {
+    "t0": 61.0,
+    "t1": 66.0,
+    "phase": "prep",
+    "step": 2,
+    "label": "press 2 (preset run)",
+    "key": "2"
+   },
+   {
+    "t0": 66.0,
+    "t1": 68.0,
+    "phase": "wake",
+    "step": 2,
+    "label": "press 2 (preset run)",
+    "key": "2"
+   },
+   {
+    "t0": 68.0,
+    "t1": 71.0,
+    "phase": "count",
+    "step": 2,
+    "label": "press 2 (preset run)",
+    "key": "2"
+   },
+   {
+    "t0": 71.0,
+    "t1": 72.4,
+    "phase": "do",
+    "step": 2,
+    "label": "press 2 (preset run)",
+    "key": "2",
+    "go": 71.0
+   },
+   {
+    "t0": 72.4,
+    "t1": 87.0,
+    "phase": "wait",
+    "step": 2,
+    "label": "press 2 (preset run)",
+    "key": "2"
+   },
+   {
+    "t0": 87.0,
+    "t1": 91.0,
+    "phase": "observe",
+    "step": 2,
+    "label": "press 2 (preset run)",
+    "key": "2"
+   },
+   {
+    "t0": 91.0,
+    "t1": 96.0,
+    "phase": "prep",
+    "step": 3,
+    "label": "press 3 (preset run)",
+    "key": "3"
+   },
+   {
+    "t0": 96.0,
+    "t1": 98.0,
+    "phase": "wake",
+    "step": 3,
+    "label": "press 3 (preset run)",
+    "key": "3"
+   },
+   {
+    "t0": 98.0,
+    "t1": 101.0,
+    "phase": "count",
+    "step": 3,
+    "label": "press 3 (preset run)",
+    "key": "3"
+   },
+   {
+    "t0": 101.0,
+    "t1": 102.4,
+    "phase": "do",
+    "step": 3,
+    "label": "press 3 (preset run)",
+    "key": "3",
+    "go": 101.0
+   },
+   {
+    "t0": 102.4,
+    "t1": 117.0,
+    "phase": "wait",
+    "step": 3,
+    "label": "press 3 (preset run)",
+    "key": "3"
+   },
+   {
+    "t0": 117.0,
+    "t1": 121.0,
+    "phase": "observe",
+    "step": 3,
+    "label": "press 3 (preset run)",
+    "key": "3"
+   },
+   {
+    "t0": 121.0,
+    "t1": 126.0,
+    "phase": "prep",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 126.0,
+    "t1": 128.0,
+    "phase": "wake",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 128.0,
+    "t1": 131.0,
+    "phase": "count",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 131.0,
+    "t1": 132.4,
+    "phase": "do",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4",
+    "go": 131.0
+   },
+   {
+    "t0": 132.4,
+    "t1": 147.0,
+    "phase": "wait",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 147.0,
+    "t1": 151.0,
+    "phase": "observe",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 151.0,
+    "t1": 156.0,
+    "phase": "end",
+    "step": 5,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "press 1 (preset run)",
+    "kind": "press_wait",
+    "key": "1",
+    "go_s": 13.0
+   },
+   {
+    "step": 2,
+    "label": "press 2 (preset run)",
+    "kind": "press_wait",
+    "key": "2",
+    "go_s": 71.0
+   },
+   {
+    "step": 3,
+    "label": "press 3 (preset run)",
+    "kind": "press_wait",
+    "key": "3",
+    "go_s": 101.0
+   },
+   {
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "kind": "press_wait",
+    "key": "4",
+    "go_s": 131.0
+   }
+  ],
+  "params": {
+   "up_s": 38.3,
+   "down_s": 50.1,
+   "measured": true,
+   "window_s": 95.0,
+   "margin_s": 5.0
+  },
+  "stage": 2
+ }
+}

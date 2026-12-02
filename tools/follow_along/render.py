@@ -38,7 +38,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from scenarios import Capture, Params, Step, captures  # noqa: E402
+from scenarios import KEY_NAMES, Capture, Params, Step, captures  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -55,6 +55,11 @@ LEAD_S, END_S = 3.0, 5.0
 COUNT_S = 3.0
 TAP_S = 1.4
 RELEASE_S = 1.2
+# The handset sends its sleep frame 11.5-12.2 s after the last key (captures 04/05,
+# 2026-12-01); its next press only wakes it. Wake taps come at least this long after
+# the previous key, so the handset is reliably asleep and the tap never moves the lift.
+WAKE_GAP_S = 14.0
+WAKE_SAY = "Tap to wake."
 
 # ElevenLabs voice: "Matilda" (clear, professional, American), multilingual v2.
 EL_VOICE = "XrExE9yKIg1WjnnlVkGX"
@@ -67,6 +72,7 @@ PHASE = {  # phase -> (pill text, colour)
     "lead": ("RECORDING", "#60a5fa"),
     "prep": ("GET READY", "#f5a524"),
     "count": ("GET READY", "#f5a524"),
+    "wake": ("WAKE", "#38bdf8"),
     "do": ("DO IT NOW", "#22c55e"),
     "manual": ("DO IT NOW", "#f97316"),
     "release": ("LET GO", "#ef4444"),
@@ -96,6 +102,7 @@ def build_timeline(cap: Capture, voice_len) -> dict:
         return ph
 
     add("lead", LEAD_S, 0, None, label="lead-in")
+    last_key = None  # time of the last expected key press/release (the pre-roll leaves it asleep)
     for i, s in enumerate(cap.steps, 1):
         if s.kind == "idle":
             vl = voice_len(s.say) if s.say else 0
@@ -108,10 +115,19 @@ def build_timeline(cap: Capture, voice_len) -> dict:
         # prep: long enough for the voice, plus a breath before the count-in
         vl = voice_len(s.say) if s.say else 0
         prep = max(s.prep, vl + 0.9 if vl else 0)
+        waking = s.wake and s.key and s.kind in ("hold", "tap", "hold_until", "press_wait")
+        if waking and last_key is not None and t + prep < last_key + WAKE_GAP_S:
+            prep = last_key + WAKE_GAP_S - t  # wait until the handset is surely asleep
         if prep > 0:
             if s.say:
                 voices.append((t + 0.3, s.say))
             add("prep", prep, i, s)
+        if waking:
+            wl = voice_len(WAKE_SAY)
+            tones.append((t, "go_short"))
+            voices.append((t + 0.35, WAKE_SAY))
+            last_key = t + 1.0
+            add("wake", max(2.0, 0.35 + wl + 0.4), i, s)
         if s.count_in:
             for k in range(3):
                 tones.append((t + k, "beep"))
@@ -120,17 +136,20 @@ def build_timeline(cap: Capture, voice_len) -> dict:
         if s.kind == "hold":
             tones.append((t, "go_long"))
             add("do", s.secs, i, s, go=go)
+            last_key = t + 1.0  # release, allowing for reaction time
             if s.release:
                 tones.append((t, "release"))
                 add("release", RELEASE_S, i, s)
         elif s.kind == "hold_until":
             tones.append((t, "go_long"))
             add("do", s.secs, i, s, go=go, open_ended=True)
+            last_key = t  # released by the end of the window at the latest
             tones.append((t, "release"))
             add("release", RELEASE_S, i, s, backstop=True)
         elif s.kind in ("tap", "press_wait"):
             tones.append((t, "go_short"))
-            add("do", TAP_S, i, s, go=go)
+            last_key = t + 1.0
+            add("do", s.do_s or TAP_S, i, s, go=go)
             if s.kind == "press_wait" and s.secs > 0:
                 add("wait", s.secs, i, s)
         elif s.kind == "manual":
@@ -178,8 +197,8 @@ def handset_svg(x0, y0, active, colour, dim_all=False) -> str:
     for i, k in enumerate(L["keys"]):
         kx = x0 + L["keys_x"] + i * (ks + gap)
         cx, cy = kx + ks / 2, ky + ks / 2
-        is_active = k["id"] == active and not dim_all
-        op = 1.0 if is_active or (active is None and not dim_all) else 0.32
+        is_active = k["id"] in (active if isinstance(active, (list, tuple)) else [active]) and not dim_all
+        op = 1.0 if is_active or (not active and not dim_all) else 0.32
         g = [f'<g opacity="{op}">']
         if is_active:
             s.append(f'<rect x="{kx - 18}" y="{ky - 18}" width="{ks + 36}" height="{ks + 36}" rx="30" fill="none" '
@@ -328,11 +347,17 @@ def card_for(cap: Capture, ph: dict, params: Params) -> dict:
         c.update(title="DONE — HANDS OFF", detail="recording stops by itself in a few seconds",
                  expect="Leave everything as it is until the terminal says the capture is saved.")
     elif s is not None:
-        c.update(title=s.title, detail=s.detail, expect=s.expect, key=s.key, art=s.art,
+        c.update(title=s.title, detail=s.detail, expect=s.expect, key=[s.key, s.key2] if s.key2 else s.key, art=s.art,
                  pos=list(s.pos) if s.pos else None, target=s.target)
         if k in ("prep", "count"):
             c["kicker"] = "NEXT"
             c["next"] = ""
+            if k == "prep" and s.wake and s.kind in ("hold", "tap", "hold_until", "press_wait"):
+                c["next"] = f"first: one tap on {KEY_NAMES[s.wake_key or s.key]} to wake the display"
+        elif k == "wake":
+            c.update(title=f"TAP {KEY_NAMES[s.wake_key or s.key]} ONCE TO WAKE", kicker="FIRST", key=s.wake_key or s.key,
+                     detail="the display lights; the lift should not move",
+                     expect="Bus: F0 (wake) only.", next=s.title + (f" — {s.detail}" if s.detail else ""))
         elif k == "release":
             c.update(title="LET GO NOW" if not ph.get("backstop") else "LET GO NOW (IF YOU HAVEN'T)",
                      detail="hands off the handset", key=None)
@@ -446,6 +471,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 nxt = min(t1, go - (left - 1))
                 e(s, nxt, "Timer", tc + f"GO in {left}")
                 s = nxt
+        elif k == "wake":
+            e(t0, t1, "Count", r"{\pos(740,720)\1c%s}" % ass_col(colour) + "TAP")
         elif k == "count":
             for j in range(3):
                 e(t0 + j, min(t1, t0 + j + 1), "Count", r"{\pos(740,720)\1c%s}" % ass_col(colour) + str(3 - j))
@@ -455,6 +482,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 for i in range(int(round(length * 10))):
                     e(t0 + i / 10, t0 + (i + 1) / 10, "Timer", tc + f"{i / 10:5.1f} s   (max {length:g} s)")
                 bar(t0, t1, colour, lambda f: f)
+            elif k == "do" and ph.get("label", "").startswith("save preset"):
+                e(t0, t1, "Count", r"{\pos(740,720)\1c%s}" % ass_col(colour) + "NOW")
             elif length <= TAP_S + 0.01 and k == "do":
                 e(t0, t1, "Count", r"{\pos(740,720)\1c%s}" % ass_col(colour) + "NOW")
             else:

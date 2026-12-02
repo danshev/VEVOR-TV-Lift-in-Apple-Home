@@ -1,0 +1,324 @@
+{
+ "id": "10_preset_abort",
+ "capture": "10_preset_abort.sr",
+ "cues_file": "captures/follow-along/10_preset_abort.cues.json",
+ "video": "captures/follow-along/10_preset_abort.mp4",
+ "video_duration_s": 213.792,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T19:34:48-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 218s",
+ "mode": "stream",
+ "video_t0_sample": 388880,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.012,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 218000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 11.496,
+    "phase": "prep",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 11.496,
+    "t1": 13.496,
+    "phase": "wake",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 13.496,
+    "t1": 16.496,
+    "phase": "count",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 16.496,
+    "t1": 71.596,
+    "phase": "do",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down",
+    "go": 16.496000000000002,
+    "open_ended": true
+   },
+   {
+    "t0": 71.596,
+    "t1": 72.796,
+    "phase": "release",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down",
+    "backstop": true
+   },
+   {
+    "t0": 72.796,
+    "t1": 75.796,
+    "phase": "observe",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 75.796,
+    "t1": 85.596,
+    "phase": "prep",
+    "step": 2,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 85.596,
+    "t1": 87.596,
+    "phase": "wake",
+    "step": 2,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 87.596,
+    "t1": 90.596,
+    "phase": "count",
+    "step": 2,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 90.596,
+    "t1": 91.996,
+    "phase": "do",
+    "step": 2,
+    "label": "press 4 (preset run)",
+    "key": "4",
+    "go": 90.596
+   },
+   {
+    "t0": 91.996,
+    "t1": 95.596,
+    "phase": "prep",
+    "step": 3,
+    "label": "abort? tap DOWN mid-preset",
+    "key": "down"
+   },
+   {
+    "t0": 95.596,
+    "t1": 98.596,
+    "phase": "count",
+    "step": 3,
+    "label": "abort? tap DOWN mid-preset",
+    "key": "down"
+   },
+   {
+    "t0": 98.596,
+    "t1": 99.996,
+    "phase": "do",
+    "step": 3,
+    "label": "abort? tap DOWN mid-preset",
+    "key": "down",
+    "go": 98.596
+   },
+   {
+    "t0": 99.996,
+    "t1": 107.996,
+    "phase": "observe",
+    "step": 3,
+    "label": "abort? tap DOWN mid-preset",
+    "key": "down"
+   },
+   {
+    "t0": 107.996,
+    "t1": 113.596,
+    "phase": "prep",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 113.596,
+    "t1": 115.596,
+    "phase": "wake",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 115.596,
+    "t1": 118.596,
+    "phase": "count",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4"
+   },
+   {
+    "t0": 118.596,
+    "t1": 119.996,
+    "phase": "do",
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "key": "4",
+    "go": 118.596
+   },
+   {
+    "t0": 119.996,
+    "t1": 123.596,
+    "phase": "prep",
+    "step": 5,
+    "label": "abort? tap UP mid-preset",
+    "key": "up"
+   },
+   {
+    "t0": 123.596,
+    "t1": 126.596,
+    "phase": "count",
+    "step": 5,
+    "label": "abort? tap UP mid-preset",
+    "key": "up"
+   },
+   {
+    "t0": 126.596,
+    "t1": 127.996,
+    "phase": "do",
+    "step": 5,
+    "label": "abort? tap UP mid-preset",
+    "key": "up",
+    "go": 126.596
+   },
+   {
+    "t0": 127.996,
+    "t1": 135.996,
+    "phase": "observe",
+    "step": 5,
+    "label": "abort? tap UP mid-preset",
+    "key": "up"
+   },
+   {
+    "t0": 135.996,
+    "t1": 144.492,
+    "phase": "prep",
+    "step": 6,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 144.492,
+    "t1": 146.492,
+    "phase": "wake",
+    "step": 6,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 146.492,
+    "t1": 149.492,
+    "phase": "count",
+    "step": 6,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 149.492,
+    "t1": 204.592,
+    "phase": "do",
+    "step": 6,
+    "label": "hold DOWN until bottom",
+    "key": "down",
+    "go": 149.49200000000002,
+    "open_ended": true
+   },
+   {
+    "t0": 204.592,
+    "t1": 205.792,
+    "phase": "release",
+    "step": 6,
+    "label": "hold DOWN until bottom",
+    "key": "down",
+    "backstop": true
+   },
+   {
+    "t0": 205.792,
+    "t1": 208.792,
+    "phase": "observe",
+    "step": 6,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 208.792,
+    "t1": 213.792,
+    "phase": "end",
+    "step": 7,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "kind": "hold_until",
+    "key": "down",
+    "go_s": 16.496000000000002
+   },
+   {
+    "step": 2,
+    "label": "press 4 (preset run)",
+    "kind": "press_wait",
+    "key": "4",
+    "go_s": 90.596
+   },
+   {
+    "step": 3,
+    "label": "abort? tap DOWN mid-preset",
+    "kind": "tap",
+    "key": "down",
+    "go_s": 98.596
+   },
+   {
+    "step": 4,
+    "label": "press 4 (preset run)",
+    "kind": "press_wait",
+    "key": "4",
+    "go_s": 118.596
+   },
+   {
+    "step": 5,
+    "label": "abort? tap UP mid-preset",
+    "kind": "tap",
+    "key": "up",
+    "go_s": 126.596
+   },
+   {
+    "step": 6,
+    "label": "hold DOWN until bottom",
+    "kind": "hold_until",
+    "key": "down",
+    "go_s": 149.49200000000002
+   }
+  ],
+  "params": {
+   "up_s": 38.3,
+   "down_s": 50.1,
+   "measured": true,
+   "window_s": 95.0,
+   "margin_s": 5.0
+  },
+  "stage": 2
+ }
+}

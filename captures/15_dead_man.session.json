@@ -1,0 +1,174 @@
+{
+ "id": "15_dead_man",
+ "capture": "15_dead_man.sr",
+ "cues_file": "captures/follow-along/15_dead_man.cues.json",
+ "video": "captures/follow-along/15_dead_man.mp4",
+ "video_duration_s": 91.721,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T19:38:56-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 96s",
+ "mode": "stream",
+ "video_t0_sample": 453280,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.011,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 96000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 11.221,
+    "phase": "prep",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 11.221,
+    "t1": 13.221,
+    "phase": "wake",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 13.221,
+    "t1": 16.221,
+    "phase": "count",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 16.221,
+    "t1": 19.221,
+    "phase": "do",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up",
+    "go": 16.221208333333333
+   },
+   {
+    "t0": 19.221,
+    "t1": 19.721,
+    "phase": "prep",
+    "step": 2,
+    "label": "UNPLUG handset from B",
+    "key": null
+   },
+   {
+    "t0": 19.721,
+    "t1": 21.721,
+    "phase": "manual",
+    "step": 2,
+    "label": "UNPLUG handset from B",
+    "key": null,
+    "go": 19.721208333333333
+   },
+   {
+    "t0": 21.721,
+    "t1": 66.721,
+    "phase": "idle",
+    "step": 3,
+    "label": "observe after unplug",
+    "key": null
+   },
+   {
+    "t0": 66.721,
+    "t1": 70.721,
+    "phase": "prep",
+    "step": 4,
+    "label": "plug handset back into B",
+    "key": null
+   },
+   {
+    "t0": 70.721,
+    "t1": 73.721,
+    "phase": "count",
+    "step": 4,
+    "label": "plug handset back into B",
+    "key": null
+   },
+   {
+    "t0": 73.721,
+    "t1": 76.721,
+    "phase": "manual",
+    "step": 4,
+    "label": "plug handset back into B",
+    "key": null,
+    "go": 73.72120833333334
+   },
+   {
+    "t0": 76.721,
+    "t1": 86.721,
+    "phase": "idle",
+    "step": 5,
+    "label": "observe after replug",
+    "key": null
+   },
+   {
+    "t0": 86.721,
+    "t1": 91.721,
+    "phase": "end",
+    "step": 6,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "hold UP 3 s",
+    "kind": "hold",
+    "key": "up",
+    "go_s": 16.221208333333333
+   },
+   {
+    "step": 2,
+    "label": "UNPLUG handset from B",
+    "kind": "manual",
+    "key": null,
+    "go_s": 19.721208333333333
+   },
+   {
+    "step": 3,
+    "label": "observe after unplug",
+    "kind": "idle",
+    "key": null,
+    "go_s": null
+   },
+   {
+    "step": 4,
+    "label": "plug handset back into B",
+    "kind": "manual",
+    "key": null,
+    "go_s": 73.72120833333334
+   },
+   {
+    "step": 5,
+    "label": "observe after replug",
+    "kind": "idle",
+    "key": null,
+    "go_s": null
+   }
+  ],
+  "params": {
+   "up_s": 38.3,
+   "down_s": 50.1,
+   "measured": true,
+   "window_s": 95.0,
+   "margin_s": 5.0
+  },
+  "stage": 2
+ }
+}

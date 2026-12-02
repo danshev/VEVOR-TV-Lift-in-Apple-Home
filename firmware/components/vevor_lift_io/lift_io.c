@@ -17,7 +17,7 @@ void lift_io_ctrl_cfg(lift_cfg_t *out)
         .frame_timeout_ms = 400,   // ~5 missed frames
         .start_timeout_ms = 1500,
         .stall_ms = 1200,
-        .max_move_ms = 90000,
+        .max_move_ms = 65000,      // full stroke down is ~50.5 s on our unit
         .release_retry_ms = 300,
         .settle_ms = 250,
     };
@@ -40,6 +40,7 @@ void lift_io_init(uint32_t now_ms)
         .top = CONFIG_VEVOR_LIFT_TOP,
         .start_height = (uint16_t)(CONFIG_VEVOR_LIFT_BOTTOM + span * CONFIG_VEVOR_LIFT_SIM_START_PCT / 100),
         .speed_cps = (uint32_t)CONFIG_VEVOR_LIFT_SIM_SPEED_MM_S * VEVOR_COUNTS_PER_CM / 10,
+        .speed_down_cps = (uint32_t)CONFIG_VEVOR_LIFT_SIM_DOWN_SPEED_MM_S * VEVOR_COUNTS_PER_CM / 10,
         .coast = CONFIG_VEVOR_LIFT_COAST,
         .frame_period_ms = 75,
 #if CONFIG_VEVOR_LIFT_SIM_START_IN_RST

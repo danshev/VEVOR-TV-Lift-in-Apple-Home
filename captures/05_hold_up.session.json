@@ -1,0 +1,224 @@
+{
+ "id": "05_hold_up",
+ "capture": "05_hold_up.sr",
+ "cues_file": "captures/follow-along/05_hold_up.cues.json",
+ "video": "captures/follow-along/05_hold_up.mp4",
+ "video_duration_s": 69.478,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T18:52:31-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 74s",
+ "mode": "stream",
+ "video_t0_sample": 394880,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.012,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 74000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 8.278,
+    "phase": "prep",
+    "step": 1,
+    "label": "wake tap (only if display dark)",
+    "key": "up"
+   },
+   {
+    "t0": 8.278,
+    "t1": 11.278,
+    "phase": "count",
+    "step": 1,
+    "label": "wake tap (only if display dark)",
+    "key": "up"
+   },
+   {
+    "t0": 11.278,
+    "t1": 12.678,
+    "phase": "do",
+    "step": 1,
+    "label": "wake tap (only if display dark)",
+    "key": "up",
+    "go": 11.277541666666668
+   },
+   {
+    "t0": 12.678,
+    "t1": 15.678,
+    "phase": "observe",
+    "step": 1,
+    "label": "wake tap (only if display dark)",
+    "key": "up"
+   },
+   {
+    "t0": 15.678,
+    "t1": 20.678,
+    "phase": "prep",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 20.678,
+    "t1": 23.678,
+    "phase": "count",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 23.678,
+    "t1": 26.678,
+    "phase": "do",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up",
+    "go": 23.67754166666667
+   },
+   {
+    "t0": 26.678,
+    "t1": 27.878,
+    "phase": "release",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 27.878,
+    "t1": 32.878,
+    "phase": "observe",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 32.878,
+    "t1": 37.878,
+    "phase": "prep",
+    "step": 3,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 37.878,
+    "t1": 40.878,
+    "phase": "count",
+    "step": 3,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 40.878,
+    "t1": 43.878,
+    "phase": "do",
+    "step": 3,
+    "label": "hold UP 3 s",
+    "key": "up",
+    "go": 40.87754166666667
+   },
+   {
+    "t0": 43.878,
+    "t1": 45.078,
+    "phase": "release",
+    "step": 3,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 45.078,
+    "t1": 50.078,
+    "phase": "observe",
+    "step": 3,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 50.078,
+    "t1": 55.078,
+    "phase": "prep",
+    "step": 4,
+    "label": "tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 55.078,
+    "t1": 58.078,
+    "phase": "count",
+    "step": 4,
+    "label": "tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 58.078,
+    "t1": 59.478,
+    "phase": "do",
+    "step": 4,
+    "label": "tap UP",
+    "key": "up",
+    "go": 58.077541666666676
+   },
+   {
+    "t0": 59.478,
+    "t1": 64.478,
+    "phase": "observe",
+    "step": 4,
+    "label": "tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 64.478,
+    "t1": 69.478,
+    "phase": "end",
+    "step": 5,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "wake tap (only if display dark)",
+    "kind": "tap",
+    "key": "up",
+    "go_s": 11.277541666666668
+   },
+   {
+    "step": 2,
+    "label": "hold UP 3 s",
+    "kind": "hold",
+    "key": "up",
+    "go_s": 23.67754166666667
+   },
+   {
+    "step": 3,
+    "label": "hold UP 3 s",
+    "kind": "hold",
+    "key": "up",
+    "go_s": 40.87754166666667
+   },
+   {
+    "step": 4,
+    "label": "tap UP",
+    "kind": "tap",
+    "key": "up",
+    "go_s": 58.077541666666676
+   }
+  ],
+  "params": {
+   "up_s": 50.0,
+   "down_s": 50.0,
+   "measured": false,
+   "window_s": 75.0,
+   "margin_s": 5.0
+  },
+  "stage": 1
+ }
+}

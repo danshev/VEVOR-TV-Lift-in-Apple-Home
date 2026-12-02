@@ -18,7 +18,7 @@ static void classify(vevor_frame_t *f)
     f->tt = f->raw[2];
     f->ss = f->raw[5];
     f->height = 0;
-    if (f->tt == 0xDC) {
+    if ((f->tt & 0xF0) == 0xD0) {  // DC at power-up, DE after a handset plug-in (same TT low bits)
         f->kind = VEVOR_BOOT;
     } else if ((f->tt & 0xF0) == 0xA0) {
         f->kind = VEVOR_STATUS;

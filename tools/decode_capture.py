@@ -55,6 +55,7 @@ OPCODES = {
     0xC2: "save preset 2",
     0xC3: "save preset 3",
     0xC4: "save preset 4",
+    0xAB: "handset hello (power-up / plug-in)",
 }
 COUNTS_PER_CM = 44.0
 
@@ -151,6 +152,11 @@ def classify(f: Frame) -> None:
                 variant = "" if tt in (0xA4, 0xA5, 0xA6, 0xAC, 0xAD, 0xAE) else f" (variant tt={tt:02X})"
                 f.detail = f"height {raw:5d} = {raw / COUNTS_PER_CM:6.1f} cm, last dir {direction}, {moving}{variant}"
                 return
+            if kind == 0xD0:
+                f.kind = "hello-reply"
+                f.fields = {"tt": tt, "dir": direction, "ss": ss, "payload": (lo, hi)}
+                f.detail = f"box reply to the handset hello, payload {lo:02X} {hi:02X}, last dir {direction}, {moving}"
+                return
             if kind == 0x90:
                 f.kind = "heartbeat"
                 f.fields = {"tt": tt, "dir": direction, "ss": ss, "payload": (lo, hi)}
@@ -167,6 +173,14 @@ def classify(f: Frame) -> None:
             f.kind = "command?"
             f.detail = "5-byte frame but opcode copies disagree"
             return
+    # back-to-back identical command frames with no idle gap (e.g. the AB hello burst)
+    if len(d) > 5 and len(d) % 5 == 0 and d[:2] == b"\x55\xaa" and d == d[:5] * (len(d) // 5) \
+            and d[2] == d[3] == d[4]:
+        op = d[2]
+        f.kind = "command"
+        f.fields = {"op": op}
+        f.detail = f"cmd {op:02X}: {OPCODES.get(op, 'UNKNOWN OPCODE')} ×{len(d) // 5} back to back"
+        return
     if d == b"\x55\xfc":
         f.kind = "sleep"
         f.detail = "display sleep"
@@ -205,7 +219,8 @@ def summarize(frames: list[Frame]) -> str:
                 dt = b.t - a.t
                 if 0 < dt < 0.5:
                     v = (b.fields["raw"] - a.fields["raw"]) / dt
-                    (ups if v > 0 else downs).append(v)
+                    if v:  # frames with no height change (start/stop) say nothing about speed
+                        (ups if v > 0 else downs).append(v)
             if ups:
                 lines.append(f"- Up speed: median {statistics.median(ups):.0f} counts/s = {statistics.median(ups) / 44:.2f} cm/s")
             if downs:
@@ -216,7 +231,9 @@ def summarize(frames: list[Frame]) -> str:
         lines.append("- Commands:")
         by_op = defaultdict(list)
         for f in cmds:
-            by_op[f.data.hex(" ").upper()].append(f.t)
+            n = len(f.data) // 5 if f.kind == "command" and len(f.data) > 5 else 1
+            key = f.data[:5].hex(" ").upper() + (f" (burst of {n})" if n > 1 else "")
+            by_op[key].append(f.t)
         for op, ts in by_op.items():
             cadence = ""
             if len(ts) > 2:
@@ -240,7 +257,7 @@ def vt(t: float) -> str:
     return f"{sign}{int(t // 60):02d}:{t % 60:04.1f}"
 
 
-CUE_PHASES = {"prep": "NEXT", "do": "DO", "manual": "DO", "release": "LET GO", "wait": "WAIT",
+CUE_PHASES = {"prep": "NEXT", "wake": "WAKE", "do": "DO", "manual": "DO", "release": "LET GO", "wait": "WAIT",
               "observe": "HANDS OFF", "idle": "HANDS OFF", "end": "END"}
 
 

@@ -10,8 +10,8 @@ and no Home Assistant are needed.
 > **Status:** the lift is **simulated** (menuconfig → *VEVOR lift I/O* →
 > *Simulated box*, the default). The Matter side, pairing and the motion controller
 > are tested end-to-end in Apple Home. The UART transport to the real box is
-> next. It needs the capture-plan measurements from a working lift: top and
-> bottom heights, speed, coast, and dead-man behaviour.
+> next. Limits, speeds, coast and the start delay are calibrated from captures of
+> our unit ([RESEARCH.md §4c](../../notes/RESEARCH.md)).
 
 ## How it fits together
 
@@ -121,9 +121,10 @@ router and its firmware.
 
 - [ ] UART transport: TX D8/GPIO19 → terminal 2, RX D9/GPIO20 ← terminal 4
       ([wiring](../../notes/img/esp-wiring.svg)). It replaces the simulator.
-- [ ] Calibrate from a working lift: `bottom`, `top`, `coast`, speed, timeouts.
+- [x] Calibrate from a working lift: `bottom`, `top`, `coast` 55, speeds 26/20 mm/s,
+      0.4 s start delay, 65 s move cap (2026-12-01 captures).
 - [ ] After a power cut the box shows rSt. Decide whether Home's "close" should
       run the Down-hold reset (no handset is plugged in).
-- [ ] Capture 15 (dead-man): confirm the box keeps moving without repeated
-      frames. The controller assumes it does, as the handset sends E1/E2 once.
+- [x] Capture 15 (dead-man): the box keeps moving with no handset at all, so it
+      latches E1/E2 and the firmware must always send E3 (it does, with retries).
 - [ ] Before release: real device credentials, and trim console logging.

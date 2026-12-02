@@ -20,35 +20,49 @@ menu "VEVOR lift I/O"
             range 0 65535
             default 3212
             help
-                44 counts per cm. The default is yepher's measured 73.0 cm.
+                44 counts per cm. 3212 = 73.0 cm, matching yepher's unit;
+                confirmed on ours (captures 07/08, 2026-12-01).
         config VEVOR_LIFT_TOP
             int "Height counts when fully raised"
             range 0 65535
             default 7613
             help
-                The default is yepher's measured 173.0 cm.
+                7613 = 173.0 cm, matching yepher's unit; confirmed on ours.
         config VEVOR_LIFT_COAST
             int "Counts the lift travels after Release"
             range 0 1000
-            default 22
+            default 55
             help
-                Placeholder (about 5 mm) until it's measured on a working lift.
+                Measured on our unit: 49-56 counts (about 12 mm) after a Release
+                at full speed, either direction; the box clears its moving flag
+                0.6-0.7 s after the Release. Short taps coast less.
     endmenu
 
     menu "Simulator"
         depends on VEVOR_LIFT_SIMULATED
 
         config VEVOR_LIFT_SIM_SPEED_MM_S
-            int "Speed while moving, mm/s"
+            int "Speed going up, mm/s"
             range 5 100
-            default 25
+            default 26
             help
-                25 mm/s gives a 40 s full run. VEVOR-class columns are often
-                quoted near 35 mm/s (28.6 s). Replace with your own timing.
+                Our unit ramps over about 4 s to 114-121 counts/s (26-27 mm/s)
+                and takes 38.3 s for the full stroke up. The simulator has no
+                ramp, so 26 mm/s gives about 38.5 s.
+        config VEVOR_LIFT_SIM_DOWN_SPEED_MM_S
+            int "Speed going down, mm/s"
+            range 5 100
+            default 20
+            help
+                Our unit ramps over about 3 s to 89-93 counts/s (about 21 mm/s)
+                and takes 50.1 s for the full stroke down. 20 mm/s gives 50 s.
         config VEVOR_LIFT_SIM_START_DELAY_MS
             int "Delay before moving after Up/Down, ms"
             range 0 3000
-            default 0
+            default 400
+            help
+                Our unit sets its moving flag about 90 ms after Up/Down, but the
+                height first changes 0.4-0.5 s after it.
         config VEVOR_LIFT_SIM_START_PCT
             int "Start position, % raised"
             range 0 100

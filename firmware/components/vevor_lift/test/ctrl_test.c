@@ -18,16 +18,16 @@ static int failures, checks;
         }                                                             \
     } while (0)
 
-// Same numbers the firmware uses (yepher's measured range; speed and coast are
-// placeholders until the replacement lift is measured).
+// Same numbers the firmware uses, measured on our unit (notes/RESEARCH.md §4c):
+// 26 mm/s up, 20 mm/s down, ~55 counts of coast, 0.4 s before it moves.
 static const lift_cfg_t CFG = {
-    .bottom = 3212, .top = 7613, .coast = 22, .tolerance = 22,
+    .bottom = 3212, .top = 7613, .coast = 55, .tolerance = 22,
     .frame_timeout_ms = 400, .start_timeout_ms = 1500, .stall_ms = 1200,
-    .max_move_ms = 90000, .release_retry_ms = 300, .settle_ms = 250,
+    .max_move_ms = 65000, .release_retry_ms = 300, .settle_ms = 250,
 };
 static const lift_sim_cfg_t SIM = {
-    .bottom = 3212, .top = 7613, .start_height = 3212, .speed_cps = 110,
-    .coast = 22, .frame_period_ms = 75, .start_in_rst = false,
+    .bottom = 3212, .top = 7613, .start_height = 3212, .speed_cps = 114, .speed_down_cps = 88,
+    .coast = 55, .frame_period_ms = 75, .start_in_rst = false, .start_delay_ms = 400,
 };
 
 typedef struct {
@@ -102,15 +102,24 @@ static void t_full_raise_and_lower(void)
     rig_t r;
     rig_init(&r, &SIM);
     run(&r, 300);
+    uint32_t t0 = r.t;
     CHECK(lift_ctrl_go_to(&r.c, CFG.top, r.t), "refused");
     run_until_idle(&r, 90000);
+    uint32_t up_ms = r.t - t0;
     CHECK(lift_sim_height(&r.s) == CFG.top, "height %u", lift_sim_height(&r.s));
     CHECK(r.c.last_end == LIFT_END_ARRIVED, "end=%s", lift_end_name(r.c.last_end));
     CHECK(r.sent[LIFT_SEND_RELEASE] >= 1, "a move must end with release");
+    t0 = r.t;
     CHECK(lift_ctrl_go_to(&r.c, CFG.bottom, r.t), "refused");
     run_until_idle(&r, 90000);
+    uint32_t down_ms = r.t - t0;
     CHECK(lift_sim_height(&r.s) == CFG.bottom, "height %u", lift_sim_height(&r.s));
     CHECK(r.c.last_end == LIFT_END_ARRIVED, "end=%s", lift_end_name(r.c.last_end));
+    // Measured on our unit: 38.3 s up, 50.1 s down; both well inside max_move_ms.
+    CHECK(up_ms > 37000 && up_ms < 41000, "full raise took %u ms", up_ms);
+    CHECK(down_ms > 48500 && down_ms < 53000, "full lower took %u ms", down_ms);
+    CHECK(down_ms + 10000 < CFG.max_move_ms, "max_move_ms too tight for a full lower");
+    printf("    full raise %u ms, full lower %u ms\n", up_ms, down_ms);
 }
 
 static void t_stop_mid_move(void)

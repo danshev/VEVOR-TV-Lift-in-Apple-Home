@@ -2,10 +2,9 @@
 //
 // It speaks the same protocol as the real box: it accepts the handset opcodes
 // (E1 up, E2 down, E3 release) and emits 6-byte status frames every ~75 ms,
-// with a heartbeat as every 11th frame. Physics are simple: constant speed,
-// a fixed coast distance after Release, and hard stops at the limits.
-//
-// Speeds and limits are placeholders until the replacement lift is measured.
+// with a heartbeat as every 11th frame. Physics are simple: a constant speed
+// each way (no ramp), a fixed coast distance after Release, and hard stops at
+// the limits. Defaults come from captures of our unit (notes/RESEARCH.md §4c).
 #pragma once
 
 #include <stdbool.h>
@@ -17,7 +16,8 @@ typedef struct {
     uint16_t bottom;           // counts at the lower limit
     uint16_t top;              // counts at the upper limit
     uint16_t start_height;     // where the simulated lift starts
-    uint32_t speed_cps;        // counts per second while moving
+    uint32_t speed_cps;        // counts per second while moving (up, and down unless set below)
+    uint32_t speed_down_cps;   // counts per second going down (0 = same as speed_cps)
     uint16_t coast;            // counts travelled after Release
     uint32_t frame_period_ms;  // the real box sends every 74.6 ms
     bool start_in_rst;         // start like a box after a power cut ("rSt")

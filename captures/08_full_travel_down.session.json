@@ -1,0 +1,106 @@
+{
+ "id": "08_full_travel_down",
+ "capture": "08_full_travel_down.sr",
+ "cues_file": "captures/follow-along/08_full_travel_down.cues.json",
+ "video": "captures/follow-along/08_full_travel_down.mp4",
+ "video_duration_s": 122.696,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T19:07:46-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 127s",
+ "mode": "stream",
+ "video_t0_sample": 387840,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.013,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 127000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 11.496,
+    "phase": "prep",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 11.496,
+    "t1": 13.496,
+    "phase": "wake",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 13.496,
+    "t1": 16.496,
+    "phase": "count",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 16.496,
+    "t1": 111.496,
+    "phase": "do",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down",
+    "go": 16.496000000000002,
+    "open_ended": true
+   },
+   {
+    "t0": 111.496,
+    "t1": 112.696,
+    "phase": "release",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down",
+    "backstop": true
+   },
+   {
+    "t0": 112.696,
+    "t1": 117.696,
+    "phase": "observe",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 117.696,
+    "t1": 122.696,
+    "phase": "end",
+    "step": 2,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "kind": "hold_until",
+    "key": "down",
+    "go_s": 16.496000000000002
+   }
+  ],
+  "params": {
+   "up_s": 66.0,
+   "down_s": 66.0,
+   "measured": false,
+   "window_s": 95.0,
+   "margin_s": 5.0
+  },
+  "stage": 1
+ }
+}

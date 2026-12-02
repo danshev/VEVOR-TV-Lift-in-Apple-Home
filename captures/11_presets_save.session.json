@@ -1,0 +1,466 @@
+{
+ "id": "11_presets_save",
+ "capture": "11_presets_save.sr",
+ "cues_file": "captures/follow-along/11_presets_save.cues.json",
+ "video": "captures/follow-along/11_presets_save.mp4",
+ "video_duration_s": 211.846,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T19:26:01-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 216s",
+ "mode": "stream",
+ "video_t0_sample": 382320,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.011,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 216000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 8.0,
+    "phase": "prep",
+    "step": 1,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 8.0,
+    "t1": 10.0,
+    "phase": "wake",
+    "step": 1,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 10.0,
+    "t1": 13.0,
+    "phase": "count",
+    "step": 1,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 13.0,
+    "t1": 23.6,
+    "phase": "do",
+    "step": 1,
+    "label": "hold UP 10.6 s",
+    "key": "up",
+    "go": 13.0
+   },
+   {
+    "t0": 23.6,
+    "t1": 24.8,
+    "phase": "release",
+    "step": 1,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 24.8,
+    "t1": 27.8,
+    "phase": "observe",
+    "step": 1,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 27.8,
+    "t1": 38.6,
+    "phase": "prep",
+    "step": 2,
+    "label": "save preset 1: M then 1",
+    "key": "M"
+   },
+   {
+    "t0": 38.6,
+    "t1": 40.6,
+    "phase": "wake",
+    "step": 2,
+    "label": "save preset 1: M then 1",
+    "key": "M"
+   },
+   {
+    "t0": 40.6,
+    "t1": 43.6,
+    "phase": "count",
+    "step": 2,
+    "label": "save preset 1: M then 1",
+    "key": "M"
+   },
+   {
+    "t0": 43.6,
+    "t1": 46.1,
+    "phase": "do",
+    "step": 2,
+    "label": "save preset 1: M then 1",
+    "key": "M",
+    "go": 43.6
+   },
+   {
+    "t0": 46.1,
+    "t1": 51.1,
+    "phase": "observe",
+    "step": 2,
+    "label": "save preset 1: M then 1",
+    "key": "M"
+   },
+   {
+    "t0": 51.1,
+    "t1": 58.6,
+    "phase": "prep",
+    "step": 3,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 58.6,
+    "t1": 60.6,
+    "phase": "wake",
+    "step": 3,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 60.6,
+    "t1": 63.6,
+    "phase": "count",
+    "step": 3,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 63.6,
+    "t1": 74.2,
+    "phase": "do",
+    "step": 3,
+    "label": "hold UP 10.6 s",
+    "key": "up",
+    "go": 63.6
+   },
+   {
+    "t0": 74.2,
+    "t1": 75.4,
+    "phase": "release",
+    "step": 3,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 75.4,
+    "t1": 78.4,
+    "phase": "observe",
+    "step": 3,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 78.4,
+    "t1": 89.2,
+    "phase": "prep",
+    "step": 4,
+    "label": "save preset 2: M then 2",
+    "key": "M"
+   },
+   {
+    "t0": 89.2,
+    "t1": 91.2,
+    "phase": "wake",
+    "step": 4,
+    "label": "save preset 2: M then 2",
+    "key": "M"
+   },
+   {
+    "t0": 91.2,
+    "t1": 94.2,
+    "phase": "count",
+    "step": 4,
+    "label": "save preset 2: M then 2",
+    "key": "M"
+   },
+   {
+    "t0": 94.2,
+    "t1": 96.7,
+    "phase": "do",
+    "step": 4,
+    "label": "save preset 2: M then 2",
+    "key": "M",
+    "go": 94.2
+   },
+   {
+    "t0": 96.7,
+    "t1": 101.7,
+    "phase": "observe",
+    "step": 4,
+    "label": "save preset 2: M then 2",
+    "key": "M"
+   },
+   {
+    "t0": 101.7,
+    "t1": 109.2,
+    "phase": "prep",
+    "step": 5,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 109.2,
+    "t1": 111.2,
+    "phase": "wake",
+    "step": 5,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 111.2,
+    "t1": 114.2,
+    "phase": "count",
+    "step": 5,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 114.2,
+    "t1": 124.8,
+    "phase": "do",
+    "step": 5,
+    "label": "hold UP 10.6 s",
+    "key": "up",
+    "go": 114.2
+   },
+   {
+    "t0": 124.8,
+    "t1": 126.0,
+    "phase": "release",
+    "step": 5,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 126.0,
+    "t1": 129.0,
+    "phase": "observe",
+    "step": 5,
+    "label": "hold UP 10.6 s",
+    "key": "up"
+   },
+   {
+    "t0": 129.0,
+    "t1": 139.8,
+    "phase": "prep",
+    "step": 6,
+    "label": "save preset 3: M then 3",
+    "key": "M"
+   },
+   {
+    "t0": 139.8,
+    "t1": 141.8,
+    "phase": "wake",
+    "step": 6,
+    "label": "save preset 3: M then 3",
+    "key": "M"
+   },
+   {
+    "t0": 141.8,
+    "t1": 144.8,
+    "phase": "count",
+    "step": 6,
+    "label": "save preset 3: M then 3",
+    "key": "M"
+   },
+   {
+    "t0": 144.8,
+    "t1": 147.3,
+    "phase": "do",
+    "step": 6,
+    "label": "save preset 3: M then 3",
+    "key": "M",
+    "go": 144.8
+   },
+   {
+    "t0": 147.3,
+    "t1": 152.3,
+    "phase": "observe",
+    "step": 6,
+    "label": "save preset 3: M then 3",
+    "key": "M"
+   },
+   {
+    "t0": 152.3,
+    "t1": 160.746,
+    "phase": "prep",
+    "step": 7,
+    "label": "hold UP until top",
+    "key": "up"
+   },
+   {
+    "t0": 160.746,
+    "t1": 162.746,
+    "phase": "wake",
+    "step": 7,
+    "label": "hold UP until top",
+    "key": "up"
+   },
+   {
+    "t0": 162.746,
+    "t1": 165.746,
+    "phase": "count",
+    "step": 7,
+    "label": "hold UP until top",
+    "key": "up"
+   },
+   {
+    "t0": 165.746,
+    "t1": 180.346,
+    "phase": "do",
+    "step": 7,
+    "label": "hold UP until top",
+    "key": "up",
+    "go": 165.74608333333333,
+    "open_ended": true
+   },
+   {
+    "t0": 180.346,
+    "t1": 181.546,
+    "phase": "release",
+    "step": 7,
+    "label": "hold UP until top",
+    "key": "up",
+    "backstop": true
+   },
+   {
+    "t0": 181.546,
+    "t1": 184.546,
+    "phase": "observe",
+    "step": 7,
+    "label": "hold UP until top",
+    "key": "up"
+   },
+   {
+    "t0": 184.546,
+    "t1": 194.346,
+    "phase": "prep",
+    "step": 8,
+    "label": "save preset 4: M then 4",
+    "key": "M"
+   },
+   {
+    "t0": 194.346,
+    "t1": 196.346,
+    "phase": "wake",
+    "step": 8,
+    "label": "save preset 4: M then 4",
+    "key": "M"
+   },
+   {
+    "t0": 196.346,
+    "t1": 199.346,
+    "phase": "count",
+    "step": 8,
+    "label": "save preset 4: M then 4",
+    "key": "M"
+   },
+   {
+    "t0": 199.346,
+    "t1": 201.846,
+    "phase": "do",
+    "step": 8,
+    "label": "save preset 4: M then 4",
+    "key": "M",
+    "go": 199.34608333333333
+   },
+   {
+    "t0": 201.846,
+    "t1": 206.846,
+    "phase": "observe",
+    "step": 8,
+    "label": "save preset 4: M then 4",
+    "key": "M"
+   },
+   {
+    "t0": 206.846,
+    "t1": 211.846,
+    "phase": "end",
+    "step": 9,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "hold UP 10.6 s",
+    "kind": "hold",
+    "key": "up",
+    "go_s": 13.0
+   },
+   {
+    "step": 2,
+    "label": "save preset 1: M then 1",
+    "kind": "tap",
+    "key": "M",
+    "go_s": 43.6
+   },
+   {
+    "step": 3,
+    "label": "hold UP 10.6 s",
+    "kind": "hold",
+    "key": "up",
+    "go_s": 63.6
+   },
+   {
+    "step": 4,
+    "label": "save preset 2: M then 2",
+    "kind": "tap",
+    "key": "M",
+    "go_s": 94.2
+   },
+   {
+    "step": 5,
+    "label": "hold UP 10.6 s",
+    "kind": "hold",
+    "key": "up",
+    "go_s": 114.2
+   },
+   {
+    "step": 6,
+    "label": "save preset 3: M then 3",
+    "kind": "tap",
+    "key": "M",
+    "go_s": 144.8
+   },
+   {
+    "step": 7,
+    "label": "hold UP until top",
+    "kind": "hold_until",
+    "key": "up",
+    "go_s": 165.74608333333333
+   },
+   {
+    "step": 8,
+    "label": "save preset 4: M then 4",
+    "kind": "tap",
+    "key": "M",
+    "go_s": 199.34608333333333
+   }
+  ],
+  "params": {
+   "up_s": 38.3,
+   "down_s": 50.1,
+   "measured": true,
+   "window_s": 95.0,
+   "margin_s": 5.0
+  },
+  "stage": 2
+ }
+}

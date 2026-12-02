@@ -1,0 +1,63 @@
+{
+ "id": "02_no_handset_idle",
+ "capture": "02_no_handset_idle.sr",
+ "cues_file": "captures/follow-along/02_no_handset_idle.cues.json",
+ "video": "captures/follow-along/02_no_handset_idle.mp4",
+ "video_duration_s": 38.0,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T18:48:28-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 42s",
+ "mode": "stream",
+ "video_t0_sample": 762720,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.012,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 42000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 33.0,
+    "phase": "idle",
+    "step": 1,
+    "label": "idle, no handset",
+    "key": null
+   },
+   {
+    "t0": 33.0,
+    "t1": 38.0,
+    "phase": "end",
+    "step": 2,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "idle, no handset",
+    "kind": "idle",
+    "key": null,
+    "go_s": null
+   }
+  ],
+  "params": {
+   "up_s": 50.0,
+   "down_s": 50.0,
+   "measured": false,
+   "window_s": 75.0,
+   "margin_s": 5.0
+  },
+  "stage": 1
+ }
+}

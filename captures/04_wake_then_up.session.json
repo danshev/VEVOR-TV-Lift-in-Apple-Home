@@ -1,0 +1,143 @@
+{
+ "id": "04_wake_then_up",
+ "capture": "04_wake_then_up.sr",
+ "cues_file": "captures/follow-along/04_wake_then_up.cues.json",
+ "video": "captures/follow-along/04_wake_then_up.mp4",
+ "video_duration_s": 63.8,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T18:50:55-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 68s",
+ "mode": "stream",
+ "video_t0_sample": 476000,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.011,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 68000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 8.0,
+    "phase": "prep",
+    "step": 1,
+    "label": "wake tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 8.0,
+    "t1": 11.0,
+    "phase": "count",
+    "step": 1,
+    "label": "wake tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 11.0,
+    "t1": 12.4,
+    "phase": "do",
+    "step": 1,
+    "label": "wake tap UP",
+    "key": "up",
+    "go": 11.0
+   },
+   {
+    "t0": 12.4,
+    "t1": 15.4,
+    "phase": "observe",
+    "step": 1,
+    "label": "wake tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 15.4,
+    "t1": 20.4,
+    "phase": "prep",
+    "step": 2,
+    "label": "short tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 20.4,
+    "t1": 23.4,
+    "phase": "count",
+    "step": 2,
+    "label": "short tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 23.4,
+    "t1": 24.8,
+    "phase": "do",
+    "step": 2,
+    "label": "short tap UP",
+    "key": "up",
+    "go": 23.4
+   },
+   {
+    "t0": 24.8,
+    "t1": 28.8,
+    "phase": "observe",
+    "step": 2,
+    "label": "short tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 28.8,
+    "t1": 58.8,
+    "phase": "idle",
+    "step": 3,
+    "label": "idle until display sleeps",
+    "key": null
+   },
+   {
+    "t0": 58.8,
+    "t1": 63.8,
+    "phase": "end",
+    "step": 4,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "wake tap UP",
+    "kind": "tap",
+    "key": "up",
+    "go_s": 11.0
+   },
+   {
+    "step": 2,
+    "label": "short tap UP",
+    "kind": "tap",
+    "key": "up",
+    "go_s": 23.4
+   },
+   {
+    "step": 3,
+    "label": "idle until display sleeps",
+    "kind": "idle",
+    "key": null,
+    "go_s": null
+   }
+  ],
+  "params": {
+   "up_s": 50.0,
+   "down_s": 50.0,
+   "measured": false,
+   "window_s": 75.0,
+   "margin_s": 5.0
+  },
+  "stage": 1
+ }
+}

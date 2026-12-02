@@ -1,0 +1,208 @@
+{
+ "id": "05_hold_up",
+ "capture": "05_hold_up_take2.sr",
+ "cues_file": "captures/follow-along/05_hold_up.cues.json",
+ "video": "captures/follow-along/05_hold_up.mp4",
+ "video_duration_s": 70.4,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T19:01:30-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 75s",
+ "mode": "stream",
+ "video_t0_sample": 457080,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.012,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 75000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 8.0,
+    "phase": "prep",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 8.0,
+    "t1": 10.0,
+    "phase": "wake",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 10.0,
+    "t1": 13.0,
+    "phase": "count",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 13.0,
+    "t1": 16.0,
+    "phase": "do",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up",
+    "go": 13.0
+   },
+   {
+    "t0": 16.0,
+    "t1": 17.2,
+    "phase": "release",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 17.2,
+    "t1": 22.2,
+    "phase": "observe",
+    "step": 1,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 22.2,
+    "t1": 31.0,
+    "phase": "prep",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 31.0,
+    "t1": 33.0,
+    "phase": "wake",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 33.0,
+    "t1": 36.0,
+    "phase": "count",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 36.0,
+    "t1": 39.0,
+    "phase": "do",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up",
+    "go": 36.0
+   },
+   {
+    "t0": 39.0,
+    "t1": 40.2,
+    "phase": "release",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 40.2,
+    "t1": 45.2,
+    "phase": "observe",
+    "step": 2,
+    "label": "hold UP 3 s",
+    "key": "up"
+   },
+   {
+    "t0": 45.2,
+    "t1": 54.0,
+    "phase": "prep",
+    "step": 3,
+    "label": "tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 54.0,
+    "t1": 56.0,
+    "phase": "wake",
+    "step": 3,
+    "label": "tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 56.0,
+    "t1": 59.0,
+    "phase": "count",
+    "step": 3,
+    "label": "tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 59.0,
+    "t1": 60.4,
+    "phase": "do",
+    "step": 3,
+    "label": "tap UP",
+    "key": "up",
+    "go": 59.0
+   },
+   {
+    "t0": 60.4,
+    "t1": 65.4,
+    "phase": "observe",
+    "step": 3,
+    "label": "tap UP",
+    "key": "up"
+   },
+   {
+    "t0": 65.4,
+    "t1": 70.4,
+    "phase": "end",
+    "step": 4,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "hold UP 3 s",
+    "kind": "hold",
+    "key": "up",
+    "go_s": 13.0
+   },
+   {
+    "step": 2,
+    "label": "hold UP 3 s",
+    "kind": "hold",
+    "key": "up",
+    "go_s": 36.0
+   },
+   {
+    "step": 3,
+    "label": "tap UP",
+    "kind": "tap",
+    "key": "up",
+    "go_s": 59.0
+   }
+  ],
+  "params": {
+   "up_s": 66.0,
+   "down_s": 66.0,
+   "measured": false,
+   "window_s": 95.0,
+   "margin_s": 5.0
+  },
+  "stage": 1
+ }
+}

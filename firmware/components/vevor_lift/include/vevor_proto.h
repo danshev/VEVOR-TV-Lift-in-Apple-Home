@@ -19,7 +19,7 @@
 typedef enum {
     VEVOR_STATUS,     // TT = Ax: height frame
     VEVOR_HEARTBEAT,  // TT = 9x: every 11th frame, no height
-    VEVOR_BOOT,       // TT = DC: sent 6x when the box powers up
+    VEVOR_BOOT,       // TT = Dx: 6x reply to the handset's AB hello (power-up, plug-in)
     VEVOR_OTHER,      // 55 AA header but an unknown TT
 } vevor_kind_t;
 

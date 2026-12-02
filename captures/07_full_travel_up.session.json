@@ -1,0 +1,164 @@
+{
+ "id": "07_full_travel_up",
+ "capture": "07_full_travel_up.sr",
+ "cues_file": "captures/follow-along/07_full_travel_up.cues.json",
+ "video": "captures/follow-along/07_full_travel_up.mp4",
+ "video_duration_s": 167.651,
+ "samplerate": 1000000,
+ "driver": "fx2lafw",
+ "started": "2026-12-01T19:04:42-05:00",
+ "sigrok_cmd": "sigrok-cli -d fx2lafw --config samplerate=1000000 --channels D0,D1,D2,D3,D4,D5,D6,D7 --time 172s",
+ "mode": "stream",
+ "video_t0_sample": 390760,
+ "t0_method": "ffplay clock vs byte count",
+ "t0_spread_s": 0.011,
+ "t0_points": 400,
+ "player_launch_sample": 10240,
+ "samples": 172000000,
+ "cues": {
+  "phases": [
+   {
+    "t0": 0.0,
+    "t1": 3.0,
+    "phase": "lead",
+    "step": 0,
+    "label": "lead-in",
+    "key": null
+   },
+   {
+    "t0": 3.0,
+    "t1": 11.496,
+    "phase": "prep",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 11.496,
+    "t1": 13.496,
+    "phase": "wake",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 13.496,
+    "t1": 16.496,
+    "phase": "count",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 16.496,
+    "t1": 41.496,
+    "phase": "do",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down",
+    "go": 16.496000000000002,
+    "open_ended": true
+   },
+   {
+    "t0": 41.496,
+    "t1": 42.696,
+    "phase": "release",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down",
+    "backstop": true
+   },
+   {
+    "t0": 42.696,
+    "t1": 47.696,
+    "phase": "observe",
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "key": "down"
+   },
+   {
+    "t0": 47.696,
+    "t1": 56.451,
+    "phase": "prep",
+    "step": 2,
+    "label": "hold UP until top",
+    "key": "up"
+   },
+   {
+    "t0": 56.451,
+    "t1": 58.451,
+    "phase": "wake",
+    "step": 2,
+    "label": "hold UP until top",
+    "key": "up"
+   },
+   {
+    "t0": 58.451,
+    "t1": 61.451,
+    "phase": "count",
+    "step": 2,
+    "label": "hold UP until top",
+    "key": "up"
+   },
+   {
+    "t0": 61.451,
+    "t1": 156.451,
+    "phase": "do",
+    "step": 2,
+    "label": "hold UP until top",
+    "key": "up",
+    "go": 61.45133333333334,
+    "open_ended": true
+   },
+   {
+    "t0": 156.451,
+    "t1": 157.651,
+    "phase": "release",
+    "step": 2,
+    "label": "hold UP until top",
+    "key": "up",
+    "backstop": true
+   },
+   {
+    "t0": 157.651,
+    "t1": 162.651,
+    "phase": "observe",
+    "step": 2,
+    "label": "hold UP until top",
+    "key": "up"
+   },
+   {
+    "t0": 162.651,
+    "t1": 167.651,
+    "phase": "end",
+    "step": 3,
+    "label": "end",
+    "key": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "label": "hold DOWN until bottom",
+    "kind": "hold_until",
+    "key": "down",
+    "go_s": 16.496000000000002
+   },
+   {
+    "step": 2,
+    "label": "hold UP until top",
+    "kind": "hold_until",
+    "key": "up",
+    "go_s": 61.45133333333334
+   }
+  ],
+  "params": {
+   "up_s": 66.0,
+   "down_s": 66.0,
+   "measured": false,
+   "window_s": 95.0,
+   "margin_s": 5.0
+  },
+  "stage": 1
+ }
+}
