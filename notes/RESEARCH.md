@@ -489,7 +489,7 @@ Findings:
   "go to" for four stored heights.
 
 **Apple Home on the real lift (lift-matter, UART transport).** Logs: `captures/bus-test/06_home_first_moves.log`
-and `07_home_limits.log`.
+`07_home_limits.log` and `08_home_reversal.log`.
 
 | Home target | Target height | Landed | Off by |
 |---|---|---|---|
@@ -500,8 +500,12 @@ and `07_home_limits.log`.
 | 60 % | 5853 | 5854 | +1 |
 | 100 % | 7613 | 7613 | 0 (box stopped at its limit, after 17.9 s from 60 %) |
 | 0 % | 3212 | 3212 | 0 (box stopped at its limit, after 52.3 s from the top) |
+| 100 %, then 10 % at 5843 | 3652 | 3653 | +1 (reversal: `E3` at 5843, stopped at 5900, `E2` 0.82 s after the `E3`) |
 
 - Every move ended with a **single** `E3`.
+- **Reversal is safe:** the controller sends `E3`, waits for the box's moving flag to
+  clear plus 250 ms of settle, then sends the opposite command. It never sends a bare
+  reversal. Log: `08_home_reversal.log`.
 - Dragging the Home slider sends a stream of targets, up to six in one move. The
   controller follows them without sending another `E1`/`E2`.
 - Up moves land about 9 counts high. Up coasts slightly more than the 55 used, and

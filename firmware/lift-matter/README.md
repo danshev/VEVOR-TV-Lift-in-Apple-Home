@@ -127,7 +127,7 @@ router and its firmware.
 
 - [x] UART transport: TX D8/GPIO19 → terminal 2, RX D9/GPIO20 ← terminal 4
       ([wiring](../../notes/img/esp-wiring.svg)). Tested from Apple Home, 2026-12-01.
-- [ ] Test reversal from Home: change the target to the other side mid-move.
+- [x] Reversal from Home: it stops (one E3), waits about 0.8 s, then goes the other way.
 - [x] Calibrate from a working lift: `bottom`, `top`, `coast` 55, speeds 26/20 mm/s,
       0.4 s start delay, 65 s move cap (2026-12-01 captures).
 - [ ] After a power cut the box shows rSt. Decide whether Home's "close" should
