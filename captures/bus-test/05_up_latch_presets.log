@@ -1,0 +1,768 @@
+# 2026-12-01T20:19:01  steps: ['status', 'guard 4000', 'op E1', 'settle 20', 'status', 'guard 60000', 'op D1', 'settle 70', 'status', 'op D3', 'wait 3', 'stop', 'settle 15', 'status', 'op D3', 'settle 70', 'status', 'op D2', 'settle 70', 'status', 'guard 3000']
+## status
+[   83.583 s] CMD  status
+[   83.583 s] height 5353 (121.7 cm), SS 00 idle, guard 3000 ms, still
+## guard 4000
+[   83.694 s] CMD  guard 4000
+[   83.694 s] guard 4000 ms
+## op E1
+[   83.803 s] CMD  op e1
+[   83.809 s] TX    55 AA E1 E1 E1
+[   83.904 s] RX   heartbeat TT 9D | last dir down | SS 04 moving
+## settle 20
+[   83.979 s] RX   height  5353 (121.7 cm) | last dir up   | SS 04 moving
+[   84.203 s] RX   height  5354 (121.7 cm) | last dir up   | SS 04 moving
+[   84.278 s] RX   height  5355 (121.7 cm) | last dir up   | SS 04 moving
+[   84.352 s] RX   height  5357 (121.8 cm) | last dir up   | SS 04 moving
+[   84.426 s] RX   height  5359 (121.8 cm) | last dir up   | SS 04 moving
+[   84.500 s] RX   height  5362 (121.9 cm) | last dir up   | SS 04 moving
+[   84.575 s] RX   height  5366 (122.0 cm) | last dir up   | SS 04 moving
+[   84.651 s] RX   height  5370 (122.0 cm) | last dir up   | SS 04 moving
+[   84.726 s] RX   heartbeat TT 9E | last dir up   | SS 04 moving
+[   84.798 s] RX   height  5378 (122.2 cm) | last dir up   | SS 04 moving
+[   84.873 s] RX   height  5383 (122.3 cm) | last dir up   | SS 04 moving
+[   84.948 s] RX   height  5387 (122.4 cm) | last dir up   | SS 04 moving
+[   85.022 s] RX   height  5391 (122.5 cm) | last dir up   | SS 04 moving
+[   85.097 s] RX   height  5396 (122.6 cm) | last dir up   | SS 04 moving
+[   85.172 s] RX   height  5400 (122.7 cm) | last dir up   | SS 04 moving
+[   85.247 s] RX   height  5405 (122.8 cm) | last dir up   | SS 04 moving
+[   85.320 s] RX   height  5409 (122.9 cm) | last dir up   | SS 04 moving
+[   85.395 s] RX   height  5414 (123.0 cm) | last dir up   | SS 04 moving
+[   85.470 s] RX   height  5419 (123.2 cm) | last dir up   | SS 04 moving
+[   85.620 s] RX   height  5430 (123.4 cm) | last dir up   | SS 04 moving
+[   85.695 s] RX   height  5435 (123.5 cm) | last dir up   | SS 04 moving
+[   85.768 s] RX   height  5440 (123.6 cm) | last dir up   | SS 04 moving
+[   85.842 s] RX   height  5445 (123.8 cm) | last dir up   | SS 04 moving
+[   85.917 s] RX   height  5451 (123.9 cm) | last dir up   | SS 04 moving
+[   85.992 s] RX   height  5456 (124.0 cm) | last dir up   | SS 04 moving
+[   86.068 s] RX   height  5462 (124.1 cm) | last dir up   | SS 04 moving
+[   86.141 s] RX   height  5468 (124.3 cm) | last dir up   | SS 04 moving
+[   86.215 s] RX   height  5474 (124.4 cm) | last dir up   | SS 04 moving
+[   86.290 s] RX   height  5480 (124.5 cm) | last dir up   | SS 04 moving
+[   86.441 s] RX   height  5493 (124.8 cm) | last dir up   | SS 04 moving
+[   86.514 s] RX   height  5499 (125.0 cm) | last dir up   | SS 04 moving
+[   86.588 s] RX   height  5506 (125.1 cm) | last dir up   | SS 04 moving
+[   86.663 s] RX   height  5513 (125.3 cm) | last dir up   | SS 04 moving
+[   86.739 s] RX   height  5520 (125.5 cm) | last dir up   | SS 04 moving
+[   86.812 s] RX   height  5527 (125.6 cm) | last dir up   | SS 04 moving
+[   86.886 s] RX   height  5534 (125.8 cm) | last dir up   | SS 04 moving
+[   86.961 s] RX   height  5542 (126.0 cm) | last dir up   | SS 04 moving
+[   87.037 s] RX   height  5550 (126.1 cm) | last dir up   | SS 04 moving
+[   87.110 s] RX   height  5558 (126.3 cm) | last dir up   | SS 04 moving
+[   87.260 s] RX   height  5574 (126.7 cm) | last dir up   | SS 04 moving
+[   87.335 s] RX   height  5583 (126.9 cm) | last dir up   | SS 04 moving
+[   87.409 s] RX   height  5591 (127.1 cm) | last dir up   | SS 04 moving
+[   87.483 s] RX   height  5599 (127.2 cm) | last dir up   | SS 04 moving
+[   87.558 s] RX   height  5608 (127.5 cm) | last dir up   | SS 04 moving
+[   87.633 s] RX   height  5617 (127.7 cm) | last dir up   | SS 04 moving
+[   87.709 s] RX   height  5626 (127.9 cm) | last dir up   | SS 04 moving
+[   87.782 s] RX   height  5635 (128.1 cm) | last dir up   | SS 04 moving
+[   87.828 s] TX    55 AA E3 E3 E3  <- GUARD: moving 4000 ms after the last command
+[   87.918 s] RX   height  5651 (128.4 cm) | last dir up   | SS 04 moving
+[   87.995 s] RX   height  5660 (128.6 cm) | last dir up   | SS 04 moving
+[   88.142 s] RX   height  5676 (129.0 cm) | last dir up   | SS 04 moving
+[   88.217 s] RX   height  5684 (129.2 cm) | last dir up   | SS 04 moving
+[   88.291 s] RX   height  5692 (129.4 cm) | last dir up   | SS 04 moving
+[   88.367 s] RX   height  5696 (129.5 cm) | last dir up   | SS 04 moving
+[   88.440 s] RX   height  5697 (129.5 cm) | last dir up   | SS 00 idle
+[   88.523 s] STOPPED at height 5697 (129.5 cm) after 1 x E3
+[   88.888 s] RX   heartbeat TT 9E | last dir up   | SS 00 idle
+## status
+[   89.981 s] CMD  status
+[   89.981 s] height 5697 (129.5 cm), SS 00 idle, guard 4000 ms, still
+## guard 60000
+[   90.088 s] CMD  guard 60000
+[   90.088 s] guard 60000 ms
+## op D1
+[   90.198 s] CMD  op d1
+[   90.204 s] TX    55 AA D1 D1 D1
+[   90.293 s] RX   height  5697 (129.5 cm) | last dir up   | SS 04 moving
+## settle 70
+[   90.368 s] RX   height  5697 (129.5 cm) | last dir down | SS 04 moving
+[   90.592 s] RX   heartbeat TT 9D | last dir down | SS 04 moving
+[   90.667 s] RX   height  5694 (129.4 cm) | last dir down | SS 04 moving
+[   90.741 s] RX   height  5692 (129.4 cm) | last dir down | SS 04 moving
+[   90.815 s] RX   height  5689 (129.3 cm) | last dir down | SS 04 moving
+[   90.890 s] RX   height  5685 (129.2 cm) | last dir down | SS 04 moving
+[   90.965 s] RX   height  5681 (129.1 cm) | last dir down | SS 04 moving
+[   91.039 s] RX   height  5677 (129.0 cm) | last dir down | SS 04 moving
+[   91.113 s] RX   height  5673 (128.9 cm) | last dir down | SS 04 moving
+[   91.188 s] RX   height  5668 (128.8 cm) | last dir down | SS 04 moving
+[   91.263 s] RX   height  5664 (128.7 cm) | last dir down | SS 04 moving
+[   91.338 s] RX   height  5660 (128.6 cm) | last dir down | SS 04 moving
+[   91.486 s] RX   height  5651 (128.4 cm) | last dir down | SS 04 moving
+[   91.561 s] RX   height  5647 (128.3 cm) | last dir down | SS 04 moving
+[   91.636 s] RX   height  5642 (128.2 cm) | last dir down | SS 04 moving
+[   91.711 s] RX   height  5638 (128.1 cm) | last dir down | SS 04 moving
+[   91.785 s] RX   height  5633 (128.0 cm) | last dir down | SS 04 moving
+[   91.859 s] RX   height  5628 (127.9 cm) | last dir down | SS 04 moving
+[   91.934 s] RX   height  5622 (127.8 cm) | last dir down | SS 04 moving
+[   92.009 s] RX   height  5617 (127.7 cm) | last dir down | SS 04 moving
+[   92.084 s] RX   height  5612 (127.5 cm) | last dir down | SS 04 moving
+[   92.157 s] RX   height  5607 (127.4 cm) | last dir down | SS 04 moving
+[   92.307 s] RX   height  5596 (127.2 cm) | last dir down | SS 04 moving
+[   92.383 s] RX   height  5591 (127.1 cm) | last dir down | SS 04 moving
+[   92.456 s] RX   height  5585 (126.9 cm) | last dir down | SS 04 moving
+[   92.530 s] RX   height  5579 (126.8 cm) | last dir down | SS 04 moving
+[   92.605 s] RX   height  5573 (126.7 cm) | last dir down | SS 04 moving
+[   92.681 s] RX   height  5567 (126.5 cm) | last dir down | SS 04 moving
+[   92.754 s] RX   height  5561 (126.4 cm) | last dir down | SS 04 moving
+[   92.829 s] RX   height  5555 (126.2 cm) | last dir down | SS 04 moving
+[   92.904 s] RX   height  5548 (126.1 cm) | last dir down | SS 04 moving
+[   92.979 s] RX   height  5542 (126.0 cm) | last dir down | SS 04 moving
+[   93.127 s] RX   height  5529 (125.7 cm) | last dir down | SS 04 moving
+[   93.202 s] RX   height  5522 (125.5 cm) | last dir down | SS 04 moving
+[   93.277 s] RX   height  5515 (125.3 cm) | last dir down | SS 04 moving
+[   93.352 s] RX   height  5509 (125.2 cm) | last dir down | SS 04 moving
+[   93.425 s] RX   height  5502 (125.0 cm) | last dir down | SS 04 moving
+[   93.500 s] RX   height  5496 (124.9 cm) | last dir down | SS 04 moving
+[   93.575 s] RX   height  5489 (124.8 cm) | last dir down | SS 04 moving
+[   93.650 s] RX   height  5482 (124.6 cm) | last dir down | SS 04 moving
+[   93.726 s] RX   height  5476 (124.5 cm) | last dir down | SS 04 moving
+[   93.798 s] RX   height  5469 (124.3 cm) | last dir down | SS 04 moving
+[   93.948 s] RX   height  5456 (124.0 cm) | last dir down | SS 04 moving
+[   94.023 s] RX   height  5449 (123.8 cm) | last dir down | SS 04 moving
+[   94.097 s] RX   height  5443 (123.7 cm) | last dir down | SS 04 moving
+[   94.171 s] RX   height  5436 (123.5 cm) | last dir down | SS 04 moving
+[   94.246 s] RX   height  5430 (123.4 cm) | last dir down | SS 04 moving
+[   94.321 s] RX   height  5423 (123.2 cm) | last dir down | SS 04 moving
+[   94.397 s] RX   height  5415 (123.1 cm) | last dir down | SS 04 moving
+[   94.470 s] RX   height  5409 (122.9 cm) | last dir down | SS 04 moving
+[   94.544 s] RX   height  5402 (122.8 cm) | last dir down | SS 04 moving
+[   94.619 s] RX   height  5395 (122.6 cm) | last dir down | SS 04 moving
+[   94.770 s] RX   height  5382 (122.3 cm) | last dir down | SS 04 moving
+[   94.843 s] RX   height  5375 (122.2 cm) | last dir down | SS 04 moving
+[   94.917 s] RX   height  5369 (122.0 cm) | last dir down | SS 04 moving
+[   94.992 s] RX   height  5362 (121.9 cm) | last dir down | SS 04 moving
+[   95.067 s] RX   height  5355 (121.7 cm) | last dir down | SS 04 moving
+[   95.143 s] RX   height  5349 (121.6 cm) | last dir down | SS 04 moving
+[   95.216 s] RX   height  5342 (121.4 cm) | last dir down | SS 04 moving
+[   95.290 s] RX   height  5336 (121.3 cm) | last dir down | SS 04 moving
+[   95.365 s] RX   height  5329 (121.1 cm) | last dir down | SS 04 moving
+[   95.440 s] RX   height  5322 (121.0 cm) | last dir down | SS 04 moving
+[   95.589 s] RX   height  5309 (120.7 cm) | last dir down | SS 04 moving
+[   95.663 s] RX   height  5302 (120.5 cm) | last dir down | SS 04 moving
+[   95.738 s] RX   height  5296 (120.4 cm) | last dir down | SS 04 moving
+[   95.813 s] RX   height  5289 (120.2 cm) | last dir down | SS 04 moving
+[   95.889 s] RX   height  5282 (120.0 cm) | last dir down | SS 04 moving
+[   95.962 s] RX   height  5276 (119.9 cm) | last dir down | SS 04 moving
+[   96.036 s] RX   height  5269 (119.8 cm) | last dir down | SS 04 moving
+[   96.111 s] RX   height  5263 (119.6 cm) | last dir down | SS 04 moving
+[   96.187 s] RX   height  5256 (119.5 cm) | last dir down | SS 04 moving
+[   96.260 s] RX   height  5249 (119.3 cm) | last dir down | SS 04 moving
+[   96.409 s] RX   height  5236 (119.0 cm) | last dir down | SS 04 moving
+[   96.484 s] RX   height  5229 (118.8 cm) | last dir down | SS 04 moving
+[   96.560 s] RX   height  5223 (118.7 cm) | last dir down | SS 04 moving
+[   96.633 s] RX   height  5215 (118.5 cm) | last dir down | SS 04 moving
+[   96.707 s] RX   height  5209 (118.4 cm) | last dir down | SS 04 moving
+[   96.782 s] RX   height  5202 (118.2 cm) | last dir down | SS 04 moving
+[   96.857 s] RX   height  5195 (118.1 cm) | last dir down | SS 04 moving
+[   96.933 s] RX   height  5188 (117.9 cm) | last dir down | SS 04 moving
+[   97.006 s] RX   height  5182 (117.8 cm) | last dir down | SS 04 moving
+[   97.080 s] RX   height  5175 (117.6 cm) | last dir down | SS 04 moving
+[   97.230 s] RX   height  5162 (117.3 cm) | last dir down | SS 04 moving
+[   97.306 s] RX   height  5155 (117.2 cm) | last dir down | SS 04 moving
+[   97.379 s] RX   height  5149 (117.0 cm) | last dir down | SS 04 moving
+[   97.453 s] RX   height  5142 (116.9 cm) | last dir down | SS 04 moving
+[   97.528 s] RX   height  5135 (116.7 cm) | last dir down | SS 04 moving
+[   97.604 s] RX   height  5129 (116.6 cm) | last dir down | SS 04 moving
+[   97.677 s] RX   height  5122 (116.4 cm) | last dir down | SS 04 moving
+[   97.752 s] RX   height  5115 (116.2 cm) | last dir down | SS 04 moving
+[   97.826 s] RX   height  5109 (116.1 cm) | last dir down | SS 04 moving
+[   97.901 s] RX   height  5102 (116.0 cm) | last dir down | SS 04 moving
+[   98.050 s] RX   height  5089 (115.7 cm) | last dir down | SS 04 moving
+[   98.125 s] RX   height  5082 (115.5 cm) | last dir down | SS 04 moving
+[   98.199 s] RX   height  5075 (115.3 cm) | last dir down | SS 04 moving
+[   98.275 s] RX   height  5069 (115.2 cm) | last dir down | SS 04 moving
+[   98.350 s] RX   height  5062 (115.0 cm) | last dir down | SS 04 moving
+[   98.423 s] RX   height  5055 (114.9 cm) | last dir down | SS 04 moving
+[   98.497 s] RX   height  5049 (114.8 cm) | last dir down | SS 04 moving
+[   98.572 s] RX   height  5042 (114.6 cm) | last dir down | SS 04 moving
+[   98.648 s] RX   height  5035 (114.4 cm) | last dir down | SS 04 moving
+[   98.721 s] RX   height  5029 (114.3 cm) | last dir down | SS 04 moving
+[   98.870 s] RX   height  5014 (114.0 cm) | last dir down | SS 04 moving
+[   98.946 s] RX   height  5008 (113.8 cm) | last dir down | SS 04 moving
+[   99.021 s] RX   height  5001 (113.7 cm) | last dir down | SS 04 moving
+[   99.094 s] RX   height  4994 (113.5 cm) | last dir down | SS 04 moving
+[   99.169 s] RX   height  4988 (113.4 cm) | last dir down | SS 04 moving
+[   99.243 s] RX   height  4981 (113.2 cm) | last dir down | SS 04 moving
+[   99.319 s] RX   height  4974 (113.0 cm) | last dir down | SS 04 moving
+[   99.394 s] RX   height  4968 (112.9 cm) | last dir down | SS 04 moving
+[   99.467 s] RX   height  4961 (112.8 cm) | last dir down | SS 04 moving
+[   99.542 s] RX   height  4954 (112.6 cm) | last dir down | SS 04 moving
+[   99.692 s] RX   height  4941 (112.3 cm) | last dir down | SS 04 moving
+[   99.767 s] RX   height  4934 (112.1 cm) | last dir down | SS 04 moving
+[   99.840 s] RX   height  4928 (112.0 cm) | last dir down | SS 04 moving
+[   99.915 s] RX   height  4921 (111.8 cm) | last dir down | SS 04 moving
+[   99.990 s] RX   height  4914 (111.7 cm) | last dir down | SS 04 moving
+[  100.065 s] RX   height  4908 (111.5 cm) | last dir down | SS 04 moving
+[  100.139 s] RX   height  4901 (111.4 cm) | last dir down | SS 04 moving
+[  100.213 s] RX   height  4894 (111.2 cm) | last dir down | SS 04 moving
+[  100.288 s] RX   height  4888 (111.1 cm) | last dir down | SS 04 moving
+[  100.363 s] RX   height  4881 (110.9 cm) | last dir down | SS 04 moving
+[  100.511 s] RX   height  4868 (110.6 cm) | last dir down | SS 04 moving
+[  100.586 s] RX   height  4861 (110.5 cm) | last dir down | SS 04 moving
+[  100.661 s] RX   height  4854 (110.3 cm) | last dir down | SS 04 moving
+[  100.736 s] RX   height  4847 (110.2 cm) | last dir down | SS 04 moving
+[  100.812 s] RX   height  4841 (110.0 cm) | last dir down | SS 04 moving
+[  100.884 s] RX   height  4834 (109.9 cm) | last dir down | SS 04 moving
+[  100.959 s] RX   height  4828 (109.7 cm) | last dir down | SS 04 moving
+[  101.034 s] RX   height  4821 (109.6 cm) | last dir down | SS 04 moving
+[  101.109 s] RX   height  4813 (109.4 cm) | last dir down | SS 04 moving
+[  101.184 s] RX   height  4806 (109.2 cm) | last dir down | SS 04 moving
+[  101.332 s] RX   height  4793 (108.9 cm) | last dir down | SS 04 moving
+[  101.407 s] RX   height  4786 (108.8 cm) | last dir down | SS 04 moving
+[  101.482 s] RX   height  4780 (108.6 cm) | last dir down | SS 04 moving
+[  101.557 s] RX   height  4773 (108.5 cm) | last dir down | SS 04 moving
+[  101.630 s] RX   height  4766 (108.3 cm) | last dir down | SS 04 moving
+[  101.705 s] RX   height  4760 (108.2 cm) | last dir down | SS 04 moving
+[  101.780 s] RX   height  4753 (108.0 cm) | last dir down | SS 04 moving
+[  101.855 s] RX   height  4746 (107.9 cm) | last dir down | SS 04 moving
+[  101.928 s] RX   height  4740 (107.7 cm) | last dir down | SS 04 moving
+[  102.003 s] RX   height  4733 (107.6 cm) | last dir down | SS 04 moving
+[  102.153 s] RX   height  4719 (107.2 cm) | last dir down | SS 04 moving
+[  102.228 s] RX   height  4713 (107.1 cm) | last dir down | SS 04 moving
+[  102.301 s] RX   height  4706 (107.0 cm) | last dir down | SS 04 moving
+[  102.376 s] RX   height  4699 (106.8 cm) | last dir down | SS 04 moving
+[  102.450 s] RX   height  4693 (106.7 cm) | last dir down | SS 04 moving
+[  102.526 s] RX   height  4686 (106.5 cm) | last dir down | SS 04 moving
+[  102.601 s] RX   height  4679 (106.3 cm) | last dir down | SS 04 moving
+[  102.674 s] RX   height  4672 (106.2 cm) | last dir down | SS 04 moving
+[  102.749 s] RX   height  4666 (106.0 cm) | last dir down | SS 04 moving
+[  102.823 s] RX   height  4659 (105.9 cm) | last dir down | SS 04 moving
+[  102.974 s] RX   height  4645 (105.6 cm) | last dir down | SS 04 moving
+[  103.047 s] RX   height  4639 (105.4 cm) | last dir down | SS 04 moving
+[  103.122 s] RX   height  4632 (105.3 cm) | last dir down | SS 04 moving
+[  103.197 s] RX   height  4625 (105.1 cm) | last dir down | SS 04 moving
+[  103.272 s] RX   height  4619 (105.0 cm) | last dir down | SS 04 moving
+[  103.346 s] RX   height  4611 (104.8 cm) | last dir down | SS 04 moving
+[  103.420 s] RX   height  4604 (104.6 cm) | last dir down | SS 04 moving
+[  103.495 s] RX   height  4597 (104.5 cm) | last dir down | SS 04 moving
+[  103.570 s] RX   height  4591 (104.3 cm) | last dir down | SS 04 moving
+[  103.645 s] RX   height  4584 (104.2 cm) | last dir down | SS 04 moving
+[  103.793 s] RX   height  4570 (103.9 cm) | last dir down | SS 04 moving
+[  103.868 s] RX   height  4564 (103.7 cm) | last dir down | SS 04 moving
+[  103.943 s] RX   height  4557 (103.6 cm) | last dir down | SS 04 moving
+[  104.018 s] RX   height  4550 (103.4 cm) | last dir down | SS 04 moving
+[  104.091 s] RX   height  4544 (103.3 cm) | last dir down | SS 04 moving
+[  104.166 s] RX   height  4537 (103.1 cm) | last dir down | SS 04 moving
+[  104.241 s] RX   height  4530 (103.0 cm) | last dir down | SS 04 moving
+[  104.316 s] RX   height  4523 (102.8 cm) | last dir down | SS 04 moving
+[  104.390 s] RX   height  4517 (102.7 cm) | last dir down | SS 04 moving
+[  104.464 s] RX   height  4510 (102.5 cm) | last dir down | SS 04 moving
+[  104.614 s] RX   height  4496 (102.2 cm) | last dir down | SS 04 moving
+[  104.689 s] RX   height  4489 (102.0 cm) | last dir down | SS 04 moving
+[  104.763 s] RX   height  4483 (101.9 cm) | last dir down | SS 04 moving
+[  104.837 s] RX   height  4476 (101.7 cm) | last dir down | SS 04 moving
+[  104.912 s] RX   height  4469 (101.6 cm) | last dir down | SS 04 moving
+[  104.987 s] RX   height  4463 (101.4 cm) | last dir down | SS 04 moving
+[  105.063 s] RX   height  4456 (101.3 cm) | last dir down | SS 04 moving
+[  105.136 s] RX   height  4449 (101.1 cm) | last dir down | SS 04 moving
+[  105.210 s] RX   height  4443 (101.0 cm) | last dir down | SS 04 moving
+[  105.285 s] RX   height  4436 (100.8 cm) | last dir down | SS 04 moving
+[  105.434 s] RX   height  4422 (100.5 cm) | last dir down | SS 04 moving
+[  105.510 s] RX   height  4415 (100.3 cm) | last dir down | SS 04 moving
+[  105.584 s] RX   height  4409 (100.2 cm) | last dir down | SS 04 moving
+[  105.658 s] RX   height  4403 (100.1 cm) | last dir down | SS 04 moving
+[  105.732 s] RX   height  4397 ( 99.9 cm) | last dir down | SS 04 moving
+[  105.808 s] RX   height  4391 ( 99.8 cm) | last dir down | SS 04 moving
+[  105.882 s] RX   height  4386 ( 99.7 cm) | last dir down | SS 04 moving
+[  105.956 s] RX   height  4382 ( 99.6 cm) | last dir down | SS 04 moving
+[  106.032 s] RX   height  4377 ( 99.5 cm) | last dir down | SS 04 moving
+[  106.105 s] RX   height  4373 ( 99.4 cm) | last dir down | SS 04 moving
+[  106.255 s] RX   height  4365 ( 99.2 cm) | last dir down | SS 04 moving
+[  106.329 s] RX   height  4361 ( 99.1 cm) | last dir down | SS 04 moving
+[  106.404 s] RX   height  4358 ( 99.0 cm) | last dir down | SS 04 moving
+[  106.479 s] RX   height  4355 ( 99.0 cm) | last dir down | SS 04 moving
+[  106.553 s] RX   height  4352 ( 98.9 cm) | last dir down | SS 04 moving
+[  106.627 s] RX   height  4348 ( 98.8 cm) | last dir down | SS 04 moving
+[  106.703 s] RX   height  4346 ( 98.8 cm) | last dir down | SS 04 moving
+[  106.777 s] RX   height  4343 ( 98.7 cm) | last dir down | SS 04 moving
+[  106.853 s] RX   height  4340 ( 98.6 cm) | last dir down | SS 04 moving
+[  106.926 s] RX   height  4337 ( 98.6 cm) | last dir down | SS 04 moving
+[  107.076 s] RX   height  4332 ( 98.5 cm) | last dir down | SS 04 moving
+[  107.149 s] RX   height  4330 ( 98.4 cm) | last dir down | SS 00 idle
+[  107.821 s] RX   heartbeat TT 9D | last dir down | SS 00 idle
+## status
+[  108.738 s] CMD  status
+[  108.738 s] height 4330 (98.4 cm), SS 00 idle, guard 60000 ms, still
+## op D3
+[  108.839 s] CMD  op d3
+[  108.845 s] TX    55 AA D3 D3 D3
+## wait 3
+[  108.939 s] RX   height  4330 ( 98.4 cm) | last dir down | SS 04 moving
+[  109.015 s] RX   height  4330 ( 98.4 cm) | last dir up   | SS 04 moving
+[  109.238 s] RX   height  4331 ( 98.4 cm) | last dir up   | SS 04 moving
+[  109.312 s] RX   height  4332 ( 98.5 cm) | last dir up   | SS 04 moving
+[  109.389 s] RX   height  4334 ( 98.5 cm) | last dir up   | SS 04 moving
+[  109.463 s] RX   heartbeat TT 9E | last dir up   | SS 04 moving
+[  109.537 s] RX   height  4340 ( 98.6 cm) | last dir up   | SS 04 moving
+[  109.611 s] RX   height  4344 ( 98.7 cm) | last dir up   | SS 04 moving
+[  109.685 s] RX   height  4349 ( 98.8 cm) | last dir up   | SS 04 moving
+[  109.760 s] RX   height  4353 ( 98.9 cm) | last dir up   | SS 04 moving
+[  109.835 s] RX   height  4357 ( 99.0 cm) | last dir up   | SS 04 moving
+[  109.909 s] RX   height  4361 ( 99.1 cm) | last dir up   | SS 04 moving
+[  109.985 s] RX   height  4365 ( 99.2 cm) | last dir up   | SS 04 moving
+[  110.060 s] RX   height  4370 ( 99.3 cm) | last dir up   | SS 04 moving
+[  110.133 s] RX   height  4374 ( 99.4 cm) | last dir up   | SS 04 moving
+[  110.207 s] RX   height  4378 ( 99.5 cm) | last dir up   | SS 04 moving
+[  110.357 s] RX   height  4387 ( 99.7 cm) | last dir up   | SS 04 moving
+[  110.432 s] RX   height  4392 ( 99.8 cm) | last dir up   | SS 04 moving
+[  110.507 s] RX   height  4397 ( 99.9 cm) | last dir up   | SS 04 moving
+[  110.580 s] RX   height  4402 (100.0 cm) | last dir up   | SS 04 moving
+[  110.655 s] RX   height  4407 (100.2 cm) | last dir up   | SS 04 moving
+[  110.729 s] RX   height  4412 (100.3 cm) | last dir up   | SS 04 moving
+[  110.805 s] RX   height  4418 (100.4 cm) | last dir up   | SS 04 moving
+[  110.880 s] RX   height  4423 (100.5 cm) | last dir up   | SS 04 moving
+[  110.953 s] RX   height  4429 (100.7 cm) | last dir up   | SS 04 moving
+[  111.028 s] RX   height  4434 (100.8 cm) | last dir up   | SS 04 moving
+[  111.177 s] RX   height  4446 (101.0 cm) | last dir up   | SS 04 moving
+[  111.253 s] RX   height  4452 (101.2 cm) | last dir up   | SS 04 moving
+[  111.326 s] RX   height  4458 (101.3 cm) | last dir up   | SS 04 moving
+[  111.401 s] RX   height  4464 (101.5 cm) | last dir up   | SS 04 moving
+[  111.475 s] RX   height  4471 (101.6 cm) | last dir up   | SS 04 moving
+[  111.551 s] RX   height  4477 (101.8 cm) | last dir up   | SS 04 moving
+[  111.624 s] RX   height  4484 (101.9 cm) | last dir up   | SS 04 moving
+[  111.699 s] RX   height  4491 (102.1 cm) | last dir up   | SS 04 moving
+[  111.774 s] RX   height  4498 (102.2 cm) | last dir up   | SS 04 moving
+[  111.849 s] RX   height  4505 (102.4 cm) | last dir up   | SS 04 moving
+## stop
+[  111.983 s] CMD  stop
+[  111.989 s] TX    55 AA E3 E3 E3
+[  111.997 s] RX   height  4520 (102.7 cm) | last dir up   | SS 04 moving
+[  112.086 s] RX   height  4529 (102.9 cm) | last dir up   | SS 04 moving
+## settle 15
+[  112.159 s] RX   height  4537 (103.1 cm) | last dir up   | SS 04 moving
+[  112.234 s] RX   height  4545 (103.3 cm) | last dir up   | SS 04 moving
+[  112.310 s] RX   height  4553 (103.5 cm) | last dir up   | SS 04 moving
+[  112.383 s] RX   height  4560 (103.6 cm) | last dir up   | SS 04 moving
+[  112.457 s] RX   height  4567 (103.8 cm) | last dir up   | SS 04 moving
+[  112.532 s] RX   height  4572 (103.9 cm) | last dir up   | SS 04 moving
+[  112.607 s] RX   height  4574 (104.0 cm) | last dir up   | SS 00 idle
+[  112.683 s] STOPPED at height 4574 (104.0 cm) after 1 x E3
+[  112.756 s] RX   heartbeat TT 9E | last dir up   | SS 00 idle
+## status
+[  114.123 s] CMD  status
+[  114.124 s] height 4574 (104.0 cm), SS 00 idle, guard 60000 ms, still
+## op D3
+[  114.234 s] CMD  op d3
+[  114.240 s] TX    55 AA D3 D3 D3
+[  114.335 s] RX   height  4574 (104.0 cm) | last dir up   | SS 04 moving
+## settle 70
+[  114.411 s] RX   heartbeat TT 9E | last dir up   | SS 04 moving
+[  114.708 s] RX   height  4575 (104.0 cm) | last dir up   | SS 04 moving
+[  114.782 s] RX   height  4577 (104.0 cm) | last dir up   | SS 04 moving
+[  114.857 s] RX   height  4580 (104.1 cm) | last dir up   | SS 04 moving
+[  114.931 s] RX   height  4583 (104.2 cm) | last dir up   | SS 04 moving
+[  115.006 s] RX   height  4587 (104.2 cm) | last dir up   | SS 04 moving
+[  115.081 s] RX   height  4591 (104.3 cm) | last dir up   | SS 04 moving
+[  115.156 s] RX   height  4596 (104.5 cm) | last dir up   | SS 04 moving
+[  115.306 s] RX   height  4604 (104.6 cm) | last dir up   | SS 04 moving
+[  115.379 s] RX   height  4608 (104.7 cm) | last dir up   | SS 04 moving
+[  115.453 s] RX   height  4612 (104.8 cm) | last dir up   | SS 04 moving
+[  115.528 s] RX   height  4617 (104.9 cm) | last dir up   | SS 04 moving
+[  115.603 s] RX   height  4622 (105.0 cm) | last dir up   | SS 04 moving
+[  115.678 s] RX   height  4627 (105.2 cm) | last dir up   | SS 04 moving
+[  115.754 s] RX   height  4631 (105.2 cm) | last dir up   | SS 04 moving
+[  115.826 s] RX   height  4636 (105.4 cm) | last dir up   | SS 04 moving
+[  115.901 s] RX   height  4641 (105.5 cm) | last dir up   | SS 04 moving
+[  115.976 s] RX   height  4645 (105.6 cm) | last dir up   | SS 04 moving
+[  116.126 s] RX   height  4656 (105.8 cm) | last dir up   | SS 04 moving
+[  116.199 s] RX   height  4661 (105.9 cm) | last dir up   | SS 04 moving
+[  116.274 s] RX   height  4666 (106.0 cm) | last dir up   | SS 04 moving
+[  116.348 s] RX   height  4672 (106.2 cm) | last dir up   | SS 04 moving
+[  116.424 s] RX   height  4677 (106.3 cm) | last dir up   | SS 04 moving
+[  116.499 s] RX   height  4683 (106.4 cm) | last dir up   | SS 04 moving
+[  116.572 s] RX   height  4689 (106.6 cm) | last dir up   | SS 04 moving
+[  116.647 s] RX   height  4695 (106.7 cm) | last dir up   | SS 04 moving
+[  116.721 s] RX   height  4701 (106.8 cm) | last dir up   | SS 04 moving
+[  116.797 s] RX   height  4707 (107.0 cm) | last dir up   | SS 04 moving
+[  116.945 s] RX   height  4720 (107.3 cm) | last dir up   | SS 04 moving
+[  117.020 s] RX   height  4726 (107.4 cm) | last dir up   | SS 04 moving
+[  117.094 s] RX   height  4733 (107.6 cm) | last dir up   | SS 04 moving
+[  117.170 s] RX   height  4740 (107.7 cm) | last dir up   | SS 04 moving
+[  117.243 s] RX   height  4747 (107.9 cm) | last dir up   | SS 04 moving
+[  117.318 s] RX   height  4755 (108.1 cm) | last dir up   | SS 04 moving
+[  117.393 s] RX   height  4762 (108.2 cm) | last dir up   | SS 04 moving
+[  117.468 s] RX   height  4770 (108.4 cm) | last dir up   | SS 04 moving
+[  117.542 s] RX   height  4778 (108.6 cm) | last dir up   | SS 04 moving
+[  117.616 s] RX   height  4786 (108.8 cm) | last dir up   | SS 04 moving
+[  117.766 s] RX   height  4803 (109.2 cm) | last dir up   | SS 04 moving
+[  117.842 s] RX   height  4812 (109.4 cm) | last dir up   | SS 04 moving
+[  117.915 s] RX   height  4821 (109.6 cm) | last dir up   | SS 04 moving
+[  117.989 s] RX   height  4829 (109.8 cm) | last dir up   | SS 04 moving
+[  118.064 s] RX   height  4838 (110.0 cm) | last dir up   | SS 04 moving
+[  118.140 s] RX   height  4847 (110.2 cm) | last dir up   | SS 04 moving
+[  118.213 s] RX   height  4855 (110.3 cm) | last dir up   | SS 04 moving
+[  118.288 s] RX   height  4864 (110.5 cm) | last dir up   | SS 04 moving
+[  118.362 s] RX   height  4873 (110.8 cm) | last dir up   | SS 04 moving
+[  118.437 s] RX   height  4882 (111.0 cm) | last dir up   | SS 04 moving
+[  118.586 s] RX   height  4899 (111.3 cm) | last dir up   | SS 04 moving
+[  118.660 s] RX   height  4908 (111.5 cm) | last dir up   | SS 04 moving
+[  118.735 s] RX   height  4917 (111.8 cm) | last dir up   | SS 04 moving
+[  118.810 s] RX   height  4925 (111.9 cm) | last dir up   | SS 04 moving
+[  118.885 s] RX   height  4934 (112.1 cm) | last dir up   | SS 04 moving
+[  118.960 s] RX   height  4943 (112.3 cm) | last dir up   | SS 04 moving
+[  119.033 s] RX   height  4952 (112.5 cm) | last dir up   | SS 04 moving
+[  119.108 s] RX   height  4960 (112.7 cm) | last dir up   | SS 04 moving
+[  119.182 s] RX   height  4969 (112.9 cm) | last dir up   | SS 04 moving
+[  119.257 s] RX   height  4978 (113.1 cm) | last dir up   | SS 04 moving
+[  119.406 s] RX   height  4995 (113.5 cm) | last dir up   | SS 04 moving
+[  119.481 s] RX   height  5004 (113.7 cm) | last dir up   | SS 04 moving
+[  119.555 s] RX   height  5013 (113.9 cm) | last dir up   | SS 04 moving
+[  119.630 s] RX   height  5023 (114.2 cm) | last dir up   | SS 04 moving
+[  119.705 s] RX   height  5032 (114.4 cm) | last dir up   | SS 04 moving
+[  119.780 s] RX   height  5040 (114.5 cm) | last dir up   | SS 04 moving
+[  119.854 s] RX   height  5049 (114.8 cm) | last dir up   | SS 04 moving
+[  119.928 s] RX   height  5058 (115.0 cm) | last dir up   | SS 04 moving
+[  120.003 s] RX   height  5067 (115.2 cm) | last dir up   | SS 04 moving
+[  120.078 s] RX   height  5075 (115.3 cm) | last dir up   | SS 04 moving
+[  120.226 s] RX   height  5093 (115.8 cm) | last dir up   | SS 04 moving
+[  120.301 s] RX   height  5102 (116.0 cm) | last dir up   | SS 04 moving
+[  120.376 s] RX   height  5111 (116.2 cm) | last dir up   | SS 04 moving
+[  120.451 s] RX   height  5119 (116.3 cm) | last dir up   | SS 04 moving
+[  120.526 s] RX   height  5128 (116.5 cm) | last dir up   | SS 04 moving
+[  120.601 s] RX   height  5137 (116.8 cm) | last dir up   | SS 04 moving
+[  120.674 s] RX   height  5146 (117.0 cm) | last dir up   | SS 04 moving
+[  120.749 s] RX   height  5154 (117.1 cm) | last dir up   | SS 04 moving
+[  120.823 s] RX   height  5163 (117.3 cm) | last dir up   | SS 04 moving
+[  120.898 s] RX   height  5172 (117.5 cm) | last dir up   | SS 04 moving
+[  121.047 s] RX   height  5189 (117.9 cm) | last dir up   | SS 04 moving
+[  121.121 s] RX   height  5198 (118.1 cm) | last dir up   | SS 04 moving
+[  121.196 s] RX   height  5207 (118.3 cm) | last dir up   | SS 04 moving
+[  121.271 s] RX   height  5216 (118.5 cm) | last dir up   | SS 04 moving
+[  121.346 s] RX   height  5226 (118.8 cm) | last dir up   | SS 04 moving
+[  121.422 s] RX   height  5234 (119.0 cm) | last dir up   | SS 04 moving
+[  121.494 s] RX   height  5243 (119.2 cm) | last dir up   | SS 04 moving
+[  121.569 s] RX   height  5252 (119.4 cm) | last dir up   | SS 04 moving
+[  121.643 s] RX   height  5260 (119.5 cm) | last dir up   | SS 04 moving
+[  121.719 s] RX   height  5269 (119.8 cm) | last dir up   | SS 04 moving
+[  121.867 s] RX   height  5287 (120.2 cm) | last dir up   | SS 04 moving
+[  121.942 s] RX   height  5296 (120.4 cm) | last dir up   | SS 04 moving
+[  122.016 s] RX   height  5304 (120.5 cm) | last dir up   | SS 04 moving
+[  122.092 s] RX   height  5313 (120.8 cm) | last dir up   | SS 04 moving
+[  122.167 s] RX   height  5322 (121.0 cm) | last dir up   | SS 04 moving
+[  122.240 s] RX   height  5331 (121.2 cm) | last dir up   | SS 04 moving
+[  122.315 s] RX   height  5339 (121.3 cm) | last dir up   | SS 04 moving
+[  122.389 s] RX   height  5348 (121.5 cm) | last dir up   | SS 04 moving
+[  122.464 s] RX   height  5357 (121.8 cm) | last dir up   | SS 04 moving
+[  122.540 s] RX   height  5366 (122.0 cm) | last dir up   | SS 04 moving
+[  122.687 s] RX   height  5383 (122.3 cm) | last dir up   | SS 04 moving
+[  122.762 s] RX   height  5392 (122.5 cm) | last dir up   | SS 04 moving
+[  122.837 s] RX   height  5401 (122.8 cm) | last dir up   | SS 04 moving
+[  122.912 s] RX   height  5410 (123.0 cm) | last dir up   | SS 04 moving
+[  122.987 s] RX   height  5419 (123.2 cm) | last dir up   | SS 04 moving
+[  123.060 s] RX   height  5428 (123.4 cm) | last dir up   | SS 04 moving
+[  123.135 s] RX   height  5437 (123.6 cm) | last dir up   | SS 04 moving
+[  123.209 s] RX   height  5446 (123.8 cm) | last dir up   | SS 04 moving
+[  123.284 s] RX   height  5454 (124.0 cm) | last dir up   | SS 04 moving
+[  123.360 s] RX   height  5463 (124.2 cm) | last dir up   | SS 04 moving
+[  123.508 s] RX   height  5481 (124.6 cm) | last dir up   | SS 04 moving
+[  123.582 s] RX   height  5489 (124.8 cm) | last dir up   | SS 04 moving
+[  123.657 s] RX   height  5498 (125.0 cm) | last dir up   | SS 04 moving
+[  123.732 s] RX   height  5507 (125.2 cm) | last dir up   | SS 04 moving
+[  123.807 s] RX   height  5516 (125.4 cm) | last dir up   | SS 04 moving
+[  123.880 s] RX   height  5524 (125.5 cm) | last dir up   | SS 04 moving
+[  123.955 s] RX   height  5533 (125.8 cm) | last dir up   | SS 04 moving
+[  124.030 s] RX   height  5542 (126.0 cm) | last dir up   | SS 04 moving
+[  124.105 s] RX   height  5551 (126.2 cm) | last dir up   | SS 04 moving
+[  124.180 s] RX   height  5560 (126.4 cm) | last dir up   | SS 04 moving
+[  124.328 s] RX   height  5577 (126.8 cm) | last dir up   | SS 04 moving
+[  124.402 s] RX   height  5586 (127.0 cm) | last dir up   | SS 04 moving
+[  124.477 s] RX   height  5595 (127.2 cm) | last dir up   | SS 04 moving
+[  124.552 s] RX   height  5603 (127.3 cm) | last dir up   | SS 04 moving
+[  124.626 s] RX   height  5612 (127.5 cm) | last dir up   | SS 04 moving
+[  124.701 s] RX   height  5621 (127.8 cm) | last dir up   | SS 04 moving
+[  124.775 s] RX   height  5631 (128.0 cm) | last dir up   | SS 04 moving
+[  124.850 s] RX   height  5639 (128.2 cm) | last dir up   | SS 04 moving
+[  124.925 s] RX   height  5648 (128.4 cm) | last dir up   | SS 04 moving
+[  125.000 s] RX   height  5657 (128.6 cm) | last dir up   | SS 04 moving
+[  125.148 s] RX   height  5674 (129.0 cm) | last dir up   | SS 04 moving
+[  125.223 s] RX   height  5683 (129.2 cm) | last dir up   | SS 04 moving
+[  125.297 s] RX   height  5692 (129.4 cm) | last dir up   | SS 04 moving
+[  125.373 s] RX   height  5701 (129.6 cm) | last dir up   | SS 04 moving
+[  125.448 s] RX   height  5710 (129.8 cm) | last dir up   | SS 04 moving
+[  125.521 s] RX   height  5718 (130.0 cm) | last dir up   | SS 04 moving
+[  125.595 s] RX   height  5727 (130.2 cm) | last dir up   | SS 04 moving
+[  125.670 s] RX   height  5736 (130.4 cm) | last dir up   | SS 04 moving
+[  125.745 s] RX   height  5745 (130.6 cm) | last dir up   | SS 04 moving
+[  125.821 s] RX   height  5753 (130.8 cm) | last dir up   | SS 04 moving
+[  125.968 s] RX   height  5771 (131.2 cm) | last dir up   | SS 04 moving
+[  126.043 s] RX   height  5780 (131.4 cm) | last dir up   | SS 04 moving
+[  126.118 s] RX   height  5788 (131.5 cm) | last dir up   | SS 04 moving
+[  126.193 s] RX   height  5797 (131.8 cm) | last dir up   | SS 04 moving
+[  126.268 s] RX   height  5806 (132.0 cm) | last dir up   | SS 04 moving
+[  126.341 s] RX   height  5815 (132.2 cm) | last dir up   | SS 04 moving
+[  126.416 s] RX   height  5823 (132.3 cm) | last dir up   | SS 04 moving
+[  126.490 s] RX   height  5833 (132.6 cm) | last dir up   | SS 04 moving
+[  126.565 s] RX   height  5842 (132.8 cm) | last dir up   | SS 04 moving
+[  126.641 s] RX   height  5851 (133.0 cm) | last dir up   | SS 04 moving
+[  126.788 s] RX   height  5868 (133.4 cm) | last dir up   | SS 04 moving
+[  126.863 s] RX   height  5877 (133.6 cm) | last dir up   | SS 04 moving
+[  126.938 s] RX   height  5886 (133.8 cm) | last dir up   | SS 04 moving
+[  127.013 s] RX   height  5894 (134.0 cm) | last dir up   | SS 04 moving
+[  127.087 s] RX   height  5903 (134.2 cm) | last dir up   | SS 04 moving
+[  127.161 s] RX   height  5912 (134.4 cm) | last dir up   | SS 04 moving
+[  127.236 s] RX   height  5921 (134.6 cm) | last dir up   | SS 04 moving
+[  127.310 s] RX   height  5929 (134.8 cm) | last dir up   | SS 04 moving
+[  127.386 s] RX   height  5938 (135.0 cm) | last dir up   | SS 04 moving
+[  127.461 s] RX   height  5947 (135.2 cm) | last dir up   | SS 04 moving
+[  127.609 s] RX   height  5964 (135.5 cm) | last dir up   | SS 04 moving
+[  127.683 s] RX   height  5973 (135.8 cm) | last dir up   | SS 04 moving
+[  127.758 s] RX   height  5982 (136.0 cm) | last dir up   | SS 04 moving
+[  127.834 s] RX   height  5991 (136.2 cm) | last dir up   | SS 04 moving
+[  127.907 s] RX   height  5999 (136.3 cm) | last dir up   | SS 04 moving
+[  127.981 s] RX   height  6008 (136.5 cm) | last dir up   | SS 04 moving
+[  128.056 s] RX   height  6017 (136.8 cm) | last dir up   | SS 04 moving
+[  128.131 s] RX   height  6027 (137.0 cm) | last dir up   | SS 04 moving
+[  128.206 s] RX   height  6036 (137.2 cm) | last dir up   | SS 04 moving
+[  128.281 s] RX   height  6045 (137.4 cm) | last dir up   | SS 04 moving
+[  128.429 s] RX   height  6062 (137.8 cm) | last dir up   | SS 04 moving
+[  128.503 s] RX   height  6071 (138.0 cm) | last dir up   | SS 04 moving
+[  128.578 s] RX   height  6079 (138.2 cm) | last dir up   | SS 04 moving
+[  128.654 s] RX   height  6088 (138.4 cm) | last dir up   | SS 04 moving
+[  128.727 s] RX   height  6097 (138.6 cm) | last dir up   | SS 04 moving
+[  128.801 s] RX   height  6106 (138.8 cm) | last dir up   | SS 04 moving
+[  128.876 s] RX   height  6114 (139.0 cm) | last dir up   | SS 04 moving
+[  128.951 s] RX   height  6123 (139.2 cm) | last dir up   | SS 04 moving
+[  129.026 s] RX   height  6132 (139.4 cm) | last dir up   | SS 04 moving
+[  129.101 s] RX   height  6141 (139.6 cm) | last dir up   | SS 04 moving
+[  129.249 s] RX   height  6158 (140.0 cm) | last dir up   | SS 04 moving
+[  129.323 s] RX   height  6167 (140.2 cm) | last dir up   | SS 04 moving
+[  129.399 s] RX   height  6176 (140.4 cm) | last dir up   | SS 04 moving
+[  129.474 s] RX   height  6185 (140.6 cm) | last dir up   | SS 04 moving
+[  129.547 s] RX   height  6193 (140.8 cm) | last dir up   | SS 04 moving
+[  129.622 s] RX   height  6202 (141.0 cm) | last dir up   | SS 04 moving
+[  129.696 s] RX   height  6211 (141.2 cm) | last dir up   | SS 04 moving
+[  129.771 s] RX   height  6220 (141.4 cm) | last dir up   | SS 04 moving
+[  129.846 s] RX   height  6229 (141.6 cm) | last dir up   | SS 04 moving
+[  129.920 s] RX   height  6238 (141.8 cm) | last dir up   | SS 04 moving
+[  130.069 s] RX   height  6256 (142.2 cm) | last dir up   | SS 04 moving
+[  130.144 s] RX   height  6264 (142.4 cm) | last dir up   | SS 04 moving
+[  130.219 s] RX   height  6273 (142.6 cm) | last dir up   | SS 04 moving
+[  130.294 s] RX   height  6282 (142.8 cm) | last dir up   | SS 04 moving
+[  130.367 s] RX   height  6291 (143.0 cm) | last dir up   | SS 04 moving
+[  130.442 s] RX   height  6299 (143.2 cm) | last dir up   | SS 04 moving
+[  130.517 s] RX   height  6308 (143.4 cm) | last dir up   | SS 04 moving
+[  130.592 s] RX   height  6317 (143.6 cm) | last dir up   | SS 04 moving
+[  130.667 s] RX   height  6326 (143.8 cm) | last dir up   | SS 04 moving
+[  130.740 s] RX   height  6335 (144.0 cm) | last dir up   | SS 04 moving
+[  130.889 s] RX   height  6352 (144.4 cm) | last dir up   | SS 04 moving
+[  130.964 s] RX   height  6361 (144.6 cm) | last dir up   | SS 04 moving
+[  131.040 s] RX   height  6370 (144.8 cm) | last dir up   | SS 04 moving
+[  131.113 s] RX   height  6378 (145.0 cm) | last dir up   | SS 04 moving
+[  131.188 s] RX   height  6387 (145.2 cm) | last dir up   | SS 04 moving
+[  131.262 s] RX   height  6396 (145.4 cm) | last dir up   | SS 04 moving
+[  131.337 s] RX   height  6405 (145.6 cm) | last dir up   | SS 04 moving
+[  131.412 s] RX   height  6414 (145.8 cm) | last dir up   | SS 04 moving
+[  131.488 s] RX   height  6422 (146.0 cm) | last dir up   | SS 04 moving
+[  131.560 s] RX   height  6432 (146.2 cm) | last dir up   | SS 04 moving
+[  131.710 s] RX   height  6449 (146.6 cm) | last dir up   | SS 04 moving
+[  131.785 s] RX   height  6458 (146.8 cm) | last dir up   | SS 04 moving
+[  131.859 s] RX   height  6467 (147.0 cm) | last dir up   | SS 04 moving
+[  131.933 s] RX   height  6476 (147.2 cm) | last dir up   | SS 04 moving
+[  132.009 s] RX   height  6484 (147.4 cm) | last dir up   | SS 04 moving
+[  132.082 s] RX   height  6493 (147.6 cm) | last dir up   | SS 04 moving
+[  132.157 s] RX   height  6501 (147.8 cm) | last dir up   | SS 04 moving
+[  132.233 s] RX   height  6508 (147.9 cm) | last dir up   | SS 04 moving
+[  132.306 s] RX   height  6515 (148.1 cm) | last dir up   | SS 04 moving
+[  132.381 s] RX   height  6522 (148.2 cm) | last dir up   | SS 04 moving
+[  132.530 s] RX   height  6534 (148.5 cm) | last dir up   | SS 04 moving
+[  132.604 s] RX   height  6540 (148.6 cm) | last dir up   | SS 04 moving
+[  132.680 s] RX   height  6545 (148.8 cm) | last dir up   | SS 04 moving
+[  132.754 s] RX   height  6549 (148.8 cm) | last dir up   | SS 04 moving
+[  132.828 s] RX   height  6554 (149.0 cm) | last dir up   | SS 04 moving
+[  132.903 s] RX   height  6558 (149.0 cm) | last dir up   | SS 04 moving
+[  132.977 s] RX   height  6562 (149.1 cm) | last dir up   | SS 04 moving
+[  133.052 s] RX   height  6563 (149.2 cm) | last dir up   | SS 00 idle
+[  133.276 s] RX   heartbeat TT 9E | last dir up   | SS 00 idle
+## status
+[  134.599 s] CMD  status
+[  134.600 s] height 6563 (149.2 cm), SS 00 idle, guard 60000 ms, still
+## op D2
+[  134.705 s] CMD  op d2
+[  134.711 s] TX    55 AA D2 D2 D2
+[  134.805 s] RX   height  6563 (149.2 cm) | last dir up   | SS 04 moving
+## settle 70
+[  134.879 s] RX   height  6563 (149.2 cm) | last dir down | SS 04 moving
+[  134.953 s] RX   heartbeat TT 9D | last dir down | SS 04 moving
+[  135.102 s] RX   height  6562 (149.1 cm) | last dir down | SS 04 moving
+[  135.177 s] RX   height  6560 (149.1 cm) | last dir down | SS 04 moving
+[  135.251 s] RX   height  6558 (149.0 cm) | last dir down | SS 04 moving
+[  135.326 s] RX   height  6555 (149.0 cm) | last dir down | SS 04 moving
+[  135.401 s] RX   height  6551 (148.9 cm) | last dir down | SS 04 moving
+[  135.475 s] RX   height  6547 (148.8 cm) | last dir down | SS 04 moving
+[  135.550 s] RX   height  6542 (148.7 cm) | last dir down | SS 04 moving
+[  135.625 s] RX   height  6538 (148.6 cm) | last dir down | SS 04 moving
+[  135.701 s] RX   height  6534 (148.5 cm) | last dir down | SS 04 moving
+[  135.848 s] RX   height  6526 (148.3 cm) | last dir down | SS 04 moving
+[  135.923 s] RX   height  6521 (148.2 cm) | last dir down | SS 04 moving
+[  135.998 s] RX   height  6517 (148.1 cm) | last dir down | SS 04 moving
+[  136.073 s] RX   height  6512 (148.0 cm) | last dir down | SS 04 moving
+[  136.146 s] RX   height  6508 (147.9 cm) | last dir down | SS 04 moving
+[  136.221 s] RX   height  6503 (147.8 cm) | last dir down | SS 04 moving
+[  136.296 s] RX   height  6499 (147.7 cm) | last dir down | SS 04 moving
+[  136.371 s] RX   height  6494 (147.6 cm) | last dir down | SS 04 moving
+[  136.446 s] RX   height  6489 (147.5 cm) | last dir down | SS 04 moving
+[  136.519 s] RX   height  6484 (147.4 cm) | last dir down | SS 04 moving
+[  136.669 s] RX   height  6474 (147.1 cm) | last dir down | SS 04 moving
+[  136.744 s] RX   height  6468 (147.0 cm) | last dir down | SS 04 moving
+[  136.817 s] RX   height  6463 (146.9 cm) | last dir down | SS 04 moving
+[  136.892 s] RX   height  6457 (146.8 cm) | last dir down | SS 04 moving
+[  136.967 s] RX   height  6452 (146.6 cm) | last dir down | SS 04 moving
+[  137.042 s] RX   height  6446 (146.5 cm) | last dir down | SS 04 moving
+[  137.116 s] RX   height  6440 (146.4 cm) | last dir down | SS 04 moving
+[  137.190 s] RX   height  6434 (146.2 cm) | last dir down | SS 04 moving
+[  137.265 s] RX   height  6426 (146.0 cm) | last dir down | SS 04 moving
+[  137.341 s] RX   height  6420 (145.9 cm) | last dir down | SS 04 moving
+[  137.489 s] RX   height  6407 (145.6 cm) | last dir down | SS 04 moving
+[  137.563 s] RX   height  6401 (145.5 cm) | last dir down | SS 04 moving
+[  137.639 s] RX   height  6394 (145.3 cm) | last dir down | SS 04 moving
+[  137.714 s] RX   height  6387 (145.2 cm) | last dir down | SS 04 moving
+[  137.787 s] RX   height  6381 (145.0 cm) | last dir down | SS 04 moving
+[  137.861 s] RX   height  6374 (144.9 cm) | last dir down | SS 04 moving
+[  137.936 s] RX   height  6368 (144.7 cm) | last dir down | SS 04 moving
+[  138.011 s] RX   height  6361 (144.6 cm) | last dir down | SS 04 moving
+[  138.087 s] RX   height  6354 (144.4 cm) | last dir down | SS 04 moving
+[  138.160 s] RX   height  6348 (144.3 cm) | last dir down | SS 04 moving
+[  138.309 s] RX   height  6335 (144.0 cm) | last dir down | SS 04 moving
+[  138.384 s] RX   height  6328 (143.8 cm) | last dir down | SS 04 moving
+[  138.460 s] RX   height  6321 (143.7 cm) | last dir down | SS 04 moving
+[  138.533 s] RX   height  6315 (143.5 cm) | last dir down | SS 04 moving
+[  138.607 s] RX   height  6308 (143.4 cm) | last dir down | SS 04 moving
+[  138.682 s] RX   height  6302 (143.2 cm) | last dir down | SS 04 moving
+[  138.758 s] RX   height  6295 (143.1 cm) | last dir down | SS 04 moving
+[  138.831 s] RX   height  6288 (142.9 cm) | last dir down | SS 04 moving
+[  138.905 s] RX   height  6282 (142.8 cm) | last dir down | SS 04 moving
+[  138.980 s] RX   height  6275 (142.6 cm) | last dir down | SS 04 moving
+[  139.131 s] RX   height  6262 (142.3 cm) | last dir down | SS 04 moving
+[  139.204 s] RX   height  6255 (142.2 cm) | last dir down | SS 04 moving
+[  139.278 s] RX   height  6249 (142.0 cm) | last dir down | SS 04 moving
+[  139.353 s] RX   height  6242 (141.9 cm) | last dir down | SS 04 moving
+[  139.428 s] RX   height  6236 (141.7 cm) | last dir down | SS 04 moving
+[  139.504 s] RX   height  6229 (141.6 cm) | last dir down | SS 04 moving
+[  139.577 s] RX   height  6221 (141.4 cm) | last dir down | SS 04 moving
+[  139.651 s] RX   height  6215 (141.2 cm) | last dir down | SS 04 moving
+[  139.726 s] RX   height  6208 (141.1 cm) | last dir down | SS 04 moving
+[  139.801 s] RX   height  6201 (140.9 cm) | last dir down | SS 04 moving
+[  139.949 s] RX   height  6188 (140.6 cm) | last dir down | SS 04 moving
+[  140.024 s] RX   height  6182 (140.5 cm) | last dir down | SS 04 moving
+[  140.099 s] RX   height  6175 (140.3 cm) | last dir down | SS 04 moving
+[  140.174 s] RX   height  6168 (140.2 cm) | last dir down | SS 04 moving
+[  140.248 s] RX   height  6162 (140.0 cm) | last dir down | SS 04 moving
+[  140.322 s] RX   height  6155 (139.9 cm) | last dir down | SS 04 moving
+[  140.397 s] RX   height  6149 (139.8 cm) | last dir down | SS 04 moving
+[  140.472 s] RX   height  6142 (139.6 cm) | last dir down | SS 04 moving
+[  140.547 s] RX   height  6135 (139.4 cm) | last dir down | SS 04 moving
+[  140.621 s] RX   height  6129 (139.3 cm) | last dir down | SS 04 moving
+[  140.770 s] RX   height  6115 (139.0 cm) | last dir down | SS 04 moving
+[  140.845 s] RX   height  6109 (138.8 cm) | last dir down | SS 04 moving
+[  140.920 s] RX   height  6102 (138.7 cm) | last dir down | SS 04 moving
+[  140.993 s] RX   height  6096 (138.5 cm) | last dir down | SS 04 moving
+[  141.068 s] RX   height  6089 (138.4 cm) | last dir down | SS 04 moving
+[  141.142 s] RX   height  6082 (138.2 cm) | last dir down | SS 04 moving
+[  141.218 s] RX   height  6076 (138.1 cm) | last dir down | SS 04 moving
+[  141.293 s] RX   height  6069 (137.9 cm) | last dir down | SS 04 moving
+[  141.366 s] RX   height  6062 (137.8 cm) | last dir down | SS 04 moving
+[  141.441 s] RX   height  6056 (137.6 cm) | last dir down | SS 04 moving
+[  141.591 s] RX   height  6042 (137.3 cm) | last dir down | SS 04 moving
+[  141.666 s] RX   height  6036 (137.2 cm) | last dir down | SS 04 moving
+[  141.739 s] RX   height  6029 (137.0 cm) | last dir down | SS 04 moving
+[  141.814 s] RX   height  6022 (136.9 cm) | last dir down | SS 04 moving
+[  141.888 s] RX   height  6015 (136.7 cm) | last dir down | SS 04 moving
+[  141.964 s] RX   height  6008 (136.5 cm) | last dir down | SS 04 moving
+[  142.039 s] RX   height  6002 (136.4 cm) | last dir down | SS 04 moving
+[  142.112 s] RX   height  5995 (136.2 cm) | last dir down | SS 04 moving
+[  142.186 s] RX   height  5989 (136.1 cm) | last dir down | SS 04 moving
+[  142.261 s] RX   height  5982 (136.0 cm) | last dir down | SS 04 moving
+[  142.410 s] RX   height  5969 (135.7 cm) | last dir down | SS 04 moving
+[  142.485 s] RX   height  5962 (135.5 cm) | last dir down | SS 04 moving
+[  142.559 s] RX   height  5955 (135.3 cm) | last dir down | SS 04 moving
+[  142.634 s] RX   height  5949 (135.2 cm) | last dir down | SS 04 moving
+[  142.710 s] RX   height  5942 (135.0 cm) | last dir down | SS 04 moving
+[  142.783 s] RX   height  5936 (134.9 cm) | last dir down | SS 04 moving
+[  142.858 s] RX   height  5929 (134.8 cm) | last dir down | SS 04 moving
+[  142.932 s] RX   height  5922 (134.6 cm) | last dir down | SS 04 moving
+[  143.007 s] RX   height  5916 (134.5 cm) | last dir down | SS 04 moving
+[  143.083 s] RX   height  5909 (134.3 cm) | last dir down | SS 04 moving
+[  143.230 s] RX   height  5896 (134.0 cm) | last dir down | SS 04 moving
+[  143.305 s] RX   height  5889 (133.8 cm) | last dir down | SS 04 moving
+[  143.380 s] RX   height  5883 (133.7 cm) | last dir down | SS 04 moving
+[  143.456 s] RX   height  5876 (133.5 cm) | last dir down | SS 04 moving
+[  143.529 s] RX   height  5869 (133.4 cm) | last dir down | SS 04 moving
+[  143.603 s] RX   height  5863 (133.2 cm) | last dir down | SS 04 moving
+[  143.678 s] RX   height  5856 (133.1 cm) | last dir down | SS 04 moving
+[  143.753 s] RX   height  5850 (133.0 cm) | last dir down | SS 04 moving
+[  143.827 s] RX   height  5843 (132.8 cm) | last dir down | SS 04 moving
+[  143.902 s] RX   height  5836 (132.6 cm) | last dir down | SS 04 moving
+[  144.051 s] RX   height  5822 (132.3 cm) | last dir down | SS 04 moving
+[  144.126 s] RX   height  5815 (132.2 cm) | last dir down | SS 04 moving
+[  144.200 s] RX   height  5809 (132.0 cm) | last dir down | SS 04 moving
+[  144.275 s] RX   height  5802 (131.9 cm) | last dir down | SS 04 moving
+[  144.349 s] RX   height  5796 (131.7 cm) | last dir down | SS 04 moving
+[  144.424 s] RX   height  5789 (131.6 cm) | last dir down | SS 04 moving
+[  144.500 s] RX   height  5782 (131.4 cm) | last dir down | SS 04 moving
+[  144.573 s] RX   height  5776 (131.3 cm) | last dir down | SS 04 moving
+[  144.647 s] RX   height  5769 (131.1 cm) | last dir down | SS 04 moving
+[  144.722 s] RX   height  5763 (131.0 cm) | last dir down | SS 04 moving
+[  144.873 s] RX   height  5749 (130.7 cm) | last dir down | SS 04 moving
+[  144.946 s] RX   height  5743 (130.5 cm) | last dir down | SS 04 moving
+[  145.020 s] RX   height  5736 (130.4 cm) | last dir down | SS 04 moving
+[  145.095 s] RX   height  5730 (130.2 cm) | last dir down | SS 04 moving
+[  145.170 s] RX   height  5723 (130.1 cm) | last dir down | SS 04 moving
+[  145.246 s] RX   height  5716 (129.9 cm) | last dir down | SS 04 moving
+[  145.319 s] RX   height  5710 (129.8 cm) | last dir down | SS 04 moving
+[  145.393 s] RX   height  5703 (129.6 cm) | last dir down | SS 04 moving
+[  145.468 s] RX   height  5696 (129.5 cm) | last dir down | SS 04 moving
+[  145.543 s] RX   height  5690 (129.3 cm) | last dir down | SS 04 moving
+[  145.691 s] RX   height  5677 (129.0 cm) | last dir down | SS 04 moving
+[  145.766 s] RX   height  5670 (128.9 cm) | last dir down | SS 04 moving
+[  145.841 s] RX   height  5663 (128.7 cm) | last dir down | SS 04 moving
+[  145.916 s] RX   height  5657 (128.6 cm) | last dir down | SS 04 moving
+[  145.991 s] RX   height  5650 (128.4 cm) | last dir down | SS 04 moving
+[  146.064 s] RX   height  5643 (128.2 cm) | last dir down | SS 04 moving
+[  146.139 s] RX   height  5637 (128.1 cm) | last dir down | SS 04 moving
+[  146.213 s] RX   height  5630 (128.0 cm) | last dir down | SS 04 moving
+[  146.289 s] RX   height  5622 (127.8 cm) | last dir down | SS 04 moving
+[  146.364 s] RX   height  5616 (127.6 cm) | last dir down | SS 04 moving
+[  146.512 s] RX   height  5603 (127.3 cm) | last dir down | SS 04 moving
+[  146.587 s] RX   height  5596 (127.2 cm) | last dir down | SS 04 moving
+[  146.662 s] RX   height  5589 (127.0 cm) | last dir down | SS 04 moving
+[  146.736 s] RX   height  5583 (126.9 cm) | last dir down | SS 04 moving
+[  146.810 s] RX   height  5576 (126.7 cm) | last dir down | SS 04 moving
+[  146.885 s] RX   height  5569 (126.6 cm) | last dir down | SS 04 moving
+[  146.960 s] RX   height  5563 (126.4 cm) | last dir down | SS 04 moving
+[  147.035 s] RX   height  5556 (126.3 cm) | last dir down | SS 04 moving
+[  147.108 s] RX   height  5550 (126.1 cm) | last dir down | SS 04 moving
+[  147.183 s] RX   height  5543 (126.0 cm) | last dir down | SS 04 moving
+[  147.333 s] RX   height  5530 (125.7 cm) | last dir down | SS 04 moving
+[  147.407 s] RX   height  5523 (125.5 cm) | last dir down | SS 04 moving
+[  147.481 s] RX   height  5517 (125.4 cm) | last dir down | SS 04 moving
+[  147.557 s] RX   height  5511 (125.2 cm) | last dir down | SS 04 moving
+[  147.631 s] RX   height  5506 (125.1 cm) | last dir down | SS 04 moving
+[  147.705 s] RX   height  5500 (125.0 cm) | last dir down | SS 04 moving
+[  147.781 s] RX   height  5495 (124.9 cm) | last dir down | SS 04 moving
+[  147.854 s] RX   height  5491 (124.8 cm) | last dir down | SS 04 moving
+[  147.929 s] RX   height  5486 (124.7 cm) | last dir down | SS 04 moving
+[  148.005 s] RX   height  5482 (124.6 cm) | last dir down | SS 04 moving
+[  148.153 s] RX   height  5475 (124.4 cm) | last dir down | SS 04 moving
+[  148.228 s] RX   height  5471 (124.3 cm) | last dir down | SS 04 moving
+[  148.302 s] RX   height  5468 (124.3 cm) | last dir down | SS 04 moving
+[  148.376 s] RX   height  5464 (124.2 cm) | last dir down | SS 04 moving
+[  148.452 s] RX   height  5461 (124.1 cm) | last dir down | SS 04 moving
+[  148.525 s] RX   height  5458 (124.0 cm) | last dir down | SS 04 moving
+[  148.600 s] RX   height  5455 (124.0 cm) | last dir down | SS 04 moving
+[  148.676 s] RX   height  5453 (123.9 cm) | last dir down | SS 04 moving
+[  148.749 s] RX   height  5450 (123.9 cm) | last dir down | SS 04 moving
+[  148.824 s] RX   height  5447 (123.8 cm) | last dir down | SS 04 moving
+[  148.973 s] RX   height  5442 (123.7 cm) | last dir down | SS 04 moving
+[  149.047 s] RX   height  5440 (123.6 cm) | last dir down | SS 00 idle
+[  149.718 s] RX   heartbeat TT 9D | last dir down | SS 00 idle
+## status
+[  150.585 s] CMD  status
+[  150.585 s] height 5440 (123.6 cm), SS 00 idle, guard 60000 ms, still
+## guard 3000
+[  150.693 s] CMD  guard 3000
+[  150.693 s] guard 3000 ms
+[  151.116 s] CMD  status
+[  151.116 s] height 5440 (123.6 cm), SS 00 idle, guard 3000 ms, still

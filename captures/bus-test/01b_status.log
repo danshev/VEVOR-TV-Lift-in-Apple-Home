@@ -1,0 +1,261 @@
+# 2026-12-01T20:15:54  steps: ['status', 'wait 1']
+[   93.657 s] RX   height  6444 (146.5 cm) | last dir down | SS 04 moving
+[   93.730 s] RX   height  6443 (146.4 cm) | last dir down | SS 04 moving
+[   93.878 s] TX    55 AA E3 E3 E3  (retry)
+[   93.880 s] RX   height  6440 (146.4 cm) | last dir down | SS 04 moving
+## status
+[   93.959 s] CMD  status
+[   93.959 s] height 6440 (146.4 cm), SS 04 moving, guard 3000 ms, MOVING
+[   93.967 s] RX   height  6438 (146.3 cm) | last dir down | SS 04 moving
+[   94.041 s] RX   height  6436 (146.3 cm) | last dir down | SS 04 moving
+## wait 1
+[   94.116 s] RX   height  6434 (146.2 cm) | last dir down | SS 04 moving
+[   94.190 s] RX   height  6433 (146.2 cm) | last dir down | SS 04 moving
+[   94.198 s] TX    55 AA E3 E3 E3  (retry)
+[   94.290 s] RX   height  6430 (146.1 cm) | last dir down | SS 04 moving
+[   94.364 s] RX   height  6429 (146.1 cm) | last dir down | SS 04 moving
+[   94.439 s] RX   height  6426 (146.0 cm) | last dir down | SS 04 moving
+[   94.513 s] RX   height  6425 (146.0 cm) | last dir down | SS 04 moving
+[   94.519 s] TX    55 AA E3 E3 E3  (retry)
+[   94.613 s] RX   height  6422 (146.0 cm) | last dir down | SS 04 moving
+[   94.762 s] RX   height  6419 (145.9 cm) | last dir down | SS 04 moving
+[   94.838 s] RX   height  6417 (145.8 cm) | last dir down | SS 04 moving
+[   94.839 s] TX    55 AA E3 E3 E3  (retry)
+[   94.936 s] RX   height  6415 (145.8 cm) | last dir down | SS 04 moving
+[   95.012 s] RX   height  6414 (145.8 cm) | last dir down | SS 04 moving
+[   95.085 s] RX   height  6412 (145.7 cm) | last dir down | SS 04 moving
+[   95.158 s] TX    55 AA E3 E3 E3  (retry)
+[   95.161 s] RX   height  6410 (145.7 cm) | last dir down | SS 04 moving
+[   95.246 s] RX   height  6408 (145.6 cm) | last dir down | SS 04 moving
+[   95.323 s] RX   height  6407 (145.6 cm) | last dir down | SS 04 moving
+[   95.393 s] CMD  status
+[   95.393 s] height 6407 (145.6 cm), SS 04 moving, guard 3000 ms, MOVING
+[   95.396 s] RX   height  6405 (145.6 cm) | last dir down | SS 04 moving
+[   95.472 s] RX   height  6403 (145.5 cm) | last dir down | SS 04 moving
+[   95.478 s] TX    55 AA E3 E3 E3  (retry)
+[   95.646 s] RX   height  6399 (145.4 cm) | last dir down | SS 04 moving
+[   95.719 s] RX   height  6398 (145.4 cm) | last dir down | SS 04 moving
+[   95.795 s] RX   height  6396 (145.4 cm) | last dir down | SS 04 moving
+[   95.798 s] TX    55 AA E3 E3 E3  (retry)
+[   95.816 s] CMD  stop
+[   95.821 s] TX    55 AA E3 E3 E3
+[   95.917 s] RX   height  6394 (145.3 cm) | last dir down | SS 04 moving
+[   95.994 s] RX   height  6392 (145.3 cm) | last dir down | SS 04 moving
+[   96.066 s] RX   height  6390 (145.2 cm) | last dir down | SS 04 moving
+[   96.138 s] TX    55 AA E3 E3 E3  (retry)
+[   96.141 s] RX   height  6389 (145.2 cm) | last dir down | SS 04 moving
+[   96.228 s] RX   height  6387 (145.2 cm) | last dir down | SS 04 moving
+[   96.304 s] RX   height  6385 (145.1 cm) | last dir down | SS 04 moving
+[   96.377 s] RX   height  6383 (145.1 cm) | last dir down | SS 04 moving
+[   96.458 s] TX    55 AA E3 E3 E3  (retry)
+[   96.551 s] RX   height  6380 (145.0 cm) | last dir down | SS 04 moving
+[   96.627 s] RX   height  6378 (145.0 cm) | last dir down | SS 04 moving
+[   96.700 s] RX   height  6376 (144.9 cm) | last dir down | SS 04 moving
+[   96.776 s] RX   height  6375 (144.9 cm) | last dir down | SS 04 moving
+[   96.778 s] TX    55 AA E3 E3 E3  (retry)
+[   96.874 s] RX   height  6372 (144.8 cm) | last dir down | SS 04 moving
+[   96.948 s] RX   height  6371 (144.8 cm) | last dir down | SS 04 moving
+[   97.023 s] RX   height  6369 (144.8 cm) | last dir down | SS 04 moving
+[   97.098 s] TX    55 AA E3 E3 E3  (retry)
+[   97.099 s] RX   height  6367 (144.7 cm) | last dir down | SS 04 moving
+[   97.197 s] RX   height  6365 (144.7 cm) | last dir down | SS 04 moving
+[   97.273 s] RX   height  6364 (144.6 cm) | last dir down | SS 04 moving
+[   97.418 s] TX    55 AA E3 E3 E3  (retry)
+[   97.422 s] RX   height  6360 (144.5 cm) | last dir down | SS 04 moving
+[   97.507 s] RX   height  6358 (144.5 cm) | last dir down | SS 04 moving
+[   97.584 s] RX   height  6357 (144.5 cm) | last dir down | SS 04 moving
+[   97.656 s] RX   height  6355 (144.4 cm) | last dir down | SS 04 moving
+[   97.733 s] RX   height  6353 (144.4 cm) | last dir down | SS 04 moving
+[   97.739 s] TX    55 AA E3 E3 E3  (retry)
+[   97.830 s] RX   height  6351 (144.3 cm) | last dir down | SS 04 moving
+[   97.907 s] RX   height  6350 (144.3 cm) | last dir down | SS 04 moving
+[   97.980 s] RX   height  6348 (144.3 cm) | last dir down | SS 04 moving
+[   98.056 s] RX   height  6346 (144.2 cm) | last dir down | SS 04 moving
+[   98.058 s] TX    55 AA E3 E3 E3  (retry)
+[   98.153 s] RX   height  6344 (144.2 cm) | last dir down | SS 04 moving
+[   98.303 s] RX   height  6341 (144.1 cm) | last dir down | SS 04 moving
+[   98.378 s] TX    55 AA E3 E3 E3  (retry)
+[   98.379 s] RX   height  6339 (144.1 cm) | last dir down | SS 04 moving
+[   98.477 s] RX   height  6337 (144.0 cm) | last dir down | SS 04 moving
+[   98.553 s] RX   height  6335 (144.0 cm) | last dir down | SS 04 moving
+[   98.626 s] RX   height  6334 (144.0 cm) | last dir down | SS 04 moving
+[   98.698 s] TX    55 AA E3 E3 E3  (retry)
+[   98.702 s] RX   height  6332 (143.9 cm) | last dir down | SS 04 moving
+[   98.787 s] RX   height  6330 (143.9 cm) | last dir down | SS 04 moving
+[   98.863 s] RX   height  6328 (143.8 cm) | last dir down | SS 04 moving
+[   98.936 s] RX   height  6327 (143.8 cm) | last dir down | SS 04 moving
+[   99.012 s] RX   height  6325 (143.8 cm) | last dir down | SS 04 moving
+[   99.018 s] TX    55 AA E3 E3 E3  (retry)
+[   99.186 s] RX   height  6321 (143.7 cm) | last dir down | SS 04 moving
+[   99.259 s] RX   height  6320 (143.6 cm) | last dir down | SS 04 moving
+[   99.335 s] RX   height  6318 (143.6 cm) | last dir down | SS 04 moving
+[   99.338 s] TX    55 AA E3 E3 E3  (retry)
+[   99.433 s] RX   height  6316 (143.5 cm) | last dir down | SS 04 moving
+[   99.509 s] RX   height  6314 (143.5 cm) | last dir down | SS 04 moving
+[   99.582 s] RX   height  6313 (143.5 cm) | last dir down | SS 04 moving
+[   99.658 s] RX   height  6311 (143.4 cm) | last dir down | SS 04 moving
+[   99.659 s] TX    55 AA E3 E3 E3  (retry)
+[   99.756 s] RX   height  6309 (143.4 cm) | last dir down | SS 04 moving
+[   99.832 s] RX   height  6307 (143.3 cm) | last dir down | SS 04 moving
+[   99.905 s] RX   height  6305 (143.3 cm) | last dir down | SS 04 moving
+[   99.978 s] TX    55 AA E3 E3 E3  (retry)
+[  100.067 s] RX   height  6302 (143.2 cm) | last dir down | SS 04 moving
+[  100.143 s] RX   height  6300 (143.2 cm) | last dir down | SS 04 moving
+[  100.216 s] RX   height  6299 (143.2 cm) | last dir down | SS 04 moving
+[  100.291 s] RX   height  6297 (143.1 cm) | last dir down | SS 04 moving
+[  100.298 s] TX    55 AA E3 E3 E3  (retry)
+[  100.390 s] RX   height  6295 (143.1 cm) | last dir down | SS 04 moving
+[  100.465 s] RX   height  6293 (143.0 cm) | last dir down | SS 04 moving
+[  100.539 s] RX   height  6291 (143.0 cm) | last dir down | SS 04 moving
+[  100.614 s] RX   height  6290 (143.0 cm) | last dir down | SS 04 moving
+[  100.618 s] TX    55 AA E3 E3 E3  (retry)
+[  100.713 s] RX   height  6288 (142.9 cm) | last dir down | SS 04 moving
+[  100.788 s] RX   height  6286 (142.9 cm) | last dir down | SS 04 moving
+[  100.937 s] RX   height  6283 (142.8 cm) | last dir down | SS 04 moving
+[  100.938 s] TX    55 AA E3 E3 E3  (retry)
+[  101.036 s] RX   height  6280 (142.7 cm) | last dir down | SS 04 moving
+[  101.111 s] RX   height  6279 (142.7 cm) | last dir down | SS 04 moving
+[  101.185 s] RX   height  6277 (142.7 cm) | last dir down | SS 04 moving
+[  101.258 s] TX    55 AA E3 E3 E3  (retry)
+[  101.260 s] RX   height  6275 (142.6 cm) | last dir down | SS 04 moving
+[  101.347 s] RX   height  6274 (142.6 cm) | last dir down | SS 04 moving
+[  101.421 s] RX   height  6272 (142.5 cm) | last dir down | SS 04 moving
+[  101.497 s] RX   height  6270 (142.5 cm) | last dir down | SS 04 moving
+[  101.570 s] RX   height  6269 (142.5 cm) | last dir down | SS 04 moving
+[  101.578 s] TX    55 AA E3 E3 E3  (retry)
+[  101.671 s] RX   height  6266 (142.4 cm) | last dir down | SS 04 moving
+[  101.820 s] RX   height  6263 (142.3 cm) | last dir down | SS 04 moving
+[  101.893 s] RX   height  6261 (142.3 cm) | last dir down | SS 04 moving
+[  101.898 s] TX    55 AA E3 E3 E3  (retry)
+[  101.994 s] RX   height  6259 (142.2 cm) | last dir down | SS 04 moving
+[  102.067 s] RX   height  6258 (142.2 cm) | last dir down | SS 04 moving
+[  102.143 s] RX   height  6256 (142.2 cm) | last dir down | SS 04 moving
+[  102.213 s] !! STILL MOVING after 20 x E3. Cut the lift's power.
+[  102.217 s] RX   height  6254 (142.1 cm) | last dir down | SS 04 moving
+[  102.219 s] TX    55 AA E3 E3 E3  (retry)
+[  102.317 s] RX   height  6252 (142.1 cm) | last dir down | SS 04 moving
+[  102.390 s] RX   height  6250 (142.0 cm) | last dir down | SS 04 moving
+[  102.467 s] RX   height  6249 (142.0 cm) | last dir down | SS 04 moving
+[  102.538 s] TX    55 AA E3 E3 E3  (retry)
+[  102.540 s] RX   height  6247 (142.0 cm) | last dir down | SS 04 moving
+[  102.701 s] RX   height  6244 (141.9 cm) | last dir down | SS 04 moving
+[  102.777 s] RX   height  6242 (141.9 cm) | last dir down | SS 04 moving
+[  102.850 s] RX   height  6240 (141.8 cm) | last dir down | SS 04 moving
+[  102.858 s] TX    55 AA E3 E3 E3  (retry)
+[  102.952 s] RX   height  6238 (141.8 cm) | last dir down | SS 04 moving
+[  103.024 s] RX   height  6236 (141.7 cm) | last dir down | SS 04 moving
+[  103.101 s] RX   height  6235 (141.7 cm) | last dir down | SS 04 moving
+[  103.173 s] RX   height  6233 (141.7 cm) | last dir down | SS 04 moving
+[  103.178 s] TX    55 AA E3 E3 E3  (retry)
+[  103.274 s] RX   height  6231 (141.6 cm) | last dir down | SS 04 moving
+[  103.347 s] RX   height  6229 (141.6 cm) | last dir down | SS 04 moving
+[  103.424 s] RX   height  6228 (141.5 cm) | last dir down | SS 04 moving
+[  103.498 s] TX    55 AA E3 E3 E3  (retry)
+[  103.597 s] RX   height  6223 (141.4 cm) | last dir down | SS 04 moving
+[  103.670 s] RX   height  6221 (141.4 cm) | last dir down | SS 04 moving
+[  103.747 s] RX   height  6219 (141.3 cm) | last dir down | SS 04 moving
+[  103.818 s] TX    55 AA E3 E3 E3  (retry)
+[  103.819 s] RX   height  6218 (141.3 cm) | last dir down | SS 04 moving
+[  103.908 s] RX   height  6216 (141.3 cm) | last dir down | SS 04 moving
+[  103.981 s] RX   height  6214 (141.2 cm) | last dir down | SS 04 moving
+[  104.057 s] RX   height  6213 (141.2 cm) | last dir down | SS 04 moving
+[  104.130 s] RX   height  6211 (141.2 cm) | last dir down | SS 04 moving
+[  104.138 s] TX    55 AA E3 E3 E3  (retry)
+[  104.231 s] RX   height  6209 (141.1 cm) | last dir down | SS 04 moving
+[  104.304 s] RX   height  6207 (141.1 cm) | last dir down | SS 04 moving
+[  104.453 s] RX   height  6204 (141.0 cm) | last dir down | SS 04 moving
+[  104.458 s] TX    55 AA E3 E3 E3  (retry)
+[  104.554 s] RX   height  6202 (141.0 cm) | last dir down | SS 04 moving
+[  104.627 s] RX   height  6200 (140.9 cm) | last dir down | SS 04 moving
+[  104.703 s] RX   height  6198 (140.9 cm) | last dir down | SS 04 moving
+[  104.776 s] RX   height  6197 (140.8 cm) | last dir down | SS 04 moving
+[  104.778 s] TX    55 AA E3 E3 E3  (retry)
+[  104.877 s] RX   height  6195 (140.8 cm) | last dir down | SS 04 moving
+[  104.950 s] RX   height  6193 (140.8 cm) | last dir down | SS 04 moving
+[  105.025 s] RX   height  6191 (140.7 cm) | last dir down | SS 04 moving
+[  105.098 s] TX    55 AA E3 E3 E3  (retry)
+[  105.099 s] RX   height  6190 (140.7 cm) | last dir down | SS 04 moving
+[  105.187 s] RX   height  6188 (140.6 cm) | last dir down | SS 04 moving
+[  105.336 s] RX   height  6184 (140.5 cm) | last dir down | SS 04 moving
+[  105.410 s] RX   height  6183 (140.5 cm) | last dir down | SS 04 moving
+[  105.418 s] TX    55 AA E3 E3 E3  (retry)
+[  105.510 s] RX   height  6181 (140.5 cm) | last dir down | SS 04 moving
+[  105.584 s] RX   height  6179 (140.4 cm) | last dir down | SS 04 moving
+[  105.659 s] RX   height  6177 (140.4 cm) | last dir down | SS 04 moving
+[  105.733 s] RX   height  6176 (140.4 cm) | last dir down | SS 04 moving
+[  105.738 s] TX    55 AA E3 E3 E3  (retry)
+[  105.833 s] RX   height  6173 (140.3 cm) | last dir down | SS 04 moving
+[  105.907 s] RX   height  6172 (140.3 cm) | last dir down | SS 04 moving
+[  105.982 s] RX   height  6170 (140.2 cm) | last dir down | SS 04 moving
+[  106.056 s] RX   height  6169 (140.2 cm) | last dir down | SS 04 moving
+[  106.058 s] TX    55 AA E3 E3 E3  (retry)
+[  106.230 s] RX   height  6165 (140.1 cm) | last dir down | SS 04 moving
+[  106.306 s] RX   height  6163 (140.1 cm) | last dir down | SS 04 moving
+[  106.378 s] TX    55 AA E3 E3 E3  (retry)
+[  106.380 s] RX   height  6161 (140.0 cm) | last dir down | SS 04 moving
+[  106.467 s] RX   height  6159 (140.0 cm) | last dir down | SS 04 moving
+[  106.541 s] RX   height  6158 (140.0 cm) | last dir down | SS 04 moving
+[  106.616 s] RX   height  6156 (139.9 cm) | last dir down | SS 04 moving
+[  106.690 s] RX   height  6155 (139.9 cm) | last dir down | SS 04 moving
+[  106.698 s] TX    55 AA E3 E3 E3  (retry)
+[  106.790 s] RX   height  6152 (139.8 cm) | last dir down | SS 04 moving
+[  106.864 s] RX   height  6151 (139.8 cm) | last dir down | SS 04 moving
+[  106.939 s] RX   height  6149 (139.8 cm) | last dir down | SS 04 moving
+[  107.018 s] TX    55 AA E3 E3 E3  (retry)
+[  107.113 s] RX   height  6145 (139.7 cm) | last dir down | SS 04 moving
+[  107.187 s] RX   height  6144 (139.6 cm) | last dir down | SS 04 moving
+[  107.263 s] RX   height  6142 (139.6 cm) | last dir down | SS 04 moving
+[  107.337 s] RX   height  6140 (139.5 cm) | last dir down | SS 04 moving
+[  107.338 s] TX    55 AA E3 E3 E3  (retry)
+[  107.437 s] RX   height  6138 (139.5 cm) | last dir down | SS 04 moving
+[  107.510 s] RX   height  6136 (139.5 cm) | last dir down | SS 04 moving
+[  107.586 s] RX   height  6135 (139.4 cm) | last dir down | SS 04 moving
+[  107.658 s] TX    55 AA E3 E3 E3  (retry)
+[  107.660 s] RX   height  6133 (139.4 cm) | last dir down | SS 04 moving
+[  107.748 s] RX   height  6131 (139.3 cm) | last dir down | SS 04 moving
+[  107.821 s] RX   height  6130 (139.3 cm) | last dir down | SS 04 moving
+[  107.970 s] RX   height  6126 (139.2 cm) | last dir down | SS 04 moving
+[  107.978 s] TX    55 AA E3 E3 E3  (retry)
+[  108.071 s] RX   height  6124 (139.2 cm) | last dir down | SS 04 moving
+[  108.144 s] RX   height  6122 (139.1 cm) | last dir down | SS 04 moving
+[  108.220 s] RX   height  6121 (139.1 cm) | last dir down | SS 04 moving
+[  108.293 s] RX   height  6119 (139.1 cm) | last dir down | SS 04 moving
+[  108.299 s] TX    55 AA E3 E3 E3  (retry)
+[  108.394 s] RX   height  6117 (139.0 cm) | last dir down | SS 04 moving
+[  108.467 s] RX   height  6115 (139.0 cm) | last dir down | SS 04 moving
+[  108.543 s] RX   height  6114 (139.0 cm) | last dir down | SS 04 moving
+[  108.613 s] !! STILL MOVING after 20 x E3. Cut the lift's power.
+[  108.616 s] RX   height  6112 (138.9 cm) | last dir down | SS 04 moving
+[  108.619 s] TX    55 AA E3 E3 E3  (retry)
+[  108.717 s] RX   height  6110 (138.9 cm) | last dir down | SS 04 moving
+[  108.866 s] RX   height  6106 (138.8 cm) | last dir down | SS 04 moving
+[  108.938 s] TX    55 AA E3 E3 E3  (retry)
+[  108.939 s] RX   height  6105 (138.8 cm) | last dir down | SS 04 moving
+[  109.028 s] RX   height  6103 (138.7 cm) | last dir down | SS 04 moving
+[  109.101 s] RX   height  6101 (138.7 cm) | last dir down | SS 04 moving
+[  109.177 s] RX   height  6100 (138.6 cm) | last dir down | SS 04 moving
+[  109.250 s] RX   height  6098 (138.6 cm) | last dir down | SS 04 moving
+[  109.258 s] TX    55 AA E3 E3 E3  (retry)
+[  109.351 s] RX   height  6096 (138.5 cm) | last dir down | SS 04 moving
+[  109.424 s] RX   height  6094 (138.5 cm) | last dir down | SS 04 moving
+[  109.500 s] RX   height  6092 (138.5 cm) | last dir down | SS 04 moving
+[  109.573 s] RX   height  6091 (138.4 cm) | last dir down | SS 04 moving
+[  109.579 s] TX    55 AA E3 E3 E3  (retry)
+[  109.747 s] RX   height  6087 (138.3 cm) | last dir down | SS 04 moving
+[  109.822 s] RX   height  6085 (138.3 cm) | last dir down | SS 04 moving
+[  109.896 s] RX   height  6084 (138.3 cm) | last dir down | SS 04 moving
+[  109.898 s] TX    55 AA E3 E3 E3  (retry)
+[  109.996 s] RX   height  6081 (138.2 cm) | last dir down | SS 04 moving
+[  110.070 s] RX   height  6080 (138.2 cm) | last dir down | SS 04 moving
+[  110.145 s] RX   height  6078 (138.1 cm) | last dir down | SS 04 moving
+[  110.218 s] TX    55 AA E3 E3 E3  (retry)
+[  110.219 s] RX   height  6077 (138.1 cm) | last dir down | SS 04 moving
+[  110.307 s] RX   height  6075 (138.1 cm) | last dir down | SS 04 moving
+[  110.381 s] RX   height  6073 (138.0 cm) | last dir down | SS 04 moving
+[  110.456 s] RX   height  6071 (138.0 cm) | last dir down | SS 04 moving
+[  110.538 s] TX    55 AA E3 E3 E3  (retry)
+[  110.629 s] RX   height  6067 (137.9 cm) | last dir down | SS 04 moving
+[  110.706 s] RX   height  6066 (137.9 cm) | last dir down | SS 04 moving
+[  110.778 s] RX   height  6064 (137.8 cm) | last dir down | SS 04 moving
+[  110.855 s] RX   height  6062 (137.8 cm) | last dir down | SS 04 moving
+[  110.858 s] TX    55 AA E3 E3 E3  (retry)

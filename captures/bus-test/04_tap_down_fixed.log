@@ -1,0 +1,38 @@
+# 2026-12-01T20:18:00  steps: ['status', 'tap down 1000', 'settle 15', 'status']
+## status
+[   22.355 s] CMD  status
+[   22.355 s] height 5428 (123.4 cm), SS 00 idle, guard 3000 ms, still
+## tap down 1000
+[   22.463 s] CMD  tap down 1000
+[   22.469 s] TX    55 AA E2 E2 E2
+[   22.562 s] RX   height  5428 (123.4 cm) | last dir down | SS 04 moving
+## settle 15
+[   22.934 s] RX   height  5427 (123.3 cm) | last dir down | SS 04 moving
+[   23.009 s] RX   height  5424 (123.3 cm) | last dir down | SS 04 moving
+[   23.084 s] RX   height  5420 (123.2 cm) | last dir down | SS 04 moving
+[   23.158 s] RX   heartbeat TT 9D | last dir down | SS 04 moving
+[   23.233 s] RX   height  5413 (123.0 cm) | last dir down | SS 04 moving
+[   23.309 s] RX   height  5408 (122.9 cm) | last dir down | SS 04 moving
+[   23.382 s] RX   height  5404 (122.8 cm) | last dir down | SS 04 moving
+[   23.456 s] RX   height  5400 (122.7 cm) | last dir down | SS 04 moving
+[   23.468 s] TX    55 AA E3 E3 E3
+[   23.568 s] RX   height  5394 (122.6 cm) | last dir down | SS 04 moving
+[   23.644 s] RX   height  5389 (122.5 cm) | last dir down | SS 04 moving
+[   23.718 s] RX   height  5386 (122.4 cm) | last dir down | SS 04 moving
+[   23.792 s] RX   height  5382 (122.3 cm) | last dir down | SS 04 moving
+[   23.868 s] RX   height  5378 (122.2 cm) | last dir down | SS 04 moving
+[   23.941 s] RX   height  5375 (122.2 cm) | last dir down | SS 04 moving
+[   24.092 s] RX   height  5368 (122.0 cm) | last dir down | SS 04 moving
+[   24.165 s] RX   height  5365 (121.9 cm) | last dir down | SS 04 moving
+[   24.240 s] RX   height  5362 (121.9 cm) | last dir down | SS 04 moving
+[   24.316 s] RX   height  5359 (121.8 cm) | last dir down | SS 04 moving
+[   24.389 s] RX   height  5356 (121.7 cm) | last dir down | SS 04 moving
+[   24.463 s] RX   height  5353 (121.7 cm) | last dir down | SS 04 moving
+[   24.538 s] RX   height  5353 (121.7 cm) | last dir down | SS 00 idle
+[   24.623 s] STOPPED at height 5353 (121.7 cm) after 1 x E3
+[   24.836 s] RX   heartbeat TT 9D | last dir down | SS 00 idle
+## status
+[   26.096 s] CMD  status
+[   26.097 s] height 5353 (121.7 cm), SS 00 idle, guard 3000 ms, still
+[   26.532 s] CMD  status
+[   26.532 s] height 5353 (121.7 cm), SS 00 idle, guard 3000 ms, still

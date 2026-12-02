@@ -18,7 +18,7 @@ void lift_io_ctrl_cfg(lift_cfg_t *out)
         .start_timeout_ms = 1500,
         .stall_ms = 1200,
         .max_move_ms = 65000,      // full stroke down is ~50.5 s on our unit
-        .release_retry_ms = 300,
+        .release_retry_ms = 1500,  // the box takes ~0.6 s to stop; a faster E3 keeps it creeping
         .settle_ms = 250,
     };
 }

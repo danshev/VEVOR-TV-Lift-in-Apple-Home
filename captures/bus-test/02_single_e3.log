@@ -1,0 +1,45 @@
+# 2026-12-01T20:16:38  steps: ['guard 70000', 'send 55 AA E3 E3 E3', 'wait 4', 'status']
+[  137.014 s] RX   height  5482 (124.6 cm) | last dir down | SS 04 moving
+[  137.088 s] TX    55 AA E3 E3 E3  (retry)
+[  137.089 s] RX   height  5480 (124.5 cm) | last dir down | SS 04 moving
+[  137.188 s] RX   height  5478 (124.5 cm) | last dir down | SS 04 moving
+[  137.263 s] RX   height  5476 (124.5 cm) | last dir down | SS 04 moving
+## guard 70000
+[  137.301 s] CMD  guard 70000
+[  137.301 s] guard 70000 ms
+[  137.337 s] RX   height  5475 (124.4 cm) | last dir down | SS 04 moving
+## send 55 AA E3 E3 E3
+[  137.406 s] CMD  send 55 aa e3 e3 e3
+[  137.408 s] TX    55 AA E3 E3 E3  (retry)
+[  137.412 s] RX   height  5473 (124.4 cm) | last dir down | SS 04 moving
+[  137.414 s] TX    55 AA E3 E3 E3
+## wait 4
+[  137.511 s] RX   height  5471 (124.3 cm) | last dir down | SS 04 moving
+[  137.586 s] RX   height  5469 (124.3 cm) | last dir down | SS 04 moving
+[  137.660 s] RX   height  5467 (124.2 cm) | last dir down | SS 04 moving
+[  137.735 s] RX   height  5466 (124.2 cm) | last dir down | SS 04 moving
+[  137.885 s] RX   height  5463 (124.2 cm) | last dir down | SS 04 moving
+[  137.959 s] RX   height  5461 (124.1 cm) | last dir down | SS 04 moving
+[  138.034 s] RX   height  5459 (124.1 cm) | last dir down | SS 04 moving
+[  138.108 s] RX   height  5458 (124.0 cm) | last dir down | SS 04 moving
+[  138.183 s] RX   height  5456 (124.0 cm) | last dir down | SS 04 moving
+[  138.257 s] RX   height  5454 (124.0 cm) | last dir down | SS 04 moving
+[  138.332 s] RX   height  5453 (123.9 cm) | last dir down | SS 04 moving
+[  138.406 s] RX   height  5451 (123.9 cm) | last dir down | SS 04 moving
+[  138.481 s] RX   height  5449 (123.8 cm) | last dir down | SS 04 moving
+[  138.555 s] RX   height  5448 (123.8 cm) | last dir down | SS 04 moving
+[  138.704 s] RX   height  5444 (123.7 cm) | last dir down | SS 04 moving
+[  138.780 s] RX   height  5443 (123.7 cm) | last dir down | SS 04 moving
+[  138.853 s] RX   height  5441 (123.7 cm) | last dir down | SS 04 moving
+[  138.929 s] RX   height  5439 (123.6 cm) | last dir down | SS 04 moving
+[  139.003 s] RX   height  5438 (123.6 cm) | last dir down | SS 04 moving
+[  139.078 s] RX   height  5436 (123.5 cm) | last dir down | SS 04 moving
+[  139.152 s] RX   height  5434 (123.5 cm) | last dir down | SS 04 moving
+[  139.227 s] RX   height  5433 (123.5 cm) | last dir down | SS 04 moving
+[  139.301 s] RX   height  5431 (123.4 cm) | last dir down | SS 04 moving
+[  139.376 s] RX   height  5430 (123.4 cm) | last dir down | SS 04 moving
+[  139.450 s] RX   heartbeat TT 9D | last dir down | SS 00 idle
+[  139.525 s] RX   height  5428 (123.4 cm) | last dir down | SS 00 idle
+## status
+[  141.555 s] CMD  status
+[  141.555 s] height 5428 (123.4 cm), SS 00 idle, guard 70000 ms, still

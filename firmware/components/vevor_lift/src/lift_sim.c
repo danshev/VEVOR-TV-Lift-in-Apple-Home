@@ -47,7 +47,9 @@ void lift_sim_command(lift_sim_t *s, uint8_t op)
             s->ignore_releases--;
             break;
         }
-        if (s->dir != 0 && !s->resetting && s->coast_left_milli == 0) {
+        // A Release while already coasting restarts the slow-down, as on our unit:
+        // E3 every 300 ms kept it creeping for a minute (bus test 2, 2026-12-01).
+        if (s->dir != 0 && !s->resetting) {
             s->coast_left_milli = (int32_t)s->cfg.coast * 1000 + 1;
         }
         break;

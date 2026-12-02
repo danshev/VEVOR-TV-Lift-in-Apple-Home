@@ -23,7 +23,7 @@ static int failures, checks;
 static const lift_cfg_t CFG = {
     .bottom = 3212, .top = 7613, .coast = 55, .tolerance = 22,
     .frame_timeout_ms = 400, .start_timeout_ms = 1500, .stall_ms = 1200,
-    .max_move_ms = 65000, .release_retry_ms = 300, .settle_ms = 250,
+    .max_move_ms = 65000, .release_retry_ms = 1500, .settle_ms = 250,
 };
 static const lift_sim_cfg_t SIM = {
     .bottom = 3212, .top = 7613, .start_height = 3212, .speed_cps = 114, .speed_down_cps = 88,
@@ -209,7 +209,7 @@ static void t_frames_stop(void)
     run(&r, 3000);
     uint32_t mute_t = r.t;
     r.s.mute = true;
-    run(&r, 2000);
+    run(&r, 3500);
     CHECK(r.first_release_t > mute_t, "no release after frames stopped");
     CHECK(r.first_release_t - mute_t <= CFG.frame_timeout_ms + 100, "release %u ms after mute",
           r.first_release_t - mute_t);
@@ -271,6 +271,18 @@ static void t_release_retry(void)
     printf("    stopped at %u, %d counts past 5000 because of the ignored releases\n", h, h - 5000);
 }
 
+static void t_single_release(void)
+{
+    printf("a normal stop needs one release (a repeat restarts the box's slow-down)\n");
+    rig_t r;
+    rig_init(&r, &SIM);
+    run(&r, 300);
+    lift_ctrl_go_to(&r.c, 6000, r.t);
+    run_until_idle(&r, 60000);
+    CHECK(r.sent[LIFT_SEND_RELEASE] == 1, "release sent %d times", r.sent[LIFT_SEND_RELEASE]);
+    CHECK(absdiff(lift_sim_height(&r.s), 6000) <= CFG.tolerance, "height %u", lift_sim_height(&r.s));
+}
+
 static void t_already_there(void)
 {
     printf("target within tolerance -> nothing sent\n");
@@ -315,6 +327,7 @@ int main(void)
     t_refuse_before_frames();
     t_jammed();
     t_release_retry();
+    t_single_release();
     t_already_there();
     t_percent_mapping();
     printf("\n%d checks, %d failures\n", checks, failures);

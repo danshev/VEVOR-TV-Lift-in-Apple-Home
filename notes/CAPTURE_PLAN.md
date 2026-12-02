@@ -10,12 +10,16 @@
 > - Skipped: 12, since sleep was already measured, and 14 (RF remote, not needed).
 > - Results: RESEARCH.md §4c.
 >
-> Next:
-> 1. Unwire the analyzer and wire the XIAO through the level shifter (§4).
-> 2. Run test 1: re-flash the listen-only firmware in `firmware/listen-only/`; the
->    XIAO currently runs the Matter build.
-> 3. Then tests 2 (send), 3 (button lines) and 4 (fuzz). Test 2 must also check
->    that `E3` alone stops a move and a preset run, and that no `F0` is needed.
+> **ESP tests (2026-12-01): 1, 2 and 3 done** (RESEARCH.md §4d).
+> - Test 1, listen-only: clean frames through the level shifter.
+> - Test 2, send: `E1`/`E2`/`E3` and presets `D1`–`D3` work from the XIAO, with no
+>   hello or `F0`. `E3` must be sent once: repeating it every 300 ms kept the lift
+>   creeping.
+> - Test 3: answered by test 2. The serial frame alone is enough, so the Up/Down
+>   lines are not needed.
+>
+> Next: the UART transport in `firmware/lift-matter`, then test 4 (fuzz), which is
+> optional.
 >
 > **Apple Home side (2026-11-26): working with a simulated lift.**
 > `firmware/lift-matter/` is a Matter Window Covering over Thread. It is paired

@@ -13,7 +13,7 @@ Tests:
 
 ```bash
 cd test
-cc -Wall -Wextra -I../include ../src/*.c ctrl_test.c -o /tmp/ctrl_test && /tmp/ctrl_test     # 51 checks
+cc -Wall -Wextra -I../include ../src/*.c ctrl_test.c -o /tmp/ctrl_test && /tmp/ctrl_test     # 53 checks
 sigrok-cli -i ../../../../captures/03_boot_then_reset.sr -P uart:rx=D3:baudrate=9600 -B uart=rx > /tmp/bytes.bin
 cc -I../include ../src/vevor_proto.c parser_test.c -o /tmp/parser_test && /tmp/parser_test /tmp/bytes.bin
 ```

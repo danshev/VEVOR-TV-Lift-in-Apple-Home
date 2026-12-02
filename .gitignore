@@ -17,3 +17,6 @@ __pycache__/
 # and raw streams left by an interrupted capture_session.py run
 captures/follow-along/
 captures/*.bin
+
+# Bus-test logs are evidence (notes/RESEARCH.md §4d), so keep them
+!captures/bus-test/*.log

@@ -219,9 +219,7 @@ bitfield rather than an index. To be checked against a full button sweep.
 - **Wake first.** The handset sleeps about **11.6 s** after the later of its
   last key press and the end of any lift motion (`55 FC`). Its next press only
   sends `F0` and wakes the display; the user must press again. [confirmed, §4c]
-  It is still unknown whether the box needs `F0` before it accepts a direct
-  command from a third-party sender. The `F0` looks like the handset's own
-  business. [open: ESP test 2]
+  The box doesn't need `F0`: it obeys an ESP's `E1`/`E2`/`Dx` directly. [confirmed, §4d]
 - **Latching, not dead-man.** The handset sends **one** `E1`/`E2` on press and
   **one** `E3` on release, with no repeats while held. The box keeps moving
   until `E3` or a limit. **It has no command timeout:** with the handset
@@ -457,6 +455,39 @@ For the firmware:
   after it (07, 09).
 - The next press after `55 FC` is only `F0` (wake). The box doesn't react to `F0`.
 
+## 4d. Sending from the ESP32-C6: bus test 2 (2026-12-01) [confirmed: captures/bus-test/]
+
+Setup: the XIAO ESP32C6 runs `firmware/bus-test`, with TX on D8 → shifter → terminal 2,
+the line the handset uses. The handset is **unplugged**. `tools/bus_test.py` drives it, and
+the logs are in `captures/bus-test/`. Test 1 (listen-only, `firmware/listen-only`) came
+first: 61 status and 6 heartbeat frames every 5 s, 74.6 ms apart, with no errors. That is
+the same as the logic analyzer.
+
+| Log | Sent | Result |
+|---|---|---|
+| 01 | `E2`, then `E3` after 1 s, then `E3` repeated every 300 ms | Moved, but **didn't stop**: crept down at ~23 counts/s (~5 mm/s) for ~95 s |
+| 02 | one `E3` (repeats cancelled) | Stopped ~2 s later, at 5428 |
+| 04 | `E2`, then one `E3` after 1 s | Moving flag set <0.1 s after `E2`; flag cleared 1.07 s after `E3`; coast 47; 75 counts in all |
+| 05 | `E1` alone, then nothing for 4 s | Kept rising until the firmware's guard sent `E3` at 4.0 s; stopped 0.70 s later (+344 counts) |
+| 05 | `D1` | Ran to 4330 (stored 4331) and stopped by itself |
+| 05 | `D3`, then `E3` 3.1 s later | **`E3` alone stops a preset run**: flag clear 0.69 s after it, at 4574 |
+| 05 | `D3`, then `D2` | 6563 (stored 6560), then 5440 (stored 5441) |
+
+Findings:
+- **The box obeys frames from any sender on pin 2.** No `AB` hello and no `F0` wake are
+  needed, and the Up/Down lines (terminals 1 and 8) aren't needed. So test 3 is answered.
+- **Send `E3` once, and don't repeat it within ~1.5 s.** The box takes 0.6–1.1 s to clear
+  its moving flag after `E3`. A repeat during that time seems to restart the slow-down, so
+  repeating it every 300 ms kept the lift creeping instead of stopping. The real handset
+  never repeats `E3`, so the captures couldn't show this.
+  - `lift_ctrl`'s `release_retry_ms` is now 1500 (was 300), as is the bus-test firmware's.
+  - The simulator now restarts its coast on a repeated `E3`, and `ctrl_test` checks that a
+    normal stop sends exactly one.
+- **`E1`/`E2` latch** with an ESP sender too, so the firmware must always end a move with
+  `E3`. The guard is a safety net.
+- **Presets work from the ESP,** within ±3 counts. They give the firmware an exact box-side
+  "go to" for four stored heights.
+
 ## 5. Prior implementations
 
 | Who | Approach | Status |
@@ -578,10 +609,10 @@ height, then release.
    repeats; `F0` wake; M sends nothing, then `C1`–`C4`; `55 FC` after ~11.6 s; `AB` hello.
 5. ~~`TT` values~~ **Answered:** `AE`/`AD` and `9E`/`9D` on our healthy unit (§4c).
 6. ~~Dead-man~~ **Answered:** there is no timeout. The box runs to the limit without `E3` (§4c, capture 15).
-7. **Partly answered:** an arrow tap (`E1`/`E2` then `E3`) overrides a preset run. `E3`
-   alone is untested; check in ESP test 2.
-8. Whether the box needs `F0` wake before it obeys commands from a non-handset sender. cous says no.
-   It looks handset-side only (§4c); confirm in ESP test 2.
+7. ~~Preset abort~~ **Answered:** an arrow tap overrides a preset run (§4c), and `E3` alone
+   stops one (§4d).
+8. ~~`F0` before commands~~ **Answered:** not needed. The box obeys an ESP sender directly,
+   with no hello and no wake (§4d).
 9. ~~Handset/ESP bus sharing vs MITM~~ **Not needed (decision 2026-11-26):**
    the ESP32-C6 replaces the handset as the only controller; the handset and RF
    remote won't be used in the final install.
@@ -590,6 +621,6 @@ height, then release.
 11. **Partly answered:** the power-on/plug-in handshake is `AB` ×21, then a `Dx 00 09 SS` reply (§4b, §4c).
     Limits stop cleanly with no error. Overcurrent and obstruction codes are not seen yet.
 12. ~~Pins 1/8~~ **Answered:** Up/Down lines held low by the handset (§4b).
-    Still open: does the box act on the line, the serial frame, or both? What is
-    pin 6 for? Is pin 7 ground or open?
+    The serial frame alone is enough (§4d), so the ESP doesn't drive them.
+    Still open: what is pin 6 for? Is pin 7 ground or open?
 13. Whether a "go to height" command exists. Look for any opcode outside `C*`/`D*`/`E*`/`F0` in a full sweep.

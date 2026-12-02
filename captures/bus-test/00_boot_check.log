@@ -1,0 +1,10 @@
+# 2026-12-01T20:14:23  steps: ['status', 'wait 3', 'status']
+## status
+[    2.500 s] CMD  status
+[    2.500 s] height 7613 (173.0 cm), SS 00 idle, guard 3000 ms, still
+## wait 3
+## status
+[    5.666 s] CMD  status
+[    5.667 s] height 7613 (173.0 cm), SS 00 idle, guard 3000 ms, still
+[    6.105 s] CMD  status
+[    6.106 s] height 7613 (173.0 cm), SS 00 idle, guard 3000 ms, still
