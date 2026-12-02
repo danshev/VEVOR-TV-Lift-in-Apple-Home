@@ -1,0 +1,60 @@
+# lift-matter console, filtered to the lift lines (Matter/Thread traffic removed: it holds network addresses)
+I (157853) chip[ZCL]: OperationalStatus raw=0x05 global=1 lift=1 tilt=0
+I (157863) lift: Home: go to 53% raised (height 5545)
+I (157873) lift: send UP (E1) at height 5440
+I (157873) lift: idle -> moving up (height 5440, target 5545)
+I (159333) lift: send RELEASE (E3) at height 5492
+I (159333) lift: moving up -> stopping (height 5492, target 5545)
+I (160533) lift: stopping -> idle (height 5541, target 5545)
+I (160533) lift: move ended: arrived at height 5541 (53% raised)
+I (160533) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (162213) chip[ZCL]: OperationalStatus raw=0x05 global=1 lift=1 tilt=0
+I (162223) lift: Home: go to 60% raised (height 5853)
+I (162233) lift: send UP (E1) at height 5541
+I (162233) lift: idle -> moving up (height 5541, target 5853)
+I (162443) lift: Home: go to 63% raised (height 5985)
+I (162713) lift: Home: go to 56% raised (height 5677)
+I (162913) lift: Home: go to 63% raised (height 5985)
+I (163693) lift: Home: go to 65% raised (height 6073)
+I (167933) lift: send RELEASE (E3) at height 6024
+I (167933) lift: moving up -> stopping (height 6024, target 6073)
+I (168753) lift: stopping -> idle (height 6083, target 6073)
+I (168753) lift: move ended: arrived at height 6083 (65% raised)
+I (168753) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (170363) chip[ZCL]: OperationalStatus raw=0x0A global=2 lift=2 tilt=0
+I (170363) lift: Home: go to 63% raised (height 5985)
+I (170373) lift: send DOWN (E2) at height 6083
+I (170373) lift: idle -> moving down (height 6083, target 5985)
+I (171423) lift: Home: go to 59% raised (height 5809)
+I (172493) lift: Home: go to 58% raised (height 5765)
+I (174433) lift: send RELEASE (E3) at height 5815
+I (174433) lift: moving down -> stopping (height 5815, target 5765)
+I (175413) lift: stopping -> idle (height 5764, target 5765)
+I (175413) lift: move ended: arrived at height 5764 (58% raised)
+I (175423) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (248493) chip[ZCL]: OperationalStatus raw=0x05 global=1 lift=1 tilt=0
+I (248493) lift: Home: go to 62% raised (height 5941)
+I (248513) lift: send UP (E1) at height 5764
+I (248513) lift: idle -> moving up (height 5764, target 5941)
+I (249533) lift: Home: go to 76% raised (height 6557)
+I (256373) lift: send RELEASE (E3) at height 6507
+I (256373) lift: moving up -> stopping (height 6507, target 6557)
+I (257193) lift: stopping -> idle (height 6565, target 6557)
+I (257193) lift: move ended: arrived at height 6565 (76% raised)
+I (257193) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (258973) chip[ZCL]: OperationalStatus raw=0x0A global=2 lift=2 tilt=0
+I (258973) lift: Home: go to 70% raised (height 6293)
+I (258993) lift: send DOWN (E2) at height 6565
+I (258993) lift: idle -> moving down (height 6565, target 6293)
+I (259183) lift: Home: go to 69% raised (height 6249)
+I (260183) lift: Home: go to 57% raised (height 5721)
+I (261233) lift: Home: go to 58% raised (height 5765)
+I (262303) lift: Home: go to 61% raised (height 5897)
+I (263333) lift: Home: go to 62% raised (height 5941)
+I (264373) lift: Home: go to 60% raised (height 5853)
+I (265413) lift: Home: go to 60% raised (height 5853)
+I (267453) lift: send RELEASE (E3) at height 5906
+I (267453) lift: moving down -> stopping (height 5906, target 5853)
+I (268413) lift: stopping -> idle (height 5854, target 5853)
+I (268413) lift: move ended: arrived at height 5854 (60% raised)
+I (268413) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0

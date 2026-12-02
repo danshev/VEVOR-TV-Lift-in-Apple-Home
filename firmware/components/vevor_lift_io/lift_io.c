@@ -76,5 +76,86 @@ lift_sim_t *lift_io_sim(void)
 }
 
 #elif CONFIG_VEVOR_LIFT_UART
-#error "UART transport not written yet: send 55 AA op op op on D8 (GPIO19), parse frames from D9 (GPIO20)"
+
+// The real box, through the BSS138 level shifter (notes/img/esp-wiring.svg):
+//   TX D8 (GPIO19) -> LV3/HV3 -> terminal 2, the handset's command line
+//   RX D9 (GPIO20) <- LV2/HV2 <- terminal 4, the box's status frames
+// The handset must be unplugged: it drives terminal 2 too. The box obeys these
+// frames directly, with no hello or wake first (RESEARCH.md §4d).
+
+#include "driver/uart.h"
+#include "esp_log.h"
+
+#define LIFT_UART    UART_NUM_1
+#define LIFT_TX_GPIO 19
+#define LIFT_RX_GPIO 20
+#define LIFT_BAUD    9600
+
+static const char *TAG = "lift_io";
+static vevor_parser_t s_parser;
+static bool s_uart_ok;
+
+void lift_io_init(uint32_t now_ms)
+{
+    (void)now_ms;
+    vevor_parser_init(&s_parser);
+    const uart_config_t cfg = {
+        .baud_rate = LIFT_BAUD,
+        .data_bits = UART_DATA_8_BITS,
+        .parity = UART_PARITY_DISABLE,
+        .stop_bits = UART_STOP_BITS_1,
+        .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+        .source_clk = UART_SCLK_DEFAULT,
+    };
+    // 1 KB of RX buffer holds ~13 s of frames if the control loop stalls.
+    esp_err_t err = uart_driver_install(LIFT_UART, 1024, 0, 0, NULL, 0);
+    if (err == ESP_OK) err = uart_param_config(LIFT_UART, &cfg);
+    if (err == ESP_OK) err = uart_set_pin(LIFT_UART, LIFT_TX_GPIO, LIFT_RX_GPIO, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
+    s_uart_ok = err == ESP_OK;
+    if (s_uart_ok) {
+        ESP_LOGI(TAG, "UART to the box: TX D8 (GPIO%d) -> terminal 2, RX D9 (GPIO%d) <- terminal 4, %d 8N1",
+                 LIFT_TX_GPIO, LIFT_RX_GPIO, LIFT_BAUD);
+    } else {
+        // Without frames lift_ctrl refuses every move, so failing here is safe.
+        ESP_LOGE(TAG, "UART setup failed: %s", esp_err_to_name(err));
+    }
+}
+
+void lift_io_send(lift_send_t cmd)
+{
+    if (cmd == LIFT_SEND_NONE || !s_uart_ok) {
+        return;
+    }
+    const uint8_t op = kOpcode[cmd];
+    const uint8_t frame[5] = {0x55, 0xAA, op, op, op};
+    uart_write_bytes(LIFT_UART, frame, sizeof(frame));  // into the TX FIFO; returns at once
+}
+
+bool lift_io_poll(uint32_t now_ms, vevor_frame_t *out)
+{
+    (void)now_ms;
+    if (!s_uart_ok) {
+        return false;
+    }
+    // One byte at a time, so bytes after a complete frame stay queued for the next call.
+    // The parser re-hunts for 55 AA after junk, so no gap timing is needed.
+    uint8_t b;
+    while (uart_read_bytes(LIFT_UART, &b, 1, 0) == 1) {
+        if (vevor_parser_feed(&s_parser, b, out)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool lift_io_simulated(void)
+{
+    return false;
+}
+
+lift_sim_t *lift_io_sim(void)
+{
+    return NULL;
+}
+
 #endif

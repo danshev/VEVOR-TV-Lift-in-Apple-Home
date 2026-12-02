@@ -11,7 +11,7 @@ menu "VEVOR lift I/O"
         config VEVOR_LIFT_SIMULATED
             bool "Simulated box (no wiring)"
         config VEVOR_LIFT_UART
-            bool "UART to the real box (not written yet)"
+            bool "UART to the real box (handset unplugged)"
     endchoice
 
     menu "Calibration"

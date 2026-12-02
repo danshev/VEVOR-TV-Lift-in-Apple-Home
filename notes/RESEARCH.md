@@ -488,6 +488,25 @@ Findings:
 - **Presets work from the ESP,** within ±3 counts. They give the firmware an exact box-side
   "go to" for four stored heights.
 
+**Apple Home on the real lift (lift-matter, UART transport).** Logs: `captures/bus-test/06_home_first_moves.log`
+and `07_home_limits.log`.
+
+| Home target | Target height | Landed | Off by |
+|---|---|---|---|
+| 53 % | 5545 | 5541 | −4 |
+| 65 % | 6073 | 6083 | +10 |
+| 58 % | 5765 | 5764 | −1 |
+| 76 % | 6557 | 6565 | +8 |
+| 60 % | 5853 | 5854 | +1 |
+| 100 % | 7613 | 7613 | 0 (box stopped at its limit, after 17.9 s from 60 %) |
+| 0 % | 3212 | 3212 | 0 (box stopped at its limit, after 52.3 s from the top) |
+
+- Every move ended with a **single** `E3`.
+- Dragging the Home slider sends a stream of targets, up to six in one move. The
+  controller follows them without sending another `E1`/`E2`.
+- Up moves land about 9 counts high. Up coasts slightly more than the 55 used, and
+  down slightly less. Not worth separate settings at about 2 mm.
+
 ## 5. Prior implementations
 
 | Who | Approach | Status |

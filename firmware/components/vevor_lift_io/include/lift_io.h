@@ -3,8 +3,8 @@
 //   app loop:  lift_io_poll() -> lift_ctrl_on_frame()
 //              lift_ctrl_tick() -> lift_io_send()
 //
-// The transport is picked in menuconfig ("VEVOR lift I/O"): a simulated box
-// today, the UART to the real box next. Calibration lives here too, so the
+// The transport is picked in menuconfig ("VEVOR lift I/O"): a simulated box, or
+// the UART to the real box (D8 TX -> terminal 2, D9 RX <- terminal 4). Calibration lives here too, so the
 // protocol, the wiring and the numbers stay in this repo and apps only add
 // their own glue (Matter, sequencing, ...).
 //
@@ -28,7 +28,8 @@ void lift_io_init(uint32_t now_ms);
 // Transmit a controller command. LIFT_SEND_NONE does nothing.
 void lift_io_send(lift_send_t cmd);
 
-// Returns true and fills *out when a frame from the box has arrived.
+// Returns true and fills *out when a frame from the box has arrived. Call it
+// until it returns false: more than one frame may be waiting.
 bool lift_io_poll(uint32_t now_ms, vevor_frame_t *out);
 
 // The controller configuration: calibration from menuconfig plus timeouts.

@@ -155,8 +155,10 @@ static void lift_task(void *)
 
         xSemaphoreTake(s_mutex, portMAX_DELAY);
         vevor_frame_t f;
-        if (lift_io_poll(now, &f) && (f.kind == VEVOR_STATUS || f.kind == VEVOR_HEARTBEAT)) {
-            lift_ctrl_on_frame(&s_ctrl, f.kind == VEVOR_STATUS, f.height, f.ss, now);
+        while (lift_io_poll(now, &f)) {  // drain: a stalled loop may have several queued
+            if (f.kind == VEVOR_STATUS || f.kind == VEVOR_HEARTBEAT) {
+                lift_ctrl_on_frame(&s_ctrl, f.kind == VEVOR_STATUS, f.height, f.ss, now);
+            }
         }
         lift_send_t out = lift_ctrl_tick(&s_ctrl, now);
         if (out != LIFT_SEND_NONE) {
@@ -206,6 +208,8 @@ void lift_service_init(chip::EndpointId endpoint)
     lift_io_init(now_ms());
     if (lift_io_simulated()) {
         ESP_LOGW(TAG, "SIMULATED lift: no UART, nothing is transmitted to a real box");
+    } else {
+        ESP_LOGW(TAG, "REAL lift over UART: Home commands move it. Keep the handset unplugged");
     }
 }
 

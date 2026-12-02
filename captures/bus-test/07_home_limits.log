@@ -1,0 +1,19 @@
+# lift-matter console, filtered to the lift lines (Matter/Thread traffic removed: it holds network addresses)
+I (376263) chip[ZCL]: OperationalStatus raw=0x05 global=1 lift=1 tilt=0
+I (376263) lift: Home: go to 100% raised (height 7613)
+I (376273) lift: send UP (E1) at height 5854
+I (376273) lift: idle -> moving up (height 5854, target 7613)
+I (393053) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (394213) lift: send RELEASE (E3) at height 7613
+I (394213) lift: moving up -> stopping (height 7613, target 7613)
+I (394473) lift: stopping -> idle (height 7613, target 7613)
+I (394473) lift: move ended: arrived at height 7613 (100% raised)
+I (409293) chip[ZCL]: OperationalStatus raw=0x0A global=2 lift=2 tilt=0
+I (409293) lift: Home: go to 0% raised (height 3212)
+I (409313) lift: send DOWN (E2) at height 7613
+I (409313) lift: idle -> moving down (height 7613, target 3212)
+I (460433) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (461633) lift: send RELEASE (E3) at height 3212
+I (461633) lift: moving down -> stopping (height 3212, target 3212)
+I (461893) lift: stopping -> idle (height 3212, target 3212)
+I (461893) lift: move ended: arrived at height 3212 (0% raised)

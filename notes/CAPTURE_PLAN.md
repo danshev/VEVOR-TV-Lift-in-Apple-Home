@@ -18,8 +18,11 @@
 > - Test 3: answered by test 2. The serial frame alone is enough, so the Up/Down
 >   lines are not needed.
 >
-> Next: the UART transport in `firmware/lift-matter`, then test 4 (fuzz), which is
-> optional.
+> - **Apple Home drives the real lift** through `firmware/lift-matter` with the UART
+>   transport: within 10 counts of each target, and clean stops at 0 % and 100 %.
+>
+> Next: test 4 (fuzz) is optional. Still open: reversal from Home, rSt handling
+> after a power cut, and real device credentials.
 >
 > **Apple Home side (2026-11-26): working with a simulated lift.**
 > `firmware/lift-matter/` is a Matter Window Covering over Thread. It is paired

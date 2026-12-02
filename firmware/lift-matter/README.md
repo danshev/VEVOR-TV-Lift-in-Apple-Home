@@ -7,11 +7,14 @@ and no Home Assistant are needed.
 - You get up, down and stop buttons, plus a position slider. Siri and automations work too.
 - It runs over **Thread**. You need an Apple TV 4K or HomePod (mini) as the home hub and border router.
 
-> **Status:** the lift is **simulated** (menuconfig → *VEVOR lift I/O* →
-> *Simulated box*, the default). The Matter side, pairing and the motion controller
-> are tested end-to-end in Apple Home. The UART transport to the real box is
-> next. Limits, speeds, coast and the start delay are calibrated from captures of
-> our unit ([RESEARCH.md §4c](../../notes/RESEARCH.md)).
+> **Status (2026-12-01): drives the real lift from Apple Home.** Moves land within
+> 10 counts (about 2 mm), and 0 % and 100 % stop at the box's limits. Results are in
+> [RESEARCH.md §4d](../../notes/RESEARCH.md).
+> - Transport: menuconfig → *VEVOR lift I/O* → *UART to the real box*. The default
+>   is still *Simulated box*, which needs no wiring.
+> - With the UART, **unplug the handset**, since it shares the command line.
+> - Limits, speeds, coast and the start delay are calibrated from captures of our
+>   unit (§4c).
 
 ## How it fits together
 
@@ -67,6 +70,9 @@ idf.py -p /dev/cu.usbmodemXXXX erase-flash flash monitor
 - **Apple Home warns "Uncertified Accessory".** Choose *Add Anyway*.
 - **Factory reset:** hold BOOT for 5 s and release, or type
   `matter esp factoryreset` on the console.
+- **Flashing another app (listen-only, bus-test) wipes the pairing.** Those apps
+  sit where this one keeps its Matter data. Afterwards, `erase-flash`, flash this
+  app, remove the old accessory from Home, and pair again.
 
 ## Two Thread settings that matter
 
@@ -119,8 +125,9 @@ router and its firmware.
 
 ## Next steps
 
-- [ ] UART transport: TX D8/GPIO19 → terminal 2, RX D9/GPIO20 ← terminal 4
-      ([wiring](../../notes/img/esp-wiring.svg)). It replaces the simulator.
+- [x] UART transport: TX D8/GPIO19 → terminal 2, RX D9/GPIO20 ← terminal 4
+      ([wiring](../../notes/img/esp-wiring.svg)). Tested from Apple Home, 2026-12-01.
+- [ ] Test reversal from Home: change the target to the other side mid-move.
 - [x] Calibrate from a working lift: `bottom`, `top`, `coast` 55, speeds 26/20 mm/s,
       0.4 s start delay, 65 s move cap (2026-12-01 captures).
 - [ ] After a power cut the box shows rSt. Decide whether Home's "close" should
