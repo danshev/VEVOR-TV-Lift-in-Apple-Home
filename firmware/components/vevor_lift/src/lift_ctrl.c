@@ -21,6 +21,9 @@ void lift_ctrl_on_frame(lift_ctrl_t *c, bool height_valid, uint16_t height, uint
 {
     c->ss = ss;
     c->last_frame_ms = now_ms;
+    if ((ss & SS_MOVING) && (c->phase == LIFT_MOVING_UP || c->phase == LIFT_MOVING_DOWN)) {
+        c->box_acked = true;
+    }
     if (!height_valid) {
         return;  // heartbeat: keeps the watchdog fed, carries flags but no height
     }
@@ -51,11 +54,78 @@ static uint16_t clamp_target(const lift_cfg_t *cfg, uint16_t t)
     return t;
 }
 
+// ---- Duty cycle -------------------------------------------------------------
+
+#define DUTY_OVERHEAD_MS 1500  // start delay (~0.4 s) plus the stop after Release (~1 s)
+
+static void duty_update(lift_ctrl_t *c, uint32_t now_ms)
+{
+    if (!c->duty_started) {
+        c->duty_started = true;
+        c->duty_last_ms = now_ms;
+        return;
+    }
+    uint32_t dt = elapsed(now_ms, c->duty_last_ms);
+    c->duty_last_ms = now_ms;
+    if (c->phase != LIFT_IDLE) {  // E1/E2 sent until the box has stopped
+        uint64_t used = (uint64_t)c->duty_used_us + (uint64_t)dt * 1000;
+        c->duty_used_us = used > 0xFFFFFFFFu ? 0xFFFFFFFFu : (uint32_t)used;
+    } else if (c->cfg.duty_off_ms > 0) {
+        uint64_t rest = (uint64_t)dt * 1000 * c->cfg.duty_on_ms / c->cfg.duty_off_ms;
+        c->duty_used_us = rest >= c->duty_used_us ? 0 : c->duty_used_us - (uint32_t)rest;
+    }
+}
+
+uint32_t lift_ctrl_duty_used_ms(lift_ctrl_t *c, uint32_t now_ms)
+{
+    duty_update(c, now_ms);
+    return c->duty_used_us / 1000;
+}
+
+uint32_t lift_ctrl_duty_need_ms(const lift_ctrl_t *c, uint16_t target)
+{
+    uint16_t t = clamp_target(&c->cfg, target);
+    bool up = t > c->height;
+    uint32_t dist = up ? (uint32_t)(t - c->height) : (uint32_t)(c->height - t);
+    uint32_t cps = up ? c->cfg.speed_up_cps : c->cfg.speed_down_cps;
+    if (cps == 0) cps = 50;
+    return dist * 1000 / cps + DUTY_OVERHEAD_MS;
+}
+
+uint32_t lift_ctrl_duty_wait_ms(lift_ctrl_t *c, uint16_t target, uint32_t now_ms)
+{
+    if (c->cfg.duty_on_ms == 0) {
+        return 0;
+    }
+    uint32_t used = lift_ctrl_duty_used_ms(c, now_ms);
+    uint32_t need = lift_ctrl_duty_need_ms(c, target);
+    if (used + need <= c->cfg.duty_on_ms) {
+        return 0;
+    }
+    uint64_t excess = (uint64_t)(used + need - c->cfg.duty_on_ms);
+    return (uint32_t)(excess * c->cfg.duty_off_ms / c->cfg.duty_on_ms);
+}
+
+void lift_ctrl_duty_restore(lift_ctrl_t *c, uint32_t used_ms, uint32_t now_ms)
+{
+    duty_update(c, now_ms);
+    if (used_ms > c->cfg.duty_on_ms * 2) used_ms = c->cfg.duty_on_ms * 2;
+    if (used_ms * 1000 > c->duty_used_us) c->duty_used_us = used_ms * 1000;
+}
+
+// ---- Moves ------------------------------------------------------------------
+
 bool lift_ctrl_go_to(lift_ctrl_t *c, uint16_t target, uint32_t now_ms)
 {
     if (!lift_ctrl_ready(c, now_ms)) {
+        c->last_refusal = LIFT_REFUSE_NOT_READY;
         return false;
     }
+    if (c->cfg.duty_on_ms > 0 && lift_ctrl_duty_wait_ms(c, target, now_ms) > 0) {
+        c->last_refusal = LIFT_REFUSE_DUTY;  // the current move (if any) carries on
+        return false;
+    }
+    c->last_refusal = LIFT_REFUSE_NONE;
     c->target = clamp_target(&c->cfg, target);
     c->pending_go = true;
     c->pending_stop = false;
@@ -95,6 +165,7 @@ static lift_send_t start_move(lift_ctrl_t *c, uint32_t now_ms)
     c->last_change_ms = now_ms;
     c->move_start_height = c->height;
     c->saw_motion = false;
+    c->box_acked = false;
     c->last_end = LIFT_END_NONE;
     return diff > 0 ? LIFT_SEND_UP : LIFT_SEND_DOWN;
 }
@@ -102,6 +173,7 @@ static lift_send_t start_move(lift_ctrl_t *c, uint32_t now_ms)
 lift_send_t lift_ctrl_tick(lift_ctrl_t *c, uint32_t now_ms)
 {
     const lift_cfg_t *k = &c->cfg;
+    duty_update(c, now_ms);
 
     switch (c->phase) {
     case LIFT_IDLE:
@@ -119,7 +191,11 @@ lift_send_t lift_ctrl_tick(lift_ctrl_t *c, uint32_t now_ms)
     case LIFT_MOVING_UP:
     case LIFT_MOVING_DOWN: {
         bool up = c->phase == LIFT_MOVING_UP;
-        if (c->pending_stop) {
+        // A Release before the box has acknowledged Up/Down is ignored, and the lift
+        // runs on until the retry. Hold normal releases until the moving flag shows
+        // (or start_timeout_ms passes). Safety releases below don't wait.
+        bool may_release = c->box_acked || c->saw_motion || elapsed(now_ms, c->move_start_ms) > k->start_timeout_ms;
+        if (c->pending_stop && may_release) {
             c->pending_stop = false;
             return begin_release(c, LIFT_END_STOPPED, now_ms);
         }
@@ -141,6 +217,9 @@ lift_send_t lift_ctrl_tick(lift_ctrl_t *c, uint32_t now_ms)
             if (off < 0) off = -off;
             bool done = is_limit(c, c->target) && off <= (int32_t)(k->tolerance + k->coast);
             return begin_release(c, done ? LIFT_END_ARRIVED : LIFT_END_STALL, now_ms);
+        }
+        if (!may_release) {
+            return LIFT_SEND_NONE;  // safety checks above still apply
         }
         if (c->pending_go) {
             // Target changed mid-move. Same direction: carry on. Reversal: stop first.

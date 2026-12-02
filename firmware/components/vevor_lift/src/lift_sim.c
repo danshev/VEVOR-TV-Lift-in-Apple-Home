@@ -24,6 +24,7 @@ void lift_sim_command(lift_sim_t *s, uint8_t op)
         if (!s->in_rst && !s->resetting) {
             if (s->dir == 0) {
                 s->delay_left_ms = s->cfg.start_delay_ms;
+                s->ack_left_ms = s->cfg.start_ack_ms;
             }
             s->dir = +1;
             s->last_dir = +1;
@@ -37,6 +38,7 @@ void lift_sim_command(lift_sim_t *s, uint8_t op)
         }
         if (s->dir == 0) {
             s->delay_left_ms = s->cfg.start_delay_ms;
+            s->ack_left_ms = s->cfg.start_ack_ms;
         }
         s->dir = -1;
         s->last_dir = -1;
@@ -46,6 +48,9 @@ void lift_sim_command(lift_sim_t *s, uint8_t op)
         if (s->ignore_releases > 0) {
             s->ignore_releases--;
             break;
+        }
+        if (s->ack_left_ms > 0) {
+            break;  // too soon after Up/Down: ours ran on until the next E3 (2026-12-01)
         }
         // A Release while already coasting restarts the slow-down, as on our unit:
         // E3 every 300 ms kept it creeping for a minute (bus test 2, 2026-12-01).
@@ -63,6 +68,7 @@ static void advance(lift_sim_t *s, uint32_t dt_ms)
     if (s->dir == 0) {
         return;
     }
+    s->ack_left_ms = dt_ms < s->ack_left_ms ? s->ack_left_ms - dt_ms : 0;
     if (s->delay_left_ms > 0) {  // the box's soft start: driving, not moving yet
         uint32_t d = dt_ms < s->delay_left_ms ? dt_ms : s->delay_left_ms;
         s->delay_left_ms -= d;
@@ -119,7 +125,7 @@ bool lift_sim_step(lift_sim_t *s, uint32_t now_ms, vevor_frame_t *out)
     uint8_t ss = 0;
     if (s->in_rst) ss = 0x80;
     if (s->resetting) ss = 0x84;
-    if (s->dir != 0) ss |= 0x04;  // a jammed box still says it's driving
+    if (s->dir != 0 && s->ack_left_ms == 0) ss |= 0x04;  // a jammed box still says it's driving
 
     // Ten height frames, then a heartbeat, as captured on our unit.
     bool heartbeat = (s->frame_no % 11) == 10;

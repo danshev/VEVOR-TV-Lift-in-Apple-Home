@@ -9,6 +9,7 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/semphr.h>
 #include <freertos/task.h>
+#include <nvs.h>
 #include <platform/PlatformManager.h>
 
 #include <cstring>
@@ -106,6 +107,9 @@ public:
         uint16_t height = lift_closed100ths_to_height(&kCfg, target.Value());
         xSemaphoreTake(s_mutex, portMAX_DELAY);
         bool ok = lift_ctrl_go_to(&s_ctrl, height, now_ms());
+        lift_refuse_t why = s_ctrl.last_refusal;
+        uint32_t used_ms = lift_ctrl_duty_used_ms(&s_ctrl, now_ms());
+        uint32_t wait_ms = lift_ctrl_duty_wait_ms(&s_ctrl, height, now_ms());
         uint8_t ss = s_ctrl.ss;
         bool have_frame = s_ctrl.have_frame;
         uint16_t now_height = s_ctrl.height;
@@ -114,8 +118,15 @@ public:
             ESP_LOGI(TAG, "Home: go to %d%% raised (height %u)", raised_pct(target.Value()), height);
             return CHIP_NO_ERROR;
         }
-        ESP_LOGW(TAG, "Home: go to %d%% refused, box not ready (%s, SS %02X)", raised_pct(target.Value()),
-                 have_frame ? "rSt or error" : "no status frames", ss);
+        if (why == LIFT_REFUSE_DUTY) {
+            ESP_LOGW(TAG, "Home: go to %d%% refused, motor resting (duty cycle): %u s of %u s used, "
+                          "try again in %u s",
+                     raised_pct(target.Value()), (unsigned)(used_ms / 1000), (unsigned)(kCfg.duty_on_ms / 1000),
+                     (unsigned)((wait_ms + 999) / 1000));
+        } else {
+            ESP_LOGW(TAG, "Home: go to %d%% refused, box not ready (%s, SS %02X)", raised_pct(target.Value()),
+                     have_frame ? "rSt or error" : "no status frames", ss);
+        }
         if (have_frame) {  // snap the target back to where the lift really is
             Attributes::TargetPositionLiftPercent100ths::Set(
                 s_endpoint, NPercent100ths(lift_height_to_closed100ths(&kCfg, now_height)));
@@ -138,6 +149,34 @@ static LiftDelegate s_delegate;
 Delegate *lift_service_delegate()
 {
     return &s_delegate;
+}
+
+// ---------------------------------------------------------------------------
+// Duty-cycle allowance in flash, so a reboot doesn't reset it. Written once per
+// move. With no clock across a reboot, rest while powered off isn't credited.
+// ---------------------------------------------------------------------------
+static const char *kNvsNs = "vevor_lift";
+static const char *kNvsDuty = "duty_ms";
+
+static uint32_t duty_load()
+{
+    nvs_handle_t h;
+    uint32_t v = 0;
+    if (nvs_open(kNvsNs, NVS_READONLY, &h) == ESP_OK) {
+        nvs_get_u32(h, kNvsDuty, &v);
+        nvs_close(h);
+    }
+    return v;
+}
+
+static void duty_save(uint32_t used_ms)
+{
+    nvs_handle_t h;
+    if (nvs_open(kNvsNs, NVS_READWRITE, &h) == ESP_OK) {
+        nvs_set_u32(h, kNvsDuty, used_ms);
+        nvs_commit(h);
+        nvs_close(h);
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -210,6 +249,14 @@ static void lift_task(void *)
             if (s.phase == LIFT_IDLE) {
                 ESP_LOGI(TAG, "move ended: %s at height %u (%d%% raised)", lift_end_name(s.last_end), s.height,
                          raised_pct(lift_height_to_closed100ths(&kCfg, s.height)));
+                if (kCfg.duty_on_ms > 0) {
+                    xSemaphoreTake(s_mutex, portMAX_DELAY);
+                    uint32_t used = lift_ctrl_duty_used_ms(&s_ctrl, now);
+                    xSemaphoreGive(s_mutex);
+                    duty_save(used);
+                    ESP_LOGI(TAG, "motor run time: %u s of %u s allowance used", (unsigned)(used / 1000),
+                             (unsigned)(kCfg.duty_on_ms / 1000));
+                }
             }
             logged_phase = s.phase;
         }
@@ -237,6 +284,12 @@ void lift_service_init(chip::EndpointId endpoint)
     lift_io_ctrl_cfg(&kCfg);
     lift_ctrl_init(&s_ctrl, &kCfg);
     lift_io_init(now_ms());
+    if (kCfg.duty_on_ms > 0) {
+        uint32_t used = duty_load();
+        lift_ctrl_duty_restore(&s_ctrl, used, now_ms());
+        ESP_LOGI(TAG, "duty cycle: %u s on per %u s rest; %u s used at boot", (unsigned)(kCfg.duty_on_ms / 1000),
+                 (unsigned)(kCfg.duty_off_ms / 1000), (unsigned)(used / 1000));
+    }
     if (lift_io_simulated()) {
         ESP_LOGW(TAG, "SIMULATED lift: no UART, nothing is transmitted to a real box");
     } else {

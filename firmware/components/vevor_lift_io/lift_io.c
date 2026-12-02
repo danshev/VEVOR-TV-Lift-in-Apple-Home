@@ -20,6 +20,10 @@ void lift_io_ctrl_cfg(lift_cfg_t *out)
         .max_move_ms = 65000,      // full stroke down is ~50.5 s on our unit
         .release_retry_ms = 1500,  // the box takes ~0.6 s to stop; a faster E3 keeps it creeping
         .settle_ms = 250,
+        .duty_on_ms = (uint32_t)CONFIG_VEVOR_LIFT_DUTY_ON_S * 1000,
+        .duty_off_ms = (uint32_t)CONFIG_VEVOR_LIFT_DUTY_OFF_S * 1000,
+        .speed_up_cps = 114,   // measured average over a full stroke (RESEARCH §4c)
+        .speed_down_cps = 88,
     };
 }
 
@@ -49,6 +53,7 @@ void lift_io_init(uint32_t now_ms)
         .start_in_rst = false,
 #endif
         .start_delay_ms = CONFIG_VEVOR_LIFT_SIM_START_DELAY_MS,
+        .start_ack_ms = 90,  // ours shows moving ~90 ms after E1/E2 and ignores an earlier E3
     };
     lift_sim_init(&s_sim, &cfg, now_ms);
 }

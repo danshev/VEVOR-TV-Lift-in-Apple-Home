@@ -10,10 +10,17 @@
 //   - Refuse to start unless status frames are fresh and the box reports a
 //     normal state (no rSt, no error).
 //   - Every move ends with Release. Release is re-sent until the box reports
-//     that it has stopped.
+//     that it has stopped. A normal Release (arrived, stop, reversal) waits until
+//     the box has reported moving: one sent 20 ms after Down was ignored.
 //   - Stop (send Release) if status frames stop arriving, if the lift doesn't
 //     start moving, if it stalls, if the box raises a flag, or if a move runs
 //     too long.
+//   - Duty cycle: the motor isn't rated for continuous running (VEVOR: "cannot
+//     work all the time without stopping"; comparable lifts: 10 %, 2 min on and
+//     18 min off). Motor time fills an allowance of duty_on_ms that drains at
+//     duty_on_ms per duty_off_ms of rest. A move, or a new target mid-move, is
+//     refused if its estimated run time doesn't fit. A move already running is
+//     never cut short by this.
 //
 // Plain C with no ESP-IDF calls. The caller owns timing and the UART: feed it
 // frames and ticks, and send whatever lift_ctrl_tick() returns.
@@ -33,7 +40,18 @@ typedef struct {
     uint32_t max_move_ms;        // hard cap on any single move
     uint32_t release_retry_ms;   // re-send Release at this interval until stopped
     uint32_t settle_ms;          // height stable this long after Release -> stopped
+    uint32_t duty_on_ms;         // run-time allowance (0 = no duty-cycle limit)
+    uint32_t duty_off_ms;        // rest that fully refills it
+    uint16_t speed_up_cps;       // counts/s going up, for run-time estimates
+    uint16_t speed_down_cps;     // counts/s going down
 } lift_cfg_t;
+
+// Why the last lift_ctrl_go_to() was refused.
+typedef enum {
+    LIFT_REFUSE_NONE,
+    LIFT_REFUSE_NOT_READY,  // no fresh frames, or the box reports rSt/error
+    LIFT_REFUSE_DUTY,       // the motor needs to rest (duty cycle)
+} lift_refuse_t;
 
 typedef enum {
     LIFT_IDLE,
@@ -80,9 +98,16 @@ typedef struct {
     uint32_t last_release_ms;
     uint16_t move_start_height;
     bool saw_motion;
+    bool box_acked;     // the box has reported its moving flag for this move
     bool pending_go;    // a target is waiting to be started
     bool pending_stop;  // a stop request is waiting to be applied
     lift_end_t stopping_reason;
+
+    // Duty cycle.
+    uint32_t duty_used_us;  // motor time not yet rested off
+    uint32_t duty_last_ms;  // when duty_used_us was last brought up to date
+    bool duty_started;
+    lift_refuse_t last_refusal;
 } lift_ctrl_t;
 
 void lift_ctrl_init(lift_ctrl_t *c, const lift_cfg_t *cfg);
@@ -94,9 +119,20 @@ void lift_ctrl_on_frame(lift_ctrl_t *c, bool height_valid, uint16_t height, uint
 bool lift_ctrl_ready(const lift_ctrl_t *c, uint32_t now_ms);
 
 // Request a move. The target is clamped to [bottom, top]. Returns false (and
-// does nothing) if the box isn't ready. While moving, the target can be changed;
-// a reversal stops first and then starts the other way.
+// does nothing) if the box isn't ready or the motor must rest; last_refusal says
+// which. While moving, the target can be changed; a reversal stops first and
+// then starts the other way.
 bool lift_ctrl_go_to(lift_ctrl_t *c, uint16_t target, uint32_t now_ms);
+
+// Duty cycle. used = motor time still counted against the allowance. need = the
+// estimated run time from the current height to target. wait = how long until a
+// move to target would be allowed (0 = now).
+uint32_t lift_ctrl_duty_used_ms(lift_ctrl_t *c, uint32_t now_ms);
+uint32_t lift_ctrl_duty_need_ms(const lift_ctrl_t *c, uint16_t target);
+uint32_t lift_ctrl_duty_wait_ms(lift_ctrl_t *c, uint16_t target, uint32_t now_ms);
+// Restore after a reboot (e.g. from flash). With no clock across the reboot, assume
+// no rest happened while it was off.
+void lift_ctrl_duty_restore(lift_ctrl_t *c, uint32_t used_ms, uint32_t now_ms);
 
 // Request a stop. Safe to call at any time.
 void lift_ctrl_stop(lift_ctrl_t *c);

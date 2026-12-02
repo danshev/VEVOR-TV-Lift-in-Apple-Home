@@ -28,6 +28,7 @@ static const lift_cfg_t CFG = {
 static const lift_sim_cfg_t SIM = {
     .bottom = 3212, .top = 7613, .start_height = 3212, .speed_cps = 114, .speed_down_cps = 88,
     .coast = 55, .frame_period_ms = 75, .start_in_rst = false, .start_delay_ms = 400,
+    .start_ack_ms = 90,  // ours shows moving ~90 ms after E1/E2 and ignores an earlier E3
 };
 
 typedef struct {
@@ -283,6 +284,93 @@ static void t_single_release(void)
     CHECK(absdiff(lift_sim_height(&r.s), 6000) <= CFG.tolerance, "height %u", lift_sim_height(&r.s));
 }
 
+static void t_tiny_move(void)
+{
+    printf("tiny move (target within coast): Release waits for the box's moving flag\n");
+    rig_t r;
+    rig_init(&r, &SIM);
+    run(&r, 300);
+    lift_ctrl_go_to(&r.c, 6000, r.t);
+    run_until_idle(&r, 60000);
+    uint16_t h0 = lift_sim_height(&r.s);
+    int rel0 = r.sent[LIFT_SEND_RELEASE];
+    uint32_t t0 = r.t;
+    CHECK(lift_ctrl_go_to(&r.c, h0 - 40, r.t), "refused");
+    run_until_idle(&r, 10000);
+    uint16_t h = lift_sim_height(&r.s);
+    CHECK(r.sent[LIFT_SEND_RELEASE] - rel0 == 1, "release sent %d times", r.sent[LIFT_SEND_RELEASE] - rel0);
+    CHECK(r.t - t0 < 2500, "took %u ms", r.t - t0);
+    CHECK(h0 - h < 120, "moved %d counts for a 40-count request", h0 - h);
+    printf("    asked for -40, moved %d counts in %u ms\n", h0 - h, r.t - t0);
+}
+
+// Duty cycle as in the firmware: 120 s of motor time, refilled over 18 min of rest.
+static void rig_init_duty(rig_t *r)
+{
+    lift_cfg_t cfg = CFG;
+    cfg.duty_on_ms = 120000;
+    cfg.duty_off_ms = 1080000;
+    cfg.speed_up_cps = 114;
+    cfg.speed_down_cps = 88;
+    rig_init(r, &SIM);
+    lift_ctrl_init(&r->c, &cfg);
+}
+
+static void t_duty_cycle(void)
+{
+    printf("duty cycle: 120 s on per 18 min; refuse what won't fit, never cut a move short\n");
+    rig_t r;
+    rig_init_duty(&r);
+    run(&r, 300);
+    CHECK(lift_ctrl_go_to(&r.c, CFG.top, r.t), "first raise refused");
+    run_until_idle(&r, 90000);
+    CHECK(lift_ctrl_go_to(&r.c, CFG.bottom, r.t), "first lower refused");
+    run_until_idle(&r, 90000);
+    uint32_t used = lift_ctrl_duty_used_ms(&r.c, r.t);
+    CHECK(used > 85000 && used < 100000, "used %u ms after a full raise and lower", used);
+
+    // Another full raise (~40 s) doesn't fit in what's left (~28 s).
+    CHECK(!lift_ctrl_go_to(&r.c, CFG.top, r.t), "second full raise allowed at %u ms used", used);
+    CHECK(r.c.last_refusal == LIFT_REFUSE_DUTY, "refusal %d", r.c.last_refusal);
+    uint32_t wait = lift_ctrl_duty_wait_ms(&r.c, CFG.top, r.t);
+    CHECK(wait > 60000 && wait < 300000, "wait %u ms", wait);
+    run(&r, 1000);
+    CHECK(r.sent[LIFT_SEND_UP] == 1, "an Up was sent after the refusal");
+
+    // A short move still fits.
+    CHECK(lift_ctrl_go_to(&r.c, CFG.bottom + 400, r.t), "short move refused");
+    run_until_idle(&r, 30000);
+    CHECK(absdiff(lift_sim_height(&r.s), CFG.bottom + 400) <= CFG.tolerance, "height %u", lift_sim_height(&r.s));
+
+    // Mid-move: a new target that doesn't fit is refused, and the current move carries on.
+    run(&r, 100000);  // rest 100 s: refills ~11 s, so ~86 s still used
+    uint16_t mid = CFG.bottom + 1200;
+    CHECK(lift_ctrl_go_to(&r.c, mid, r.t), "move to %u refused", mid);
+    run(&r, 2000);
+    CHECK(r.c.phase == LIFT_MOVING_UP, "not moving");
+    CHECK(!lift_ctrl_go_to(&r.c, CFG.top, r.t), "retarget to the top allowed");
+    run_until_idle(&r, 30000);
+    CHECK(r.c.last_end == LIFT_END_ARRIVED, "end=%s", lift_end_name(r.c.last_end));
+    CHECK(absdiff(lift_sim_height(&r.s), mid) <= CFG.tolerance, "height %u, wanted %u", lift_sim_height(&r.s), mid);
+
+    // After the full rest, the full raise is allowed again.
+    run(&r, 1080000);
+    CHECK(lift_ctrl_duty_used_ms(&r.c, r.t) == 0, "not fully rested: %u", lift_ctrl_duty_used_ms(&r.c, r.t));
+    CHECK(lift_ctrl_go_to(&r.c, CFG.top, r.t), "full raise refused after 18 min rest");
+    printf("    after a full raise and lower: %u ms used; a second raise must wait %.1f min\n", used, wait / 60000.0);
+}
+
+static void t_duty_restore(void)
+{
+    printf("duty cycle after a reboot: restored allowance is honoured\n");
+    rig_t r;
+    rig_init_duty(&r);
+    run(&r, 300);
+    lift_ctrl_duty_restore(&r.c, 110000, r.t);
+    CHECK(!lift_ctrl_go_to(&r.c, CFG.top, r.t), "full raise allowed with 110 s used");
+    CHECK(lift_ctrl_go_to(&r.c, CFG.bottom + 300, r.t), "4 s move refused with 110 s used");
+}
+
 static void t_already_there(void)
 {
     printf("target within tolerance -> nothing sent\n");
@@ -328,6 +416,9 @@ int main(void)
     t_jammed();
     t_release_retry();
     t_single_release();
+    t_tiny_move();
+    t_duty_cycle();
+    t_duty_restore();
     t_already_there();
     t_percent_mapping();
     printf("\n%d checks, %d failures\n", checks, failures);

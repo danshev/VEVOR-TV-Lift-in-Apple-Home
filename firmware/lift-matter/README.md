@@ -135,4 +135,7 @@ router and its firmware.
       logs it; reset with the handset (hold ▼). No automatic reset drive is built.
 - [x] Capture 15 (dead-man): the box keeps moving with no handset at all, so it
       latches E1/E2 and the firmware must always send E3 (it does, with retries).
+- [x] Motor duty cycle: 120 s of run time per 18 min (10 %), kept across reboots. A move
+      that won't fit is refused, and Home's slider snaps back. Settings: menuconfig →
+      *VEVOR lift I/O* → *Motor duty cycle*. See RESEARCH §4d.
 - [ ] Before release: real device credentials, and trim console logging.

@@ -38,6 +38,24 @@ menu "VEVOR lift I/O"
                 0.6-0.7 s after the Release. Short taps coast less.
     endmenu
 
+    menu "Motor duty cycle"
+        config VEVOR_LIFT_DUTY_ON_S
+            int "Run-time allowance, seconds (0 = no limit)"
+            range 0 600
+            default 120
+            help
+                The motor isn't rated for continuous running. VEVOR's manual says
+                the actuator "cannot work all the time without stopping". Comparable
+                TV lifts specify a 10 % duty cycle: 2 min on, then 18 min off. Motor
+                time fills this allowance, and a move that wouldn't fit is refused
+                until enough rest has passed. A full raise plus a full lower is about
+                90 s. A move already running is never cut short.
+        config VEVOR_LIFT_DUTY_OFF_S
+            int "Rest that fully refills it, seconds"
+            range 60 7200
+            default 1080
+    endmenu
+
     menu "Simulator"
         depends on VEVOR_LIFT_SIMULATED
 

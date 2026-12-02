@@ -526,6 +526,29 @@ Findings:
 - No rSt recovery is built. The firmware refuses moves in rSt, and resetting needs the
   handset (hold ▼). This hasn't been seen on the healthy unit.
 
+**Duty cycle (motor protection).** Log: `captures/bus-test/10_duty_cycle.log`.
+- VEVOR's TV-lift manual (model DT680-A) warns that actuators "cannot work all the time
+  without stopping" but gives no figure. Comparable lifts (Progressive Automations TY-05)
+  specify **10 %: 2 min on, 18 min off**. No thermal cutoff in the box has been seen.
+- `lift_ctrl` now counts motor time against a **120 s allowance**, which refills over
+  18 min of rest (menuconfig → *Motor duty cycle*).
+  - A move, or a new target mid-move, is refused if its estimated run time won't fit.
+    Estimates use 114/88 counts/s plus 1.5 s.
+  - A running move is never cut short.
+  - The allowance is saved to flash after each move, with no credit for time powered off.
+- On the lift: 100 %, 0 %, 100 % used 114 s. The next 0 % was refused: "115 s of 120 s
+  used, try again in 422 s". Home's slider snapped back. After a reboot the allowance
+  came back at 117 s.
+
+**A Release sent too soon after Up/Down is ignored.**
+- A 99 % nudge from 100 % made the controller send `E2`, then `E3` 20 ms later, because
+  the target was within the coast distance.
+- The box ignored that `E3` and ran on until the retry 1.5 s later, ending 62 counts low.
+- `lift_ctrl` now holds normal releases (arrived, stop, reversal) until the box reports
+  its moving flag, about 90 ms after `E1`/`E2`. Safety releases are not delayed.
+- The simulator models this (`start_ack_ms`). In `ctrl_test`, a 40-count request now
+  moves 54 counts with one `E3`, against 152 counts and two `E3` without the fix.
+
 ## 5. Prior implementations
 
 | Who | Approach | Status |

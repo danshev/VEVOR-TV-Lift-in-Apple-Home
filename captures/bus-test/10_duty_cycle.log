@@ -1,0 +1,43 @@
+# lift-matter console, filtered to the lift lines (Matter/Thread traffic removed: it holds network addresses)
+# Duty-cycle check: 100 %, 0 %, 100 %, then 0 % (refused). Also shows the early-Release bug on the 99 % nudge, fixed afterwards.
+I (48668) chip[ZCL]: OperationalStatus raw=0x05 global=1 lift=1 tilt=0
+I (48668) lift: Home: go to 55% raised (height 5633)
+I (48688) lift: send UP (E1) at height 5413
+I (48688) lift: idle -> moving up (height 5413, target 5633)
+I (49768) lift: Home: go to 100% raised (height 7613)
+I (69208) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (70368) lift: send RELEASE (E3) at height 7613
+I (70368) lift: moving up -> stopping (height 7613, target 7613)
+I (70628) lift: stopping -> idle (height 7613, target 7613)
+I (70628) lift: move ended: arrived at height 7613 (100% raised)
+I (70628) lift: motor run time: 21 s of 120 s allowance used
+I (70678) chip[ZCL]: OperationalStatus raw=0x0A global=2 lift=2 tilt=0
+I (70678) lift: Home: go to 96% raised (height 7437)
+I (70688) lift: send DOWN (E2) at height 7613
+I (70688) lift: idle -> moving down (height 7613, target 7437)
+I (71738) lift: Home: go to 0% raised (height 3212)
+I (121788) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (122848) lift: send RELEASE (E3) at height 3212
+I (122848) lift: moving down -> stopping (height 3212, target 3212)
+I (123108) lift: stopping -> idle (height 3212, target 3212)
+I (123108) lift: move ended: arrived at height 3212 (0% raised)
+I (123118) lift: motor run time: 74 s of 120 s allowance used
+I (123208) chip[ZCL]: OperationalStatus raw=0x05 global=1 lift=1 tilt=0
+I (123208) lift: Home: go to 4% raised (height 3388)
+I (123228) lift: send UP (E1) at height 3212
+I (123228) lift: idle -> moving up (height 3212, target 3388)
+I (124228) lift: Home: go to 100% raised (height 7613)
+I (162128) chip[ZCL]: OperationalStatus raw=0x00 global=0 lift=0 tilt=0
+I (163308) lift: send RELEASE (E3) at height 7613
+I (163308) lift: moving up -> stopping (height 7613, target 7613)
+I (163568) lift: stopping -> idle (height 7613, target 7613)
+I (163568) lift: move ended: arrived at height 7613 (100% raised)
+I (163578) lift: motor run time: 114 s of 120 s allowance used
+I (164188) chip[ZCL]: OperationalStatus raw=0x0A global=2 lift=2 tilt=0
+I (164188) lift: Home: go to 99% raised (height 7569)
+I (164208) lift: send DOWN (E2) at height 7613
+I (164208) lift: idle -> moving down (height 7613, target 7569)
+I (164228) lift: send RELEASE (E3) at height 7613
+I (164228) lift: moving down -> stopping (height 7613, target 7569)
+W (165258) lift: Home: go to 0% refused, motor resting (duty cycle): 115 s of 120 s used, try again in 422 s
+I (165728) lift: send RELEASE (E3) at height 7558
