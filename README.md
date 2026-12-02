@@ -34,12 +34,26 @@ Anyway*).
 
 | Part | Notes |
 |---|---|
-| VEVOR motorized TV lift with an RJ45 wired handset | Ours: 73.0–173.0 cm, 100 cm stroke |
-| Seeed Studio XIAO ESP32C6 | Matter over Thread |
-| 4-channel BSS138 level shifter | The lift's bus is 5 V; the ESP32 is 3.3 V |
-| RJ45 screw-terminal breakout (or a cut RJ45 cable) | To reach the handset port's pins |
+| [VEVOR motorized TV lift](https://www.vevor.com/motorized-tv-mount-c_10898/tv-lift-motor-for-37-65-tvs-height-adjustable-w-remote-controller-p_010605189446) (39.4" stroke, 32–70" TVs) | The one we used: 73.0–173.0 cm (28.74–68.11"), with an RJ45 wired handset |
+| [Seeed Studio XIAO ESP32C6](https://www.amazon.com/ESP32C6-Supports-Bluetooth-802-15-4-Microsoft/dp/B0D2NKVB34/) | Matter over Thread |
+| [4-channel BSS138 level shifter](https://www.amazon.com/dp/B0DLG9J81H) | The lift's bus is 5 V; the ESP32 is 3.3 V |
+| [RJ45 screw-terminal breakout](https://www.amazon.com/dp/B07WKKVZRF) (or a cut RJ45 cable) | To reach the handset port's pins |
 | Apple TV 4K or HomePod (mini) | Home hub and Thread border router |
 | 5 V USB power for the XIAO | A phone charger or powered hub |
+
+> [!NOTE]
+> **Other VEVOR lifts.** This was built and tested on the lift linked above. It should
+> work with any VEVOR lift that uses the **same control box**, whatever its stroke or
+> size, but only this one has been tested. (yepher's independent unit reported the same
+> 3212–7613 height range, so the box is common.) Signs you have the same box:
+> - a wired handset on an **RJ45** plug, with keys **M 1 2 3 4 ▲ ▼** and a height display
+> - the [listen-only firmware](firmware/listen-only/) shows `55 AA` status frames every
+>   ~75 ms on pin 4
+>
+> On a different model, the top and bottom heights will likely differ. Read them with
+> the listen-only firmware at each end stop, and set them under menuconfig →
+> *VEVOR lift I/O* → *Calibration* before using Apple Home. If yours works (or doesn't),
+> please open an issue with the model, so others know.
 
 **Wiring** ([diagram](notes/img/esp-wiring.svg)):
 
