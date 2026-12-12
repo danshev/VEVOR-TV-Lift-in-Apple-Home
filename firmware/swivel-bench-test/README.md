@@ -28,10 +28,10 @@ on its own instead (see "Safety" below).
 | DRV8874 **PH/IN2** | XIAO **D4** | direction |
 | DRV8874 **CS** | XIAO **D0** | current sense, about 1.1 V per amp |
 | DRV8874 **PMODE** | **GND** | Required. If PMODE floats the chip starts in half-bridge mode and won't drive the motor properly |
-| DRV8874 logic **GND** | XIAO **GND** | |
+| DRV8874 **GND** (either pin; both are joined on the board) | XIAO **GND** | |
 | DRV8874 VREF, IMODE, FAULT, VM | nothing | VREF is pulled up to SLEEP on the board. That sets a current limit of about 2.9 A at 3.3 V logic |
 | 12 V supply **+** | DRV8874 **VIN** | not VM. VIN has reverse-polarity protection |
-| 12 V supply **−** | DRV8874 **GND** (power side) | this also gives the XIAO and the supply a common ground |
+| 12 V supply **−** | DRV8874 **GND** (top-left, next to VIN) | this also gives the XIAO and the supply a common ground |
 | Motor **red** lead | DRV8874 **OUT1** | 3.5 mm bullets |
 | Motor **black** lead | DRV8874 **OUT2** | if it turns the "wrong" way, that's fine for now; the firmware has `set flip 1` |
 | Encoder **GND** | XIAO **GND** | |
