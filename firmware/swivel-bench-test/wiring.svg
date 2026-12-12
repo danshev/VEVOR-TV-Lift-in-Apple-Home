@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1140" viewBox="0 0 1700 1140"><rect x="0" y="0" width="1700" height="1140" rx="0" fill="#fafaf7" stroke="none" stroke-width="0" />
+<text x="40" y="52" font-family="Inter" font-size="30" font-weight="700" fill="#222" text-anchor="start">Swivel motor: bench test wiring</text>
+<text x="40" y="80" font-family="Inter" font-size="14" font-weight="400" fill="#555" text-anchor="start">XIAO ESP32-C6 + Pololu DRV8874 + goBILDA Yellow Jacket (50.9:1) with encoder. Pins follow firmware-plan.md §6. No limit switches or diodes for this test; the firmware stops the motor itself.</text>
+<rect x="420" y="300" width="220" height="420" rx="22" fill="#1d1d1f" stroke="none" stroke-width="0" />
+<text x="530.0" y="282" font-family="Inter" font-size="17" font-weight="700" fill="#222" text-anchor="middle">Seeed XIAO ESP32-C6</text>
+<rect x="490" y="370" width="80" height="250" rx="6" fill="#d9d9d9" stroke="none" stroke-width="0" />
+<text x="530.0" y="480" font-family="Inter" font-size="11" font-weight="400" fill="#444" text-anchor="middle">top side up,</text>
+<text x="530.0" y="496" font-family="Inter" font-size="11" font-weight="400" fill="#444" text-anchor="middle">USB-C down</text>
+<rect x="485.0" y="700" width="90" height="50" rx="8" fill="#bdbdbd" stroke="#888" stroke-width="1.5" />
+<circle cx="442" cy="340" r="9" fill="#c9a227"/><circle cx="442" cy="340" r="4" fill="#333"/>
+<text x="460" y="344" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="start">D7</text>
+<circle cx="442" cy="398" r="9" fill="#c9a227"/><circle cx="442" cy="398" r="4" fill="#333"/>
+<text x="460" y="402" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="start">D8</text>
+<circle cx="442" cy="456" r="9" fill="#c9a227"/><circle cx="442" cy="456" r="4" fill="#333"/>
+<text x="460" y="460" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="start">D9</text>
+<circle cx="442" cy="514" r="9" fill="#c9a227"/><circle cx="442" cy="514" r="4" fill="#333"/>
+<text x="460" y="518" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="start">D10</text>
+<circle cx="442" cy="572" r="9" fill="#c9a227"/><circle cx="442" cy="572" r="4" fill="#333"/>
+<rect x="456" y="561" width="40" height="22" rx="4" fill="#d9a400" stroke="none" stroke-width="0" />
+<text x="476" y="576" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#222" text-anchor="middle">3V3</text>
+<circle cx="442" cy="630" r="9" fill="#c9a227"/><circle cx="442" cy="630" r="4" fill="#333"/>
+<rect x="456" y="619" width="40" height="22" rx="4" fill="#fff" stroke="#666" stroke-width="1" />
+<text x="476" y="634" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#222" text-anchor="middle">GND</text>
+<circle cx="442" cy="688" r="9" fill="#c9a227"/><circle cx="442" cy="688" r="4" fill="#333"/>
+<text x="460" y="692" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="start">5V</text>
+<circle cx="618" cy="340" r="9" fill="#c9a227"/><circle cx="618" cy="340" r="4" fill="#333"/>
+<text x="600" y="344" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="end">D6</text>
+<circle cx="618" cy="398" r="9" fill="#c9a227"/><circle cx="618" cy="398" r="4" fill="#333"/>
+<text x="600" y="402" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="end">D5</text>
+<circle cx="618" cy="456" r="9" fill="#c9a227"/><circle cx="618" cy="456" r="4" fill="#333"/>
+<text x="600" y="460" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="end">D4</text>
+<circle cx="618" cy="514" r="9" fill="#c9a227"/><circle cx="618" cy="514" r="4" fill="#333"/>
+<text x="600" y="518" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="end">D3</text>
+<circle cx="618" cy="572" r="9" fill="#c9a227"/><circle cx="618" cy="572" r="4" fill="#333"/>
+<text x="600" y="576" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="end">D2</text>
+<circle cx="618" cy="630" r="9" fill="#c9a227"/><circle cx="618" cy="630" r="4" fill="#333"/>
+<text x="600" y="634" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="end">D1</text>
+<circle cx="618" cy="688" r="9" fill="#c9a227"/><circle cx="618" cy="688" r="4" fill="#333"/>
+<text x="600" y="692" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#ddd" text-anchor="end">D0</text>
+<text x="420" y="344" font-family="Inter" font-size="11" font-weight="400" fill="#999" text-anchor="end">reserved: lift</text>
+<text x="420" y="402" font-family="Inter" font-size="11" font-weight="400" fill="#999" text-anchor="end">reserved: lift</text>
+<text x="420" y="460" font-family="Inter" font-size="11" font-weight="400" fill="#999" text-anchor="end">reserved: lift</text>
+<text x="420" y="518" font-family="Inter" font-size="11" font-weight="400" fill="#999" text-anchor="end">reserved: lift</text>
+<text x="486" y="692" font-family="Inter" font-size="10" font-weight="400" fill="#888" text-anchor="start">(empty)</text>
+<text x="600" y="358" font-family="Inter" font-size="10" font-weight="400" fill="#888" text-anchor="end">(unused)</text>
+<text x="530.0" y="775" font-family="Inter" font-size="13" font-weight="600" fill="#333" text-anchor="middle">USB-C to the Mac</text>
+<text x="530.0" y="792" font-family="Inter" font-size="11" font-weight="400" fill="#777" text-anchor="middle">power + flashing + console</text>
+<rect x="880" y="230" width="180" height="530" rx="10" fill="#2456a6" stroke="none" stroke-width="0" />
+<text x="970.0" y="196" font-family="Inter" font-size="17" font-weight="700" fill="#2456a6" text-anchor="middle">Pololu DRV8874 carrier (#4035)</text>
+<text x="970.0" y="214" font-family="Inter" font-size="11" font-weight="400" fill="#555" text-anchor="middle">match pins by the silkscreen letters</text>
+<rect x="940.0" y="465.0" width="60" height="60" rx="4" fill="#1d1d1f" stroke="none" stroke-width="0" />
+<text x="970.0" y="499.0" font-family="Inter" font-size="12" font-weight="700" fill="#ddd" text-anchor="middle">DRV</text>
+<circle cx="900" cy="275" r="9" fill="#c9a227"/><circle cx="900" cy="275" r="4" fill="#333"/>
+<text x="916" y="279" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="start">EN/IN1</text>
+<circle cx="900" cy="337" r="9" fill="#c9a227"/><circle cx="900" cy="337" r="4" fill="#333"/>
+<text x="916" y="341" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="start">PH/IN2</text>
+<circle cx="900" cy="399" r="9" fill="#c9a227"/><circle cx="900" cy="399" r="4" fill="#333"/>
+<text x="916" y="403" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="start">PMODE</text>
+<circle cx="900" cy="461" r="9" fill="#c9a227"/><circle cx="900" cy="461" r="4" fill="#333"/>
+<text x="916" y="465" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="start">SLEEP</text>
+<circle cx="900" cy="523" r="9" fill="#c9a227"/><circle cx="900" cy="523" r="4" fill="#333"/>
+<text x="916" y="527" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="start">VREF</text>
+<circle cx="900" cy="585" r="9" fill="#c9a227"/><circle cx="900" cy="585" r="4" fill="#333"/>
+<text x="916" y="589" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="start">IMODE</text>
+<circle cx="900" cy="647" r="9" fill="#c9a227"/><circle cx="900" cy="647" r="4" fill="#333"/>
+<text x="916" y="651" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="start">FAULT</text>
+<circle cx="900" cy="709" r="9" fill="#c9a227"/><circle cx="900" cy="709" r="4" fill="#333"/>
+<text x="916" y="713" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="start">CS</text>
+<text x="880" y="527" font-family="Inter" font-size="11" font-weight="400" fill="#999" text-anchor="end">no connection</text>
+<text x="880" y="589" font-family="Inter" font-size="11" font-weight="400" fill="#999" text-anchor="end">no connection</text>
+<text x="880" y="651" font-family="Inter" font-size="11" font-weight="400" fill="#999" text-anchor="end">no connection</text>
+<circle cx="1040" cy="290" r="9" fill="#c9a227"/><circle cx="1040" cy="290" r="4" fill="#333"/>
+<text x="1024" y="294" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="end">VIN</text>
+<circle cx="1040" cy="370" r="9" fill="#c9a227"/><circle cx="1040" cy="370" r="4" fill="#333"/>
+<text x="1024" y="374" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="end">GND</text>
+<circle cx="1040" cy="450" r="9" fill="#c9a227"/><circle cx="1040" cy="450" r="4" fill="#333"/>
+<text x="1024" y="454" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="end">VM</text>
+<circle cx="1040" cy="610" r="9" fill="#c9a227"/><circle cx="1040" cy="610" r="4" fill="#333"/>
+<text x="1024" y="614" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="end">OUT1</text>
+<circle cx="1040" cy="690" r="9" fill="#c9a227"/><circle cx="1040" cy="690" r="4" fill="#333"/>
+<text x="1024" y="694" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#fff" text-anchor="end">OUT2</text>
+<text x="1024" y="470" font-family="Inter" font-size="10" font-weight="400" fill="#cfd8ee" text-anchor="end">(leave open)</text>
+<rect x="1360" y="150" width="200" height="96" rx="12" fill="#2b2b2b" stroke="none" stroke-width="0" />
+<text x="1460" y="190" font-family="Inter" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">12 V 5 A supply</text>
+<text x="1460" y="212" font-family="Inter" font-size="12" font-weight="400" fill="#bbb" text-anchor="middle">wall brick (or bench supply)</text>
+<text x="1460" y="230" font-family="Inter" font-size="12" font-weight="700" fill="#f3b0aa" text-anchor="middle">start with it OFF</text>
+<text x="1352" y="174" font-family="Inter" font-size="14" font-weight="700" fill="#d63a2f" text-anchor="end">+</text>
+<text x="1352" y="240" font-family="Inter" font-size="16" font-weight="700" fill="#1d1d1f" text-anchor="end">−</text>
+<line x1="300" y1="900" x2="1300" y2="900" stroke="#1d1d1f" stroke-width="10" stroke-linecap="round"/>
+<text x="300" y="928" font-family="Inter" font-size="12" font-weight="600" fill="#333" text-anchor="start">GND bus: a breadboard − rail, a Wago, or one twisted joint. Everything black lands here.</text>
+<rect x="1290" y="560" width="110" height="110" rx="10" fill="#f2c200" stroke="none" stroke-width="0" />
+<rect x="1400" y="568" width="150" height="94" rx="14" fill="#2a2a2a" stroke="none" stroke-width="0" />
+<rect x="1230" y="590" width="60" height="50" rx="6" fill="#9a9a9a" stroke="none" stroke-width="0" />
+<text x="1260" y="620" font-family="Inter" font-size="10" font-weight="600" fill="#222" text-anchor="middle">gearbox</text>
+<text x="1420" y="520" font-family="Inter" font-size="15" font-weight="700" fill="#222" text-anchor="middle">goBILDA Yellow Jacket 5203</text>
+<text x="1420" y="538" font-family="Inter" font-size="11" font-weight="400" fill="#555" text-anchor="middle">50.9:1, 12 V, on the 28:1 worm gearbox</text>
+<text x="1475" y="610" font-family="Inter" font-size="12" font-weight="700" fill="#ddd" text-anchor="middle">motor</text>
+<rect x="1490" y="662" width="56" height="26" rx="3" fill="#eee" stroke="#999" stroke-width="1" />
+<text x="1518" y="679" font-family="Inter" font-size="9" font-weight="600" fill="#444" text-anchor="middle">JST XH</text>
+<path d="M618,514 L700,514 L700,275 L900,275" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M618,514 L700,514 L700,275 L900,275" stroke="#2f6fd6" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="764.9" y="265.0" width="110.2" height="20" rx="4" fill="#fff" stroke="#2f6fd6" stroke-width="1.5" />
+<text x="820.0" y="279.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#2f6fd6" text-anchor="middle">D3 → EN (PWM)</text>
+<path d="M618,456 L730,456 L730,337 L900,337" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M618,456 L730,456 L730,337 L900,337" stroke="#1f9d55" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="799.1" y="327.0" width="65.80000000000001" height="20" rx="4" fill="#fff" stroke="#1f9d55" stroke-width="1.5" />
+<text x="832.0" y="341.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#1f9d55" text-anchor="middle">D4 → PH</text>
+<path d="M618,398 L760,398 L760,461 L900,461" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M618,398 L760,398 L760,461 L900,461" stroke="#8a4fd0" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="793.0" y="451.0" width="88.0" height="20" rx="4" fill="#fff" stroke="#8a4fd0" stroke-width="1.5" />
+<text x="837.0" y="465.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#8a4fd0" text-anchor="middle">D5 → SLEEP</text>
+<path d="M618,688 L840,688 L840,709 L900,709" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M618,688 L840,688 L840,709 L900,709" stroke="#e07b16" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="685.0" y="678.0" width="65.80000000000001" height="20" rx="4" fill="#fff" stroke="#e07b16" stroke-width="1.5" />
+<text x="717.9" y="692.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#e07b16" text-anchor="middle">D0 ← CS</text>
+<path d="M900,399 L845,399 L845,429" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900,399 L845,399 L845,429" stroke="#1d1d1f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="832.0" y1="429" x2="858.0" y2="429" stroke="#1d1d1f" stroke-width="3"/>
+<line x1="837.0" y1="435" x2="853.0" y2="435" stroke="#1d1d1f" stroke-width="3"/>
+<line x1="842.0" y1="441" x2="848.0" y2="441" stroke="#1d1d1f" stroke-width="3"/>
+<text x="828" y="403" font-family="Inter" font-size="11" font-weight="700" fill="#1d1d1f" text-anchor="end">to GND bus</text>
+<path d="M442,630 L370,630 L370,900" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M442,630 L370,630 L370,900" stroke="#1d1d1f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="351.9" y="755.0" width="36.2" height="20" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" />
+<text x="370.0" y="769.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#1d1d1f" text-anchor="middle">GND</text>
+<path d="M1496,688 L1496,800 L1230,800 L1230,900" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1496,688 L1496,800 L1230,800 L1230,900" stroke="#1d1d1f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1330.1" y="790.0" width="65.80000000000001" height="20" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" />
+<text x="1363.0" y="804.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#1d1d1f" text-anchor="middle">enc GND</text>
+<path d="M1510,688 L1510,825 L340,825 L340,572 L442,572" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1510,688 L1510,825 L340,825 L340,572 L442,572" stroke="#d9a400" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1220.9" y="815.0" width="110.2" height="20" rx="4" fill="#fff" stroke="#d9a400" stroke-width="1.5" />
+<text x="1276.0" y="829.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#d9a400" text-anchor="middle">enc VCC → 3V3</text>
+<path d="M1526,688 L1526,850 L665,850 L665,630 L618,630" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1526,688 L1526,850 L665,850 L665,630 L618,630" stroke="#0f9aa8" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1292.58" y="840.0" width="88.0" height="20" rx="4" fill="#fff" stroke="#0f9aa8" stroke-width="1.5" />
+<text x="1336.58" y="854.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#0f9aa8" text-anchor="middle">enc A → D1</text>
+<path d="M1540,688 L1540,875 L650,875 L650,572 L618,572" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1540,688 L1540,875 L650,875 L650,572 L618,572" stroke="#d0408a" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="873.0" y="865.0" width="88.0" height="20" rx="4" fill="#fff" stroke="#d0408a" stroke-width="1.5" />
+<text x="917.0" y="879.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#d0408a" text-anchor="middle">enc B → D2</text>
+<path d="M1360,180 L1200,180 L1200,290 L1040,290" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1360,180 L1200,180 L1200,290 L1040,290" stroke="#d63a2f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1217.5" y="170.0" width="125.0" height="20" rx="4" fill="#fff" stroke="#d63a2f" stroke-width="1.5" />
+<text x="1280.0" y="184.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#d63a2f" text-anchor="middle">+12 V 18-20 AWG</text>
+<path d="M1360,220 L1170,220 L1170,370 L1040,370" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1360,220 L1170,220 L1170,370 L1040,370" stroke="#1d1d1f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1209.9" y="210.0" width="110.2" height="20" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" />
+<text x="1265.0" y="224.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#1d1d1f" text-anchor="middle">GND 18-20 AWG</text>
+<path d="M1040,370 L1110,370 L1110,900" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1040,370 L1110,370 L1110,900" stroke="#1d1d1f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1040,610 L1225,610 L1225,700 L1430,700 L1430,662" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1040,610 L1225,610 L1225,700 L1430,700 L1430,662" stroke="#d63a2f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1088.5" y="600.0" width="88.0" height="20" rx="4" fill="#fff" stroke="#d63a2f" stroke-width="1.5" />
+<text x="1132.5" y="614.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#d63a2f" text-anchor="middle">OUT1 → red</text>
+<path d="M1040,690 L1205,690 L1205,720 L1460,720 L1460,662" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1040,690 L1205,690 L1205,720 L1460,720 L1460,662" stroke="#1d1d1f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1071.1" y="680.0" width="102.80000000000001" height="20" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" />
+<text x="1122.5" y="694.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#1d1d1f" text-anchor="middle">OUT2 → black</text>
+<circle cx="370" cy="900" r="6" fill="#1d1d1f"/>
+<circle cx="1110" cy="900" r="6" fill="#1d1d1f"/>
+<circle cx="1230" cy="900" r="6" fill="#1d1d1f"/>
+<rect x="1128" y="305" width="22" height="46" rx="4" fill="#2d4fa0" stroke="none" stroke-width="0" />
+<text x="1215" y="335" font-family="Inter" font-size="11" font-weight="400" fill="#555" text-anchor="start">optional 100 µF ≥25 V cap</text>
+<text x="1215" y="350" font-family="Inter" font-size="11" font-weight="400" fill="#555" text-anchor="start">across VIN and GND, stripe (−) to GND</text>
+<line x1="1139" y1="305" x2="1139" y2="290" stroke="#777" stroke-width="2"/>
+<line x1="1139" y1="351" x2="1139" y2="370" stroke="#777" stroke-width="2"/>
+<text x="1570" y="710" font-family="Inter" font-size="10" font-weight="700" fill="#b33" text-anchor="start">encoder pin order:</text>
+<text x="1570" y="724" font-family="Inter" font-size="10" font-weight="400" fill="#b33" text-anchor="start">check goBILDA spec</text>
+<text x="1570" y="738" font-family="Inter" font-size="10" font-weight="400" fill="#b33" text-anchor="start">sheet before power</text>
+<text x="40" y="965" font-family="Inter" font-size="15" font-weight="700" fill="#222" text-anchor="start">Check before power</text>
+<text x="40" y="989" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">1. PMODE must go to GND. On this board it floats by default, which puts the driver in the wrong mode.</text>
+<text x="40" y="1009" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">2. Encoder: confirm which wire is GND and which is VCC on goBILDA's spec sheet first. Reversing those can kill it. A/B swapped is harmless.</text>
+<text x="40" y="1029" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">3. Encoder VCC goes to 3V3, not 5 V, so A and B stay at 3.3 V logic.</text>
+<text x="40" y="1049" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">4. 12 V goes to VIN, not VM. The XIAO runs from USB on the bench: don't connect the 5 V buck.</text>
+<text x="1000" y="965" font-family="Inter" font-size="15" font-weight="700" fill="#222" text-anchor="start">Order</text>
+<text x="1000" y="989" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">Flash with 12 V off  →  12 V on  →  press RESET on the XIAO</text>
+<text x="1000" y="1009" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">Stop any time: Enter on an empty line, `stop`, or the BOOT button</text>
+<text x="1000" y="1029" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">Motor turns the wrong way? Fine: `set flip 1`, or swap OUT1/OUT2</text></svg>

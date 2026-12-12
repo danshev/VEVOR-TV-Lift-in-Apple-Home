@@ -19,6 +19,8 @@ on its own instead (see "Safety" below).
 
 ## Wiring (everything unplugged)
 
+![Bench wiring](wiring.svg)
+
 | From | To | Notes |
 |---|---|---|
 | DRV8874 **SLEEP** | XIAO **D5** | |
