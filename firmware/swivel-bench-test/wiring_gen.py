@@ -4,16 +4,17 @@ def t(x,y,s,size=13,w=400,fill="#222",anchor="start",font="Inter"):
     o.append(f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" font-weight="{w}" fill="{fill}" text-anchor="{anchor}">{s}</text>')
 def r(x,y,w,h,fill,rx=8,stroke="none",sw=0):
     o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
-def wire(pts,color,label=None,lw=5,seg=0,frac=0.5):
+def wire(pts,color,label=None,lw=5,seg=0,frac=0.5,edge=None,tc=None):
     d="M"+" L".join(f"{x},{y}" for x,y in pts)
     o.append(f'<path d="{d}" stroke="#fafaf7" stroke-width="{lw+6}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
+    if edge: o.append(f'<path d="{d}" stroke="{edge}" stroke-width="{lw+3}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
     o.append(f'<path d="{d}" stroke="{color}" stroke-width="{lw}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
     if label:
         (x1,y1),(x2,y2)=pts[seg],pts[seg+1]
         cx,cy=x1+(x2-x1)*frac,y1+(y2-y1)*frac
         wd=len(label)*7.4+14
-        r(cx-wd/2,cy-10,wd,20,"#fff",rx=4,stroke=color,sw=1.5)
-        t(cx,cy+4.5,label,11,700,color,"middle","JetBrains Mono")
+        r(cx-wd/2,cy-10,wd,20,"#fff",rx=4,stroke=tc or color,sw=1.5)
+        t(cx,cy+4.5,label,11,700,tc or color,"middle","JetBrains Mono")
 def pad(x,y,sq=False):
     if sq: o.append(f'<rect x="{x-9}" y="{y-9}" width="18" height="18" rx="2" fill="#c9c9c9"/><circle cx="{x}" cy="{y}" r="4" fill="#333"/>')
     else: o.append(f'<circle cx="{x}" cy="{y}" r="9" fill="#c9c9c9"/><circle cx="{x}" cy="{y}" r="4" fill="#333"/>')
@@ -59,7 +60,7 @@ for i,n in enumerate(["D0","D1","D2","D3","D4","D5","D6"]):
     y=xrow(i); xpad(XL+22,y); XLp[n]=(XL+22,y); t(XL+40,y+4,n,12,600,"#ddd","start","JetBrains Mono")
 for i,n in enumerate(["5V","GND","3V3","D10","D9","D8","D7"]):
     y=xrow(i); xpad(XR-22,y); XRp[n]=(XR-22,y)
-    if n=="3V3": r(XR-80,y-11,40,22,V33,rx=4); t(XR-60,y+4,n,11,700,"#222","middle","JetBrains Mono")
+    if n=="3V3": r(XR-80,y-11,40,22,"#fff",rx=4,stroke="#666",sw=1); t(XR-60,y+4,n,11,700,"#222","middle","JetBrains Mono")
     elif n=="GND": r(XR-80,y-11,40,22,"#fff",rx=4,stroke="#666",sw=1); t(XR-60,y+4,n,11,700,"#222","middle","JetBrains Mono")
     else: t(XR-40,y+4,n,12,600,"#ddd","end","JetBrains Mono")
 t(XL+40,xrow(6)+20,"(unused)",10,400,"#888","start")
@@ -95,10 +96,10 @@ for i,s2 in enumerate(["Plug: 1 VCC black, 2 GND red,","3 A yellow, 4 B white.",
 # right-side lanes
 RA,RB,RC=XR+60,XR+90,XR+120
 T1,T2,T3=XT-60,XT-85,XT-110
-wire([eV,(eV[0],B0),(XR+42,B0),(XR+42,xrow(2)),XRp["3V3"]],V33,"black (VCC) → 3V3",seg=1,frac=0.5)
+wire([eV,(eV[0],B0),(XR+42,B0),(XR+42,xrow(2)),XRp["3V3"]],G,"black (VCC) → 3V3",seg=1,frac=0.5)
 wire([DLp["CS"],(600,row(6)),(600,B1),(RA,B1),(RA,T1),(XL+22,T1),XLp["D0"]],CS,"CS → D0",seg=2,frac=0.55)
-wire([eA,(eA[0],B2),(RB,B2),(RB,T2),(1050,T2),(1050,xrow(1)),XLp["D1"]],EA,"yellow (A) → D1",seg=1,frac=0.72)
-wire([eB,(eB[0],B3),(RC,B3),(RC,T3),(1030,T3),(1030,xrow(2)),XLp["D2"]],EB,"white (B) → D2",seg=1,frac=0.86)
+wire([eA,(eA[0],B2),(RB,B2),(RB,T2),(1050,T2),(1050,xrow(1)),XLp["D1"]],"#f2c200",edge="#b08d00",tc="#8a6d00",label="yellow (A) → D1",seg=1,frac=0.72)
+wire([eB,(eB[0],B3),(RC,B3),(RC,T3),(1030,T3),(1030,xrow(2)),XLp["D2"]],"#ffffff",edge="#8a8a8a",tc="#555",label="white (B) → D2",seg=1,frac=0.86)
 # logic
 wire([XLp["D3"],DRp["IN1/EN"]],EN,"D3 → EN (PWM)",frac=0.45)
 wire([XLp["D4"],DRp["IN2/PH"]],PH,"D4 → PH",frac=0.45)
