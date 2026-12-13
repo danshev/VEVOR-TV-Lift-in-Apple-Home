@@ -36,8 +36,8 @@ on its own instead (see "Safety" below).
 | Motor **black** lead | DRV8874 **OUT2** | if it turns the "wrong" way, that's fine for now; the firmware has `set flip 1` |
 | Encoder pin 2, **black** (GND) | XIAO **GND** | |
 | Encoder pin 1, **red** (VCC) | XIAO **3V3** | Never 12 V. Use 3.3 V, not 5 V, so A and B stay at 3.3 V logic |
-| Encoder pin 3, **yellow** (A) | XIAO **D1** | |
-| Encoder pin 4, **white** (B) | XIAO **D2** | if A and B are swapped, the firmware tells you, and it's harmless |
+| Encoder pin 3, **yellow** (A) | XIAO **D2** | swapped with white on the bench so + duty counts up |
+| Encoder pin 4, **white** (B) | XIAO **D1** | if the count runs backwards, swap these two; the firmware tells you |
 
 **The encoder's red wire (VCC) goes to 3V3, never 12 V or 5 V**, and black to GND.
 Reversing those two can kill the encoder. A and B the wrong way round does no harm.

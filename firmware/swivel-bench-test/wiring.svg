@@ -128,8 +128,10 @@
 <text x="315" y="606" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d1d1f" text-anchor="middle">GND</text>
 <text x="360" y="582" font-family="Inter" font-size="11" font-weight="400" fill="#333" text-anchor="start">Plug: 1 VCC red, 2 GND black,</text>
 <text x="360" y="598" font-family="Inter" font-size="11" font-weight="400" fill="#333" text-anchor="start">3 A yellow, 4 B white.</text>
-<text x="360" y="614" font-family="Inter" font-size="11" font-weight="700" fill="#b3261e" text-anchor="start">Red (VCC) goes to 3V3,</text>
-<text x="360" y="630" font-family="Inter" font-size="11" font-weight="700" fill="#b3261e" text-anchor="start">never 12 V or 5 V.</text>
+<text x="360" y="614" font-family="Inter" font-size="11" font-weight="400" fill="#333" text-anchor="start">Yellow→D2, white→D1: swapped on</text>
+<text x="360" y="630" font-family="Inter" font-size="11" font-weight="400" fill="#333" text-anchor="start">the bench so + counts up.</text>
+<text x="360" y="646" font-family="Inter" font-size="11" font-weight="700" fill="#b3261e" text-anchor="start">Red (VCC) goes to 3V3,</text>
+<text x="360" y="662" font-family="Inter" font-size="11" font-weight="700" fill="#b3261e" text-anchor="start">never 12 V or 5 V.</text>
 <path d="M345,552 L345,830 L1362,830 L1362,380 L1298,380" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M345,552 L345,830 L1362,830 L1362,380 L1298,380" stroke="#d63a2f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="791.0" y="820.0" width="125.0" height="20" rx="4" fill="#fff" stroke="#d63a2f" stroke-width="1.5"/>
@@ -138,16 +140,16 @@
 <path d="M662,730 L600,730 L600,860 L1380,860 L1380,140 L1122,140 L1122,240" stroke="#e07b16" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="996.1" y="850.0" width="65.80000000000001" height="20" rx="4" fill="#fff" stroke="#e07b16" stroke-width="1.5"/>
 <text x="1029.0" y="864.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#e07b16" text-anchor="middle">CS → D0</text>
-<path d="M285,552 L285,890 L1410,890 L1410,115 L1050,115 L1050,310 L1122,310" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M285,552 L285,890 L1410,890 L1410,115 L1050,115 L1050,310 L1122,310" stroke="#b08d00" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M285,552 L285,890 L1410,890 L1410,115 L1050,115 L1050,310 L1122,310" stroke="#f2c200" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1032.5" y="880.0" width="125.0" height="20" rx="4" fill="#fff" stroke="#8a6d00" stroke-width="1.5"/>
-<text x="1095.0" y="894.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#8a6d00" text-anchor="middle">yellow (A) → D1</text>
-<path d="M255,552 L255,920 L1440,920 L1440,90 L1030,90 L1030,380 L1122,380" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M255,552 L255,920 L1440,920 L1440,90 L1030,90 L1030,380 L1122,380" stroke="#8a8a8a" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M255,552 L255,920 L1440,920 L1440,90 L1030,90 L1030,380 L1122,380" stroke="#ffffff" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1215.3" y="910.0" width="117.60000000000001" height="20" rx="4" fill="#fff" stroke="#555" stroke-width="1.5"/>
-<text x="1274.1" y="924.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#555" text-anchor="middle">white (B) → D2</text>
+<path d="M285,552 L285,890 L1410,890 L1410,115 L1030,115 L1030,380 L1122,380" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M285,552 L285,890 L1410,890 L1410,115 L1030,115 L1030,380 L1122,380" stroke="#b08d00" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M285,552 L285,890 L1410,890 L1410,115 L1030,115 L1030,380 L1122,380" stroke="#f2c200" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1047.3" y="880.0" width="95.4" height="20" rx="4" fill="#fff" stroke="#8a6d00" stroke-width="1.5"/>
+<text x="1095.0" y="894.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#8a6d00" text-anchor="middle">yellow → D2</text>
+<path d="M255,552 L255,920 L1440,920 L1440,90 L1050,90 L1050,310 L1122,310" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M255,552 L255,920 L1440,920 L1440,90 L1050,90 L1050,310 L1122,310" stroke="#8a8a8a" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M255,552 L255,920 L1440,920 L1440,90 L1050,90 L1050,310 L1122,310" stroke="#ffffff" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1230.1" y="910.0" width="88.0" height="20" rx="4" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="1274.1" y="924.5" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#555" text-anchor="middle">white → D1</text>
 <path d="M1122,450 L838,450" stroke="#fafaf7" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1122,450 L838,450" stroke="#2f6fd6" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="939.1" y="440.0" width="110.2" height="20" rx="4" fill="#fff" stroke="#2f6fd6" stroke-width="1.5"/>
@@ -183,7 +185,7 @@
 <text x="1476" y="422" font-family="Inter" font-size="12" font-weight="400" fill="#333" text-anchor="start">nothing will work.</text>
 <text x="40" y="985" font-family="Inter" font-size="15" font-weight="700" fill="#222" text-anchor="start">Check before power</text>
 <text x="40" y="1009" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">1. PMODE must go to GND. It floats by default, which puts the driver in the wrong mode.</text>
-<text x="40" y="1029" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">2. Encoder plug: pin 1 red = VCC (to 3V3), pin 2 black = GND, pin 3 yellow = A (D1), pin 4 white = B (D2).</text>
+<text x="40" y="1029" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">2. Encoder plug: pin 1 red = VCC (to 3V3), pin 2 black = GND, pin 3 yellow → D2, pin 4 white → D1 (swapped so + duty counts up).</text>
 <text x="40" y="1049" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">3. Encoder VCC goes to 3V3: never 12 V (it is a 3.3-5 V encoder), and not 5 V, so A and B stay at 3.3 V logic.</text>
 <text x="40" y="1069" font-family="Inter" font-size="13" font-weight="400" fill="#333" text-anchor="start">4. 12 V goes to VIN, not VM. The XIAO runs from USB on the bench: nothing on its 5V pin.</text>
 <text x="1060" y="985" font-family="Inter" font-size="15" font-weight="700" fill="#222" text-anchor="start">Order</text>
