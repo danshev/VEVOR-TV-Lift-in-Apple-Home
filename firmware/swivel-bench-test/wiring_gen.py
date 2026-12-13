@@ -91,12 +91,12 @@ PX,PY=300,MY+112
 r(PX-62,PY,124,30,"#eee",rx=3,stroke="#999",sw=1); t(PX,PY+12,"encoder JST XH",9,600,"#444","middle"); [t(PX+dx,PY+25,n,9,700,"#444","middle","JetBrains Mono") for dx,n in ((-45,"4"),(-15,"3"),(15,"2"),(45,"1"))]
 eB,eA,eG,eV=(PX-45,PY+30),(PX-15,PY+30),(PX+15,PY+30),(PX+45,PY+30)
 B0,B1,B2,B3=830,860,890,920
-wire([eG,(eG[0],PY+56)],RED); ground(eG[0],PY+56); t(eG[0],PY+84,"GND",10,700,G,"middle","JetBrains Mono")
-for i,s2 in enumerate(["Plug: 1 VCC black, 2 GND red,","3 A yellow, 4 B white.","Colours are backwards from usual:","black is power, red is ground.","Black goes to 3V3, never 12 V."]): t(PX+60,PY+60+i*16,s2,11,700 if i>=2 else 400,"#b3261e" if i>=2 else "#333","start")
+wire([eG,(eG[0],PY+56)],G); ground(eG[0],PY+56); t(eG[0],PY+84,"GND",10,700,G,"middle","JetBrains Mono")
+for i,s2 in enumerate(["Plug: 1 VCC red, 2 GND black,","3 A yellow, 4 B white.","Red (VCC) goes to 3V3,","never 12 V or 5 V."]): t(PX+60,PY+60+i*16,s2,11,700 if i>=2 else 400,"#b3261e" if i>=2 else "#333","start")
 # right-side lanes
 RA,RB,RC=XR+60,XR+90,XR+120
 T1,T2,T3=XT-60,XT-85,XT-110
-wire([eV,(eV[0],B0),(XR+42,B0),(XR+42,xrow(2)),XRp["3V3"]],G,"black (VCC) → 3V3",seg=1,frac=0.5)
+wire([eV,(eV[0],B0),(XR+42,B0),(XR+42,xrow(2)),XRp["3V3"]],RED,"red (VCC) → 3V3",seg=1,frac=0.5)
 wire([DLp["CS"],(600,row(6)),(600,B1),(RA,B1),(RA,T1),(XL+22,T1),XLp["D0"]],CS,"CS → D0",seg=2,frac=0.55)
 wire([eA,(eA[0],B2),(RB,B2),(RB,T2),(1050,T2),(1050,xrow(1)),XLp["D1"]],"#f2c200",edge="#b08d00",tc="#8a6d00",label="yellow (A) → D1",seg=1,frac=0.72)
 wire([eB,(eB[0],B3),(RC,B3),(RC,T3),(1030,T3),(1030,xrow(2)),XLp["D2"]],"#ffffff",edge="#8a8a8a",tc="#555",label="white (B) → D2",seg=1,frac=0.86)
@@ -116,7 +116,7 @@ for i,s2 in enumerate(["Join XIAO GND, encoder GND","and PMODE to the DRV8874's"
 NY=985
 t(40,NY,"Check before power",15,700)
 for i,s in enumerate(["1. PMODE must go to GND. It floats by default, which puts the driver in the wrong mode.",
-"2. Encoder plug: pin 1 black = VCC (to 3V3), pin 2 red = GND, pin 3 yellow = A (D1), pin 4 white = B (D2). Black is power here.",
+"2. Encoder plug: pin 1 red = VCC (to 3V3), pin 2 black = GND, pin 3 yellow = A (D1), pin 4 white = B (D2).",
 "3. Encoder VCC goes to 3V3: never 12 V (it is a 3.3-5 V encoder), and not 5 V, so A and B stay at 3.3 V logic.",
 "4. 12 V goes to VIN, not VM. The XIAO runs from USB on the bench: nothing on its 5V pin."]):
     t(40,NY+24+i*20,s,13,400,"#333")

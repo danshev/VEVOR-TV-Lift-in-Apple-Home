@@ -34,14 +34,13 @@ on its own instead (see "Safety" below).
 | 12 V supply **−** | DRV8874 **GND** (top-left, next to VIN) | this also gives the XIAO and the supply a common ground |
 | Motor **red** lead | DRV8874 **OUT1** | 3.5 mm bullets |
 | Motor **black** lead | DRV8874 **OUT2** | if it turns the "wrong" way, that's fine for now; the firmware has `set flip 1` |
-| Encoder pin 2, **red** (GND) | XIAO **GND** | |
-| Encoder pin 1, **black** (VCC) | XIAO **3V3** | Never 12 V. Use 3.3 V, not 5 V, so A and B stay at 3.3 V logic |
+| Encoder pin 2, **black** (GND) | XIAO **GND** | |
+| Encoder pin 1, **red** (VCC) | XIAO **3V3** | Never 12 V. Use 3.3 V, not 5 V, so A and B stay at 3.3 V logic |
 | Encoder pin 3, **yellow** (A) | XIAO **D1** | |
 | Encoder pin 4, **white** (B) | XIAO **D2** | if A and B are swapped, the firmware tells you, and it's harmless |
 
-**The encoder's colours are backwards from the usual convention: black is power
-(VCC) and red is ground.** Black goes to 3V3 and red to GND. Reversing those two
-can kill the encoder. A and B the wrong way round does no harm.
+**The encoder's red wire (VCC) goes to 3V3, never 12 V or 5 V**, and black to GND.
+Reversing those two can kill the encoder. A and B the wrong way round does no harm.
 
 If you have the capacitor, put it across VIN and GND right at the DRV8874,
 stripe (−) to GND.
