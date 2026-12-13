@@ -344,7 +344,7 @@ static void control_task(void *arg)
         // Stall or dead encoder: driving hard enough, but no counts.
         if (inst_cps != 0) m.last_move_us = now;
         if (abs(s_duty) >= STALL_MIN_DUTY && now - m.last_move_us > STALL_MS * 1000) {
-            finish(&m, s_ma > 300 ? "STALL: current but no counts" : "NO COUNTS: check encoder wiring/power", true);
+            finish(&m, s_ma > 300 ? "STALL: current but no counts (binding or jam)" : s_ma < 50 ? "NO CURRENT, NO COUNTS: motor power path open (12 V, OUT1/OUT2 leads, EN, SLP)" : "NO COUNTS: check encoder wiring/power", true);
             continue;
         }
 
